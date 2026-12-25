@@ -5,6 +5,6 @@
   "description": "An open methodology for documenting, examining and connecting verifiable knowledge.",
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-method.mjs"
+    "check": "node scripts/check-method.mjs && node --test"
   }
 }
