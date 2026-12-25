@@ -22,12 +22,12 @@ reduce errors elsewhere has not been measured yet.
 | [FM-11](FM-11.md) | Separate gathering from judging | judgement |
 | [FM-12](FM-12.md) | Accept "cannot be supported" as a result | judgement |
 | [FM-13](FM-13.md) | Record failed attempts and refuted suspicions | both |
-| [FM-14](FM-14.md) | Cite only what readers can open themselves | both |
+| [FM-14](FM-14.md) | Cite only what readers can reach | both |
 
 ## How to read a rule
 
 Each rule has the same parts: the rule, why it exists, an example, a
-counterexample and how to check it. The `check` field says who can do that:
+counterexample, how to check it and the evidence so far. The `check` field says who can do that:
 
 - **machine:** a script can decide it. No rule is covered by a script alone.
 - **judgement:** a person or a model has to read and decide.
@@ -38,6 +38,10 @@ violation was found that a script can see.
 
 All examples are invented, including the places, publishers and quotes.
 
+The figures under "Evidence so far" come from one project, the archive at
+[footnoted.net](https://footnoted.net/), counted between September and December
+2026. They are observations, not experiments.
+
 Rule numbers are permanent. If a rule is dropped, its number is not reused.
 
 ## Terms
@@ -47,6 +51,6 @@ Rule numbers are permanent. If a rule is dropped, its number is not reused.
 | Result | the finished text or answer |
 | Claim | one thing that a sentence says is so |
 | Core statement | what the result is mainly about; without it, the result has no subject |
-| Source | a published document, with title, publisher, address and access date |
+| Source | a document or data set, with title, publisher, address or place, and access date |
 | Quote | the passage in the source that carries the claim, word for word |
 | Reference | the link from a sentence to a source and its quote |

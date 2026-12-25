@@ -29,6 +29,9 @@ first user. The archive's source code is not part of this project.
 
 ## Contributing
 
+`npm run check` tests whether every rule is complete and matches the overview. It
+needs Node.js and nothing else. It does not check research.
+
 Please open an issue or send a pull request from a fork. Only the maintainer
 merges into `main`.
 
