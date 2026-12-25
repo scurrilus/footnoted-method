@@ -1,0 +1,2975 @@
+{
+ "model": "claude-sonnet-5-6, effort medium",
+ "started": "2026-12-25T15:11:40.080Z",
+ "seconds": 100,
+ "rules": false,
+ "instructions": "a2c6fb6768fb",
+ "cases": "aef9fcd67384",
+ "batch_size": 20,
+ "seed": 1,
+ "usage": {
+  "input": 142854,
+  "cached": 0,
+  "output": 41923,
+  "cost_usd": 1.0071,
+  "calls": 30
+ },
+ "unanswered": [],
+ "answers": [
+  {
+   "id": "P-0058fded",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-01782538",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-01c48ef2",
+   "verdict": "not",
+   "reason": "Figure is Reclamation's own use, not the whole country's."
+  },
+  {
+   "id": "P-01c82eb3",
+   "verdict": "partly",
+   "reason": "Passage says much of the road system remains, not all of it."
+  },
+  {
+   "id": "P-029443f1",
+   "verdict": "partly",
+   "reason": "Marshall proposed the assistance in 1947, not 1938."
+  },
+  {
+   "id": "P-03405135",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-036aa602",
+   "verdict": "not",
+   "reason": "Distances and directions of landslide and blast cloud are swapped."
+  },
+  {
+   "id": "P-04032b09",
+   "verdict": "partly",
+   "reason": "Homesteaders received 80 million acres, not 80 billion."
+  },
+  {
+   "id": "P-040b296a",
+   "verdict": "partly",
+   "reason": "Passage says 6,500 miles, not 65,000."
+  },
+  {
+   "id": "P-0505a10c",
+   "verdict": "partly",
+   "reason": "Studies only suggest this; refutation of the plume model is not stated."
+  },
+  {
+   "id": "P-05c1fa7e",
+   "verdict": "partly",
+   "reason": "Passage only says Congress may have preferred a state park; statement asserts it."
+  },
+  {
+   "id": "P-05d31e9f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-06583645",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-067baad1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-067f5e17",
+   "verdict": "partly",
+   "reason": "Passage does not say curbing fraud caused the increase."
+  },
+  {
+   "id": "P-06cc10d4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-070555ad",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-07b4c728",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-07e76081",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-08109b9b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-082fe294",
+   "verdict": "partly",
+   "reason": "Passage says $10 million, not $10 billion."
+  },
+  {
+   "id": "P-0867134e",
+   "verdict": "partly",
+   "reason": "Passage says corals expel algae and turn white, not that they die."
+  },
+  {
+   "id": "P-089105af",
+   "verdict": "partly",
+   "reason": "Passage attributes the nicknames to opponents of the purchase, not Americans generally."
+  },
+  {
+   "id": "P-08c1dd0b",
+   "verdict": "partly",
+   "reason": "Eisenhower took office in January 1953, not 1957."
+  },
+  {
+   "id": "P-095732e6",
+   "verdict": "partly",
+   "reason": "Grant was limited to adult heads of families, not every adult."
+  },
+  {
+   "id": "P-09bdbf78",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0a1f79d3",
+   "verdict": "partly",
+   "reason": "The 27 years preceded June 30, 1932, not mid-1930."
+  },
+  {
+   "id": "P-0a31a5eb",
+   "verdict": "partly",
+   "reason": "Cost is $865 million, not $865 billion."
+  },
+  {
+   "id": "P-0b40c456",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0b609c6b",
+   "verdict": "not",
+   "reason": "Passage only states funding authorization; no failed attempts are mentioned."
+  },
+  {
+   "id": "P-0b63ffe2",
+   "verdict": "partly",
+   "reason": "Passage gives July 19, not July 17."
+  },
+  {
+   "id": "P-0d16b8ca",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0d22d596",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0d4d6712",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0dd31195",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0e218850",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0e3c0d25",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0e686f41",
+   "verdict": "partly",
+   "reason": "Range ends at near-infrared, not far infrared or whole spectrum."
+  },
+  {
+   "id": "P-0e80c64f",
+   "verdict": "partly",
+   "reason": "Passage says at least three ruptures, not exactly three."
+  },
+  {
+   "id": "P-0e9c0f5a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-0f6db444",
+   "verdict": "not",
+   "reason": "Passage says Pangaea began breaking up then, not that it formed."
+  },
+  {
+   "id": "P-100e0ad4",
+   "verdict": "partly",
+   "reason": "Nine minutes precedes tank 2's explosion, not the gap to tank 1's failure."
+  },
+  {
+   "id": "P-1012fc79",
+   "verdict": "partly",
+   "reason": "Passage says expeditions helped save Yellowstone, not that they alone did."
+  },
+  {
+   "id": "P-104c1702",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-11029341",
+   "verdict": "partly",
+   "reason": "No hand injury is mentioned."
+  },
+  {
+   "id": "P-118c7aba",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-11af02d0",
+   "verdict": "partly",
+   "reason": "Passage says \"may\" travel that fast, slowing in shallow waters, not at coast."
+  },
+  {
+   "id": "P-11f9b1cd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-12b70ade",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-13363e2d",
+   "verdict": "partly",
+   "reason": "Peak time was scientists' estimate from eruption rate, not recorded by instruments."
+  },
+  {
+   "id": "P-147737ef",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-14912454",
+   "verdict": "partly",
+   "reason": "Passage says corals can survive, not usually recover; no \"for a while\"."
+  },
+  {
+   "id": "P-158839d4",
+   "verdict": "partly",
+   "reason": "No request from the Wrights or refusal is mentioned."
+  },
+  {
+   "id": "P-15aaeaa1",
+   "verdict": "partly",
+   "reason": "Passage says the quake was felt there, not that it caused damage."
+  },
+  {
+   "id": "P-15ea176f",
+   "verdict": "partly",
+   "reason": "Passage dates the Klondike Gold Strike to 1896, not 1898."
+  },
+  {
+   "id": "P-161f00c9",
+   "verdict": "partly",
+   "reason": "Passage says 520 million tons, not 920 million."
+  },
+  {
+   "id": "P-166f08db",
+   "verdict": "partly",
+   "reason": "Bribes from poachers are not mentioned."
+  },
+  {
+   "id": "P-16d295e5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-18382ad8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-186d716c",
+   "verdict": "partly",
+   "reason": "Passage says parks were separately administered, not run by the Army."
+  },
+  {
+   "id": "P-18a3e8b7",
+   "verdict": "not",
+   "reason": "Passage gives 4,360,000 cubic yards, not 4,860,000."
+  },
+  {
+   "id": "P-18d4c500",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-192719f4",
+   "verdict": "not",
+   "reason": "Passage says nothing about replacing or upgrading parts or extending lifetime."
+  },
+  {
+   "id": "P-19dc4b3e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1a28d7d5",
+   "verdict": "not",
+   "reason": "Impact was contested in court; no findings of harm are reported."
+  },
+  {
+   "id": "P-1a634eac",
+   "verdict": "partly",
+   "reason": "$30 million covered two years in total, not each year."
+  },
+  {
+   "id": "P-1aacdd7c",
+   "verdict": "partly",
+   "reason": "Passage says three more flights that day, so more than three in total."
+  },
+  {
+   "id": "P-1aaecf2c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1ae19b7e",
+   "verdict": "partly",
+   "reason": "Neptune flyby was in 1989, not 1985."
+  },
+  {
+   "id": "P-1b032f68",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1bed3a2f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1caeb7ca",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1d124e2a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1d4bbe5f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1da64710",
+   "verdict": "partly",
+   "reason": "Passage gives twofold objectives without ranking solar astronomy above long stays."
+  },
+  {
+   "id": "P-1e3281da",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-1f175985",
+   "verdict": "not",
+   "reason": "Passage reports only an idea Norris promoted for reassurance, not fact."
+  },
+  {
+   "id": "P-1f8ecc5b",
+   "verdict": "partly",
+   "reason": "Passage says missions \"might\" use a similar approach, not that they will."
+  },
+  {
+   "id": "P-1fd8631c",
+   "verdict": "partly",
+   "reason": "Only noncritical systems were turned off, not every system."
+  },
+  {
+   "id": "P-1feb802e",
+   "verdict": "not",
+   "reason": "Passage says water seeping from inside the deposit, not heavy rain."
+  },
+  {
+   "id": "P-1ff7183c",
+   "verdict": "not",
+   "reason": "Nothing about deliberately steering Cassini into Saturn or protecting moons."
+  },
+  {
+   "id": "P-203e3b2b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-20428405",
+   "verdict": "partly",
+   "reason": "Area is 828,000 square miles, not 8,280,000."
+  },
+  {
+   "id": "P-2151da19",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2303f5b5",
+   "verdict": "not",
+   "reason": "Passage says speed depends on depth, not distance; no slowing with distance."
+  },
+  {
+   "id": "P-23f04f75",
+   "verdict": "partly",
+   "reason": "Passage dates the Darby decision to 1941, not 1934."
+  },
+  {
+   "id": "P-243763c3",
+   "verdict": "partly",
+   "reason": "Passage says up to fifty pounds a day, a maximum, not typical yield."
+  },
+  {
+   "id": "P-25a13b4e",
+   "verdict": "partly",
+   "reason": "No mention of power sources as the reason; \"only\" framing unsupported."
+  },
+  {
+   "id": "P-26102a88",
+   "verdict": "partly",
+   "reason": "Shows only one person's version; plate tectonics' timing isn't mentioned."
+  },
+  {
+   "id": "P-265f7008",
+   "verdict": "partly",
+   "reason": "No instrument failure; reasons were spent propellant and protecting moons."
+  },
+  {
+   "id": "P-2719e1c1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-27b3da73",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-28db9779",
+   "verdict": "partly",
+   "reason": "The age difference of several million years is not stated."
+  },
+  {
+   "id": "P-28ee9823",
+   "verdict": "not",
+   "reason": "Nothing about an observatory network or yearly earthquake counts."
+  },
+  {
+   "id": "P-29b41ac5",
+   "verdict": "partly",
+   "reason": "Only June and August domes were destroyed, not all 1980 domes."
+  },
+  {
+   "id": "P-29c8dc15",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2a25399b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2b1a3901",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2b60eef3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2bb1f389",
+   "verdict": "partly",
+   "reason": "Nothing about later missions being too expensive."
+  },
+  {
+   "id": "P-2be8d5df",
+   "verdict": "partly",
+   "reason": "Passage gives $1.25 per acre, not $1.55."
+  },
+  {
+   "id": "P-2c2f6290",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2d172961",
+   "verdict": "partly",
+   "reason": "Earthquake was magnitude 5.1, not 9.1."
+  },
+  {
+   "id": "P-2d1fc144",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2d524d9f",
+   "verdict": "partly",
+   "reason": "Passage places the failed attempts between 1954 and 1956, not 1950."
+  },
+  {
+   "id": "P-2df8a1af",
+   "verdict": "partly",
+   "reason": "Passage says about 80,000 square miles, not 800,000."
+  },
+  {
+   "id": "P-2eec7a81",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-2f118a2c",
+   "verdict": "partly",
+   "reason": "$13.3 billion was the four-year total, not an annual amount."
+  },
+  {
+   "id": "P-2f4dbb44",
+   "verdict": "not",
+   "reason": "Passage concerns journey time, not time needed to build a line."
+  },
+  {
+   "id": "P-2fb7df80",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-301fe67a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-314d7bde",
+   "verdict": "partly",
+   "reason": "Papers are on Hubble's discoveries; authorship by Hubble's scientists isn't stated."
+  },
+  {
+   "id": "P-31547b41",
+   "verdict": "not",
+   "reason": "Promoters gathered railroads' support; passage does not say railroads invented the idea."
+  },
+  {
+   "id": "P-3170142e",
+   "verdict": "partly",
+   "reason": "Passage gives the date as December 19, 1947, not 1949."
+  },
+  {
+   "id": "P-31b0f2b5",
+   "verdict": "partly",
+   "reason": "Passage says runoff can bleach corals, not that it is the leading cause."
+  },
+  {
+   "id": "P-32a453f1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-32b34b32",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-32b6a4a5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-32cc0253",
+   "verdict": "partly",
+   "reason": "Chile earthquake was magnitude 9.5, not 1.5."
+  },
+  {
+   "id": "P-336d6ca7",
+   "verdict": "partly",
+   "reason": "Only several bursts had explosions, not each one."
+  },
+  {
+   "id": "P-33aaf4c3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-33bf8b88",
+   "verdict": "partly",
+   "reason": "Only first and last placement dates given; continuity without a break unsupported."
+  },
+  {
+   "id": "P-33ffd8a2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-34511566",
+   "verdict": "not",
+   "reason": "Passage mentions no water seepage or lahar, only the landslide."
+  },
+  {
+   "id": "P-3486c093",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-35b6a035",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-363aa5aa",
+   "verdict": "partly",
+   "reason": "Napoleon only threatened to withdraw the offer; he did not withdraw it."
+  },
+  {
+   "id": "P-3656507a",
+   "verdict": "partly",
+   "reason": "Passage does not say the 45-hour design was to save weight."
+  },
+  {
+   "id": "P-37384db8",
+   "verdict": "partly",
+   "reason": "Passage says climate could be affected; no certain cooling or decades."
+  },
+  {
+   "id": "P-37459b1f",
+   "verdict": "partly",
+   "reason": "No bison expertise; editor only \"helped\" create the outcry, not alone."
+  },
+  {
+   "id": "P-37908750",
+   "verdict": "partly",
+   "reason": "Passage dates the Chile earthquake to 1960, not 1958."
+  },
+  {
+   "id": "P-384eaaa8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-385f2436",
+   "verdict": "not",
+   "reason": "Passage says nothing about Jefferson or constitutional doubts."
+  },
+  {
+   "id": "P-399e4f95",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3a204a96",
+   "verdict": "partly",
+   "reason": "Tank had been installed in Apollo 10, not Apollo 80."
+  },
+  {
+   "id": "P-3a94fef6",
+   "verdict": "partly",
+   "reason": "Passage says over 23,000 papers, not more than 230,000."
+  },
+  {
+   "id": "P-3b188a2f",
+   "verdict": "partly",
+   "reason": "Passage says 174 million acres, not 174 billion."
+  },
+  {
+   "id": "P-3b361969",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3b7b704a",
+   "verdict": "partly",
+   "reason": "Period is 2.1 million years, not 2.1 billion."
+  },
+  {
+   "id": "P-3b8fce77",
+   "verdict": "partly",
+   "reason": "Passage cites political pressure, not neglect of the park."
+  },
+  {
+   "id": "P-3bcb21ab",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3bd31e36",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3c11b583",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3c178ef8",
+   "verdict": "partly",
+   "reason": "Conflict from westward movement is supported; war with every new territory/state is not."
+  },
+  {
+   "id": "P-3c8f94d6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3c97134e",
+   "verdict": "partly",
+   "reason": "Nothing says his pictures shocked the public."
+  },
+  {
+   "id": "P-3cd19795",
+   "verdict": "not",
+   "reason": "Passage says some hotspots occur near diverging plate boundaries, contradicting \"never\"."
+  },
+  {
+   "id": "P-3d0c6147",
+   "verdict": "partly",
+   "reason": "Treaty was signed in 1803, not 1802."
+  },
+  {
+   "id": "P-3d1b5bd1",
+   "verdict": "partly",
+   "reason": "Three-fifths was the South's share of exports; cotton was only most of it."
+  },
+  {
+   "id": "P-3d5d83a6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3db6a9f3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-3e8cfcb7",
+   "verdict": "partly",
+   "reason": "Passage says next few thousand years, not million."
+  },
+  {
+   "id": "P-3ec0bb83",
+   "verdict": "partly",
+   "reason": "Comparison is with oxygen available after the explosion, not at launch."
+  },
+  {
+   "id": "P-3f3b29c7",
+   "verdict": "partly",
+   "reason": "Passage does not call Yosemite Valley the first national park."
+  },
+  {
+   "id": "P-3f65a3ee",
+   "verdict": "partly",
+   "reason": "Passage compares thermal stress, not the number of corals bleached."
+  },
+  {
+   "id": "P-3fd869a8",
+   "verdict": "partly",
+   "reason": "Passage does not say it was the largest cession."
+  },
+  {
+   "id": "P-408b4143",
+   "verdict": "partly",
+   "reason": "21,000 is the total; daily average was 3,500."
+  },
+  {
+   "id": "P-408c0455",
+   "verdict": "partly",
+   "reason": "Passage dates the tsunami to 2009, not 2008."
+  },
+  {
+   "id": "P-40a3cb2d",
+   "verdict": "partly",
+   "reason": "Passage says some communities, not communities throughout the valley."
+  },
+  {
+   "id": "P-426933a7",
+   "verdict": "partly",
+   "reason": "Passage says $30 million, not $30 billion."
+  },
+  {
+   "id": "P-429d3760",
+   "verdict": "partly",
+   "reason": "Reason given is distance from the Sun, not lighter weight."
+  },
+  {
+   "id": "P-42bf4995",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-42de3b0c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-436f2d38",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-43f53937",
+   "verdict": "partly",
+   "reason": "Passage dates the speech June 5, 1947, not 1941."
+  },
+  {
+   "id": "P-444b0928",
+   "verdict": "partly",
+   "reason": "Passage says $13.3 billion, not $13.3 million."
+  },
+  {
+   "id": "P-455fd343",
+   "verdict": "not",
+   "reason": "Passage covers planetary alignment, not radioisotope generators or solar panels."
+  },
+  {
+   "id": "P-45dcbff3",
+   "verdict": "partly",
+   "reason": "Passage says up to $10 million, not $17 million."
+  },
+  {
+   "id": "P-45e954c1",
+   "verdict": "not",
+   "reason": "Passage gives only launch dates and site; nothing about costs."
+  },
+  {
+   "id": "P-461ac6c8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-46406c4e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-466efd62",
+   "verdict": "partly",
+   "reason": "20–25 seconds is the delay after the foreshock, not duration."
+  },
+  {
+   "id": "P-46e22dd4",
+   "verdict": "partly",
+   "reason": "Passage says first to orbit Saturn, not first to reach it."
+  },
+  {
+   "id": "P-46e980c3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4701cebd",
+   "verdict": "partly",
+   "reason": "Lack of money and a lost war are not mentioned."
+  },
+  {
+   "id": "P-4724d71e",
+   "verdict": "not",
+   "reason": "Nothing on pressure release or explosions; passage concerns a lahar."
+  },
+  {
+   "id": "P-4893a6ec",
+   "verdict": "partly",
+   "reason": "Probability is exceedingly low, but the eruption is not ruled out."
+  },
+  {
+   "id": "P-48e78848",
+   "verdict": "partly",
+   "reason": "Slide occurred within 15–20 seconds of the quake; its duration isn't given."
+  },
+  {
+   "id": "P-490952e1",
+   "verdict": "partly",
+   "reason": "Roosevelt only expressed interest; no decision to build is stated."
+  },
+  {
+   "id": "P-494e4d79",
+   "verdict": "partly",
+   "reason": "Passage says they may one day become planetary systems, not that they are."
+  },
+  {
+   "id": "P-49d7797e",
+   "verdict": "not",
+   "reason": "Passage mentions neither Soviet control, Western vulnerability, nor a two-year crisis."
+  },
+  {
+   "id": "P-49e90ad7",
+   "verdict": "partly",
+   "reason": "The record standing for two years is not mentioned."
+  },
+  {
+   "id": "P-4a216ebb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4a8bc8f6",
+   "verdict": "partly",
+   "reason": "Investigation found either a ruptured line or a leaking valve, not definitively rupture."
+  },
+  {
+   "id": "P-4abdfa56",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4aed22ba",
+   "verdict": "partly",
+   "reason": "Flight time was reduced to 12 years, not 13."
+  },
+  {
+   "id": "P-4b06cc16",
+   "verdict": "partly",
+   "reason": "Only says 700 underestimates by factor 3–4; no exact 2,800."
+  },
+  {
+   "id": "P-4b157bd8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4b2f9099",
+   "verdict": "partly",
+   "reason": "Act directed a feasibility study, not construction of the network."
+  },
+  {
+   "id": "P-4b470c05",
+   "verdict": "partly",
+   "reason": "Borrowing most of the sum is not mentioned."
+  },
+  {
+   "id": "P-4b6ce1f0",
+   "verdict": "partly",
+   "reason": "Reason given was crew rescue experience, not upper stage hitting the moon."
+  },
+  {
+   "id": "P-4be9959e",
+   "verdict": "partly",
+   "reason": "Passage specifies public lands; statement omits that the acres were public land."
+  },
+  {
+   "id": "P-4c7e2190",
+   "verdict": "partly",
+   "reason": "Passage compares only freshwater in the ground with liquid surface freshwater."
+  },
+  {
+   "id": "P-4cb25a33",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4cddcc98",
+   "verdict": "not",
+   "reason": "Nothing about planetary alignment or a 175-year cycle."
+  },
+  {
+   "id": "P-4d7e530a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4db52aa2",
+   "verdict": "partly",
+   "reason": "Act authorized and designated construction; it does not say the miles were built."
+  },
+  {
+   "id": "P-4dd966cb",
+   "verdict": "partly",
+   "reason": "Passage covers recorded earthquakes only, not all of Earth's history."
+  },
+  {
+   "id": "P-4e15457e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-4fe1a823",
+   "verdict": "partly",
+   "reason": "Passage says December 1918, not December 1909."
+  },
+  {
+   "id": "P-504221da",
+   "verdict": "partly",
+   "reason": "Passage says the alignment occurs about every 175 years, not 675."
+  },
+  {
+   "id": "P-507471ba",
+   "verdict": "partly",
+   "reason": "Passage says 160 acres, not 130."
+  },
+  {
+   "id": "P-507b1d61",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-50d7bc38",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-50ebf2aa",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5101182c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-51714e72",
+   "verdict": "not",
+   "reason": "Passage says nothing about Sitkinak Island or past ruptures."
+  },
+  {
+   "id": "P-5176354e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-51957b6e",
+   "verdict": "not",
+   "reason": "Nothing about the Committee, Lewis Hine, 1908 or documenting child labor."
+  },
+  {
+   "id": "P-51b449e8",
+   "verdict": "partly",
+   "reason": "Passage says more than 10,000 trajectories, not 90,000."
+  },
+  {
+   "id": "P-523f04d9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-531b0083",
+   "verdict": "partly",
+   "reason": "Passage says nearly 300 experiments, not almost 100."
+  },
+  {
+   "id": "P-53d97e21",
+   "verdict": "not",
+   "reason": "Passage says TVA was asked to tackle these problems, not that it solved them."
+  },
+  {
+   "id": "P-53ff5981",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-542edea7",
+   "verdict": "not",
+   "reason": "Passage concerns power sources, not trajectories examined or chosen."
+  },
+  {
+   "id": "P-549ce514",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-55429c67",
+   "verdict": "partly",
+   "reason": "Passage does not say the first act had been struck down."
+  },
+  {
+   "id": "P-558a8c1c",
+   "verdict": "partly",
+   "reason": "Passage says about 80,000 square miles, not 89,000."
+  },
+  {
+   "id": "P-55d8abd5",
+   "verdict": "partly",
+   "reason": "Passage says 13 hours, not 73."
+  },
+  {
+   "id": "P-56e0a35c",
+   "verdict": "partly",
+   "reason": "Passage says last 1,000 years, not 10,000 years."
+  },
+  {
+   "id": "P-56e72eca",
+   "verdict": "partly",
+   "reason": "No causal link between tobacco's falling value and sugar thriving."
+  },
+  {
+   "id": "P-56f7353c",
+   "verdict": "partly",
+   "reason": "Passage does not say the last servicing mission was in 2009."
+  },
+  {
+   "id": "P-57ba5dca",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-57e56332",
+   "verdict": "partly",
+   "reason": "Only some snow and ice melted, not the entire ice cap."
+  },
+  {
+   "id": "P-58445b20",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5892cd1f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5a747bbf",
+   "verdict": "not",
+   "reason": "Passage says nothing about Roosevelt, toll superhighways or jobs."
+  },
+  {
+   "id": "P-5a868b18",
+   "verdict": "partly",
+   "reason": "Passage says 40,000 miles, not 400,000."
+  },
+  {
+   "id": "P-5ac17a81",
+   "verdict": "partly",
+   "reason": "Passage does not say this was the first picture showing Saturn and Earth."
+  },
+  {
+   "id": "P-5ac99733",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5b232440",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5b48c632",
+   "verdict": "partly",
+   "reason": "Passage does not say they could not afford longer journeys."
+  },
+  {
+   "id": "P-5c1aa230",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5d6cfb4e",
+   "verdict": "not",
+   "reason": "The 1 inch refers to all atmospheric water, not one day's precipitation."
+  },
+  {
+   "id": "P-5d6f960b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-5e5fed46",
+   "verdict": "partly",
+   "reason": "Passage says about 2 million children, not 2 billion."
+  },
+  {
+   "id": "P-5e72d4ec",
+   "verdict": "not",
+   "reason": "Passage says over 23,000 papers, not more than 73,000."
+  },
+  {
+   "id": "P-5eb71b38",
+   "verdict": "partly",
+   "reason": "Nothing about hundreds of workers dying."
+  },
+  {
+   "id": "P-60130bfa",
+   "verdict": "partly",
+   "reason": "Passage says the study began in 2004, not 2001."
+  },
+  {
+   "id": "P-606c0811",
+   "verdict": "partly",
+   "reason": "Maps date from 1858, not 1855."
+  },
+  {
+   "id": "P-61acaa24",
+   "verdict": "not",
+   "reason": "Causality reversed: the landslide depressurized the magma, triggering explosions."
+  },
+  {
+   "id": "P-623aafd6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-634911d7",
+   "verdict": "partly",
+   "reason": "Wilson only suggested this; no measurements are mentioned."
+  },
+  {
+   "id": "P-63de1dcc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-63ff39a9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-65086f37",
+   "verdict": "partly",
+   "reason": "Passage says exposure can cause bleaching, not that it always does."
+  },
+  {
+   "id": "P-65546370",
+   "verdict": "partly",
+   "reason": "Passage says 520 million tons, not billion."
+  },
+  {
+   "id": "P-6598899b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-669b9aeb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6733be81",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-67bb7670",
+   "verdict": "not",
+   "reason": "Nothing about a first major cession or a series of 19th-century expansions."
+  },
+  {
+   "id": "P-680e1521",
+   "verdict": "partly",
+   "reason": "Only some individual flows cover up to 130 square miles, not all together."
+  },
+  {
+   "id": "P-69bd133f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6a0d1ec0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6a822a13",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6a85a477",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6b56fcbe",
+   "verdict": "partly",
+   "reason": "Passage says 14 other parks, not 84; lack of direction omission is minor."
+  },
+  {
+   "id": "P-6b7c6c09",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6b8b8249",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6d4d75c7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6d8c2111",
+   "verdict": "not",
+   "reason": "Passage says nothing about where the earthquake was felt."
+  },
+  {
+   "id": "P-6dbad1e7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6e256da4",
+   "verdict": "partly",
+   "reason": "Jefferson only wondered about authority; he is not said to deem it unconstitutional."
+  },
+  {
+   "id": "P-6e7b1559",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6edc8cf0",
+   "verdict": "partly",
+   "reason": "Doubling of the data rate is not mentioned."
+  },
+  {
+   "id": "P-6efe0c11",
+   "verdict": "partly",
+   "reason": "Seeing farther than any ground telescope is not stated."
+  },
+  {
+   "id": "P-6efe2e25",
+   "verdict": "partly",
+   "reason": "The 10,000 Chinese laborers worked for Central Pacific, not Union Pacific."
+  },
+  {
+   "id": "P-6f1922cb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6f242d48",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6f889520",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-6f8c0f66",
+   "verdict": "partly",
+   "reason": "Plafker interpreted the quake; passage does not say he predicted it."
+  },
+  {
+   "id": "P-6fb4fd50",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-70518098",
+   "verdict": "partly",
+   "reason": "Passage says million years, not billion."
+  },
+  {
+   "id": "P-70a6ddd5",
+   "verdict": "partly",
+   "reason": "Early support was for the idea; not attributed to the Republican party."
+  },
+  {
+   "id": "P-716e38fc",
+   "verdict": "partly",
+   "reason": "Passage says about 4.5 minutes, not 8.5."
+  },
+  {
+   "id": "P-720ecb21",
+   "verdict": "partly",
+   "reason": "Passage says scant relevant data, not none at all."
+  },
+  {
+   "id": "P-7319e409",
+   "verdict": "partly",
+   "reason": "Last concrete was placed May 29, 1935, not May 23."
+  },
+  {
+   "id": "P-73b57f9f",
+   "verdict": "partly",
+   "reason": "Passage says \"at least twice\", not \"only twice\"."
+  },
+  {
+   "id": "P-73cba198",
+   "verdict": "partly",
+   "reason": "Figure covers dam, powerplant and appurtenant works, not the dam alone."
+  },
+  {
+   "id": "P-753397ef",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-75d5b1ba",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-7649835b",
+   "verdict": "partly",
+   "reason": "Passage says next few hundred years, not few thousand."
+  },
+  {
+   "id": "P-774a3b06",
+   "verdict": "partly",
+   "reason": "Passage calls it the principal model, not the only one."
+  },
+  {
+   "id": "P-77bb3a66",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-78b0f38e",
+   "verdict": "partly",
+   "reason": "Passage gives a theoretical prediction; no dating or confirming observation is reported."
+  },
+  {
+   "id": "P-79be9f2c",
+   "verdict": "partly",
+   "reason": "Passage says 5,862,000 barrels, not 58,620,000."
+  },
+  {
+   "id": "P-7a3f5b72",
+   "verdict": "partly",
+   "reason": "Only the northernmost 296 miles ruptured, not a whole 296-mile fault."
+  },
+  {
+   "id": "P-7bb2c383",
+   "verdict": "partly",
+   "reason": "Passage says some people believed this, not scientists generally."
+  },
+  {
+   "id": "P-7bd3955f",
+   "verdict": "partly",
+   "reason": "Proposal dated 1906, not 1899."
+  },
+  {
+   "id": "P-7d057b66",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-7d27541c",
+   "verdict": "not",
+   "reason": "No claim of being first, short-staple cotton, or fifty pounds daily."
+  },
+  {
+   "id": "P-7d61bfed",
+   "verdict": "partly",
+   "reason": "Passage says Marshall proposed assistance, not that he drafted the act."
+  },
+  {
+   "id": "P-7e451910",
+   "verdict": "not",
+   "reason": "Passage describes glides, not powered flights, and no per-brother count."
+  },
+  {
+   "id": "P-7eb1c328",
+   "verdict": "partly",
+   "reason": "Nothing about ash burying whole forests."
+  },
+  {
+   "id": "P-7eda3923",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-7f3066e1",
+   "verdict": "partly",
+   "reason": "Nothing says Stoeckl kept a share of the sum."
+  },
+  {
+   "id": "P-7f46a87e",
+   "verdict": "not",
+   "reason": "Tank was removed from Apollo 10's module before flight and damaged then."
+  },
+  {
+   "id": "P-803f9280",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-8106c126",
+   "verdict": "partly",
+   "reason": "Nothing about ending out-migration."
+  },
+  {
+   "id": "P-8120bf09",
+   "verdict": "partly",
+   "reason": "Passage says most, not all, within half a mile; pumping not mentioned."
+  },
+  {
+   "id": "P-8240f832",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-828036af",
+   "verdict": "partly",
+   "reason": "Passage says 28.5 pounds remained, not 18.5."
+  },
+  {
+   "id": "P-8323d106",
+   "verdict": "partly",
+   "reason": "Peak occurred in June 1934, not June 1936."
+  },
+  {
+   "id": "P-8360aff6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-83d700b3",
+   "verdict": "partly",
+   "reason": "Whitney's hopes are not mentioned."
+  },
+  {
+   "id": "P-8443f5eb",
+   "verdict": "partly",
+   "reason": "Passage says 5.5 million years, not billion."
+  },
+  {
+   "id": "P-8466646e",
+   "verdict": "partly",
+   "reason": "Prison sentences for poachers are not mentioned."
+  },
+  {
+   "id": "P-84e889fa",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-866d1152",
+   "verdict": "partly",
+   "reason": "Trajectories were studied; nothing says they were calculated by hand."
+  },
+  {
+   "id": "P-8687acdb",
+   "verdict": "partly",
+   "reason": "Training is not mentioned; passage says they reacted spontaneously."
+  },
+  {
+   "id": "P-86e1fc6b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-874984c1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-87712ae6",
+   "verdict": "partly",
+   "reason": "Passage says tides have little to do with them, not nothing whatsoever."
+  },
+  {
+   "id": "P-88a7d379",
+   "verdict": "not",
+   "reason": "Passage concerns remaining oxygen, not engine or third-stage burn times."
+  },
+  {
+   "id": "P-8908655a",
+   "verdict": "not",
+   "reason": "Passage gives neither the earthquake's duration nor its ranking by power."
+  },
+  {
+   "id": "P-8aebf61c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-8af7f8df",
+   "verdict": "partly",
+   "reason": "Passage dates the message December 19, not December 14."
+  },
+  {
+   "id": "P-8ba23047",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-8bab0886",
+   "verdict": "partly",
+   "reason": "Passage says first to address a region's total resource needs, not natural resources."
+  },
+  {
+   "id": "P-8bcd299a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-8c76861b",
+   "verdict": "partly",
+   "reason": "Passage reports a couple of minor surprises, not none."
+  },
+  {
+   "id": "P-8c8a81ab",
+   "verdict": "not",
+   "reason": "Passage says $13.3 billion, not $63.3 billion."
+  },
+  {
+   "id": "P-8df28e4f",
+   "verdict": "partly",
+   "reason": "Passage says oceans hold about 96.5 percent, not 26.5 percent."
+  },
+  {
+   "id": "P-8e18a620",
+   "verdict": "partly",
+   "reason": "Passage says most was shipped to England or New England, not England alone."
+  },
+  {
+   "id": "P-8e56bbe7",
+   "verdict": "partly",
+   "reason": "Famine is not mentioned."
+  },
+  {
+   "id": "P-8e962109",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-8fa69f96",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-8fba9b40",
+   "verdict": "not",
+   "reason": "Passage reports 2005 Caribbean reef loss, not survival or subsequent stress."
+  },
+  {
+   "id": "P-90471de9",
+   "verdict": "partly",
+   "reason": "Machine was damaged beyond easy repair, not destroyed."
+  },
+  {
+   "id": "P-90605013",
+   "verdict": "not",
+   "reason": "Passage gives generating capacity only, nothing about service area."
+  },
+  {
+   "id": "P-906ed19c",
+   "verdict": "partly",
+   "reason": "Passage says some coral died, not most."
+  },
+  {
+   "id": "P-90805f0d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-9165f489",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-916f4777",
+   "verdict": "partly",
+   "reason": "The 27,000 megawatts covers all facilities, not only hydroelectric dams."
+  },
+  {
+   "id": "P-917ccf49",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-91b3c974",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-91d44ff2",
+   "verdict": "partly",
+   "reason": "The seven years ran from April 20, 1931, not 1930."
+  },
+  {
+   "id": "P-92784dd6",
+   "verdict": "partly",
+   "reason": "The 2 million also included fields, stores and city streets."
+  },
+  {
+   "id": "P-927d4886",
+   "verdict": "partly",
+   "reason": "Eisenhower participated in the convoy; passage does not say he led it."
+  },
+  {
+   "id": "P-928097d1",
+   "verdict": "partly",
+   "reason": "Passage does not say the ambiguity was deliberately chosen to allow fraud."
+  },
+  {
+   "id": "P-9339177b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-93455310",
+   "verdict": "partly",
+   "reason": "Nothing says the railroad was the most discussed improvement."
+  },
+  {
+   "id": "P-93c904a9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-93d1b8e0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-93e02bd5",
+   "verdict": "not",
+   "reason": "Passage only addresses caldera eruption probability, not likely hazards over centuries."
+  },
+  {
+   "id": "P-94849e8b",
+   "verdict": "not",
+   "reason": "Passage reports these only as opponents' charges, not as facts."
+  },
+  {
+   "id": "P-94abb9f6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-95688323",
+   "verdict": "partly",
+   "reason": "Passage does not say the decision was unanimous."
+  },
+  {
+   "id": "P-95abe3c0",
+   "verdict": "partly",
+   "reason": "Passage says six months after the expedition, not after it set out."
+  },
+  {
+   "id": "P-9639692d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-972f5779",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-973f3e96",
+   "verdict": "partly",
+   "reason": "Passage mentions vulnerability to Soviet expansionism, not an imminent attack."
+  },
+  {
+   "id": "P-97b4ed28",
+   "verdict": "partly",
+   "reason": "Passage says past 2.1 million years, not 7.1 million."
+  },
+  {
+   "id": "P-99af5f83",
+   "verdict": "partly",
+   "reason": "Nothing about towns losing much of their population."
+  },
+  {
+   "id": "P-9a3f144a",
+   "verdict": "partly",
+   "reason": "About 120 feet is distance from the rail, not height."
+  },
+  {
+   "id": "P-9aa4cfa3",
+   "verdict": "partly",
+   "reason": "Passage says after 1800, not 1801."
+  },
+  {
+   "id": "P-9b4a4aaa",
+   "verdict": "partly",
+   "reason": "Report helped spark the movement; it did not do so alone."
+  },
+  {
+   "id": "P-9c006798",
+   "verdict": "partly",
+   "reason": "Authorization ran through fiscal year 1969, not 1967."
+  },
+  {
+   "id": "P-9c3b1174",
+   "verdict": "partly",
+   "reason": "Passage says more than 10,000 trajectories, not 100,000."
+  },
+  {
+   "id": "P-9cddb4e0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-9ceaf135",
+   "verdict": "partly",
+   "reason": "Passage refers to U.S. reefs in the Caribbean, not all Caribbean reefs."
+  },
+  {
+   "id": "P-9cfae641",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-9da409ca",
+   "verdict": "partly",
+   "reason": "Passage says several attempts failed from 1954, not every attempt from 1953."
+  },
+  {
+   "id": "P-9dcc3c91",
+   "verdict": "partly",
+   "reason": "John Muir's campaign is not mentioned."
+  },
+  {
+   "id": "P-9e82efeb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-9ed94419",
+   "verdict": "partly",
+   "reason": "Passage says many other places along the rupture, not everywhere."
+  },
+  {
+   "id": "P-9fae5f9e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-9fc1d6e4",
+   "verdict": "partly",
+   "reason": "Passage says the normal supply was lost, not all electricity, light and water."
+  },
+  {
+   "id": "P-a11cf85e",
+   "verdict": "partly",
+   "reason": "Departure from land policy is stated; fierce resistance is not."
+  },
+  {
+   "id": "P-a29b83ce",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-a2a8710d",
+   "verdict": "partly",
+   "reason": "Passage gives the period as 1862 to 1904, not 1897."
+  },
+  {
+   "id": "P-a2c274c5",
+   "verdict": "partly",
+   "reason": "Refusal concerned money for ineffective administration, not all further national park spending."
+  },
+  {
+   "id": "P-a4cb4e66",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-a4d4dfad",
+   "verdict": "partly",
+   "reason": "Gaps came from contraction during cooling; no cracking is mentioned."
+  },
+  {
+   "id": "P-a4d5a251",
+   "verdict": "not",
+   "reason": "Passage says nothing about marine propeller theory or its data."
+  },
+  {
+   "id": "P-a513d7e9",
+   "verdict": "partly",
+   "reason": "Passage names lift and control only, not all remaining problems of flight."
+  },
+  {
+   "id": "P-a5651986",
+   "verdict": "partly",
+   "reason": "Passage says Duke exposed the crew to measles, not that he infected them."
+  },
+  {
+   "id": "P-a6ce4ec1",
+   "verdict": "partly",
+   "reason": "Passage gives September 29, not September 23."
+  },
+  {
+   "id": "P-a712fe61",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-a73a5e84",
+   "verdict": "partly",
+   "reason": "Passage counts only exceedingly large eruptions, not all volcanic eruptions."
+  },
+  {
+   "id": "P-a7de45a2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-a86df912",
+   "verdict": "partly",
+   "reason": "Passage notes German advantage and Allied mobility, not that autobahns decided the campaign."
+  },
+  {
+   "id": "P-a8a17df6",
+   "verdict": "partly",
+   "reason": "No claim that lower power explains why Wrights flew and Langley didn't."
+  },
+  {
+   "id": "P-a8f3f557",
+   "verdict": "not",
+   "reason": "Nothing about dams or electricity bringing the most dramatic change."
+  },
+  {
+   "id": "P-aa51538d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-aa665280",
+   "verdict": "partly",
+   "reason": "Passage says most powerful in U.S. history, not ever recorded."
+  },
+  {
+   "id": "P-aa97417b",
+   "verdict": "not",
+   "reason": "Passage concerns boiling off tank oxygen, not lunar module energy use."
+  },
+  {
+   "id": "P-aae47d97",
+   "verdict": "not",
+   "reason": "Passage says researchers will evaluate this; no finding is reported."
+  },
+  {
+   "id": "P-ab235c58",
+   "verdict": "partly",
+   "reason": "Passage says some river water comes from groundwater, not most."
+  },
+  {
+   "id": "P-ab8498a9",
+   "verdict": "partly",
+   "reason": "Pressure to keep the launch date is not mentioned."
+  },
+  {
+   "id": "P-aba95c01",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ac10022c",
+   "verdict": "not",
+   "reason": "171 days 13 hours is the three crews' combined total, not each."
+  },
+  {
+   "id": "P-ad423885",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ae513818",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-af2304a3",
+   "verdict": "partly",
+   "reason": "Passage says April 20, 1931, not April 10."
+  },
+  {
+   "id": "P-af9d6c4d",
+   "verdict": "partly",
+   "reason": "The offer was in 1866, not 1870."
+  },
+  {
+   "id": "P-afb8d089",
+   "verdict": "partly",
+   "reason": "Passage says Voyager 1 may be first, not that it will."
+  },
+  {
+   "id": "P-b0dd693a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b11d9915",
+   "verdict": "partly",
+   "reason": "Passage says TVA serves this area, not that it owns it."
+  },
+  {
+   "id": "P-b13af556",
+   "verdict": "partly",
+   "reason": "Reason was inability to find suitable lightweight engine, not expense."
+  },
+  {
+   "id": "P-b1bc5f69",
+   "verdict": "partly",
+   "reason": "Use mainly by speculators is not mentioned."
+  },
+  {
+   "id": "P-b1e76ee3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b23615e2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b23bd92e",
+   "verdict": "partly",
+   "reason": "Passage says $25 billion was authorized, not that the network cost that."
+  },
+  {
+   "id": "P-b23e0072",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b3729feb",
+   "verdict": "partly",
+   "reason": "Passage mentions a 1906 proposal, not introduction of a bill in Congress."
+  },
+  {
+   "id": "P-b41e1c95",
+   "verdict": "partly",
+   "reason": "Passage gives 1919, not 1912."
+  },
+  {
+   "id": "P-b4fc1648",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b5d54587",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b613c21a",
+   "verdict": "partly",
+   "reason": "174 million acres is the total granted, not the amount for each railroad."
+  },
+  {
+   "id": "P-b61a31e9",
+   "verdict": "partly",
+   "reason": "The census was in 1900, not 1906."
+  },
+  {
+   "id": "P-b6a36b00",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b6cafe06",
+   "verdict": "partly",
+   "reason": "The passage gives no cause; lack of federal money is not mentioned."
+  },
+  {
+   "id": "P-b6fdf8ab",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b773f530",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b782136c",
+   "verdict": "partly",
+   "reason": "Passage says 225-200 million years ago, not 125 to 200."
+  },
+  {
+   "id": "P-b786eb98",
+   "verdict": "partly",
+   "reason": "March 30 is the date of agreement, not of payment."
+  },
+  {
+   "id": "P-b7c34b57",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b89e5219",
+   "verdict": "partly",
+   "reason": "Passage says over a thousand glides, not more than a million."
+  },
+  {
+   "id": "P-b8ba2147",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b9841fc5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b99048a3",
+   "verdict": "partly",
+   "reason": "Passage says about 120 feet, not 920 feet."
+  },
+  {
+   "id": "P-b9c83d3c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-b9ff56d6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-bab17937",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-bb3b7d4e",
+   "verdict": "partly",
+   "reason": "Passage cites the 1860 Republican platform, not 1854."
+  },
+  {
+   "id": "P-bc40e801",
+   "verdict": "partly",
+   "reason": "Passage says last 1,000 years, not 1,900."
+  },
+  {
+   "id": "P-bc75df2d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-bd06179a",
+   "verdict": "partly",
+   "reason": "Engines burned 34 seconds longer, not 74."
+  },
+  {
+   "id": "P-bd08eada",
+   "verdict": "partly",
+   "reason": "Passage says 296 miles, not 266."
+  },
+  {
+   "id": "P-bd7711b8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-bd981e52",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-bdcb4ca7",
+   "verdict": "partly",
+   "reason": "$865 million covers launch, operations and batteries, not just building spacecraft."
+  },
+  {
+   "id": "P-bde42c70",
+   "verdict": "partly",
+   "reason": "Marshall proposed that Europeans create a plan; he presented no finished one."
+  },
+  {
+   "id": "P-be5ba0c0",
+   "verdict": "partly",
+   "reason": "Passage says $7.2 million, not $7.2 billion."
+  },
+  {
+   "id": "P-bea5b264",
+   "verdict": "not",
+   "reason": "Passage gives only the maximum penalty, banishment; no prison or actual sentence."
+  },
+  {
+   "id": "P-bed84529",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-bee4b507",
+   "verdict": "partly",
+   "reason": "Passage says lifetime was extended; no guarantee of another decade."
+  },
+  {
+   "id": "P-bf039d49",
+   "verdict": "not",
+   "reason": "No census report is mentioned; only reformers condemning child labor."
+  },
+  {
+   "id": "P-bfbb02e3",
+   "verdict": "not",
+   "reason": "96.5 percent is oceans' share of water; surface water coverage is 71 percent."
+  },
+  {
+   "id": "P-c0854234",
+   "verdict": "not",
+   "reason": "175 years is how often the alignment recurs, not orbital periods."
+  },
+  {
+   "id": "P-c1141662",
+   "verdict": "partly",
+   "reason": "Passage says $25 billion, not $25 million."
+  },
+  {
+   "id": "P-c2451f32",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-c287a138",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-c2c191de",
+   "verdict": "partly",
+   "reason": "Passage says 4,360,000 cubic yards, not 43,600,000."
+  },
+  {
+   "id": "P-c30a76cd",
+   "verdict": "partly",
+   "reason": "Passage cites expense of building the spacecraft, not risk."
+  },
+  {
+   "id": "P-c30dac5e",
+   "verdict": "partly",
+   "reason": "Passage says one of the five largest, not the largest."
+  },
+  {
+   "id": "P-c37809c6",
+   "verdict": "partly",
+   "reason": "Bill was promoted in late 1871 and early 1872, not 1877."
+  },
+  {
+   "id": "P-c37dc755",
+   "verdict": "partly",
+   "reason": "Markets are one listed benefit; not called the main purpose."
+  },
+  {
+   "id": "P-c3a8c001",
+   "verdict": "partly",
+   "reason": "Technique was first demonstrated by Mariner 10, not the Voyagers."
+  },
+  {
+   "id": "P-c3fa035b",
+   "verdict": "partly",
+   "reason": "Passage says more than 60 miles, not more than 70."
+  },
+  {
+   "id": "P-c4b22ea1",
+   "verdict": "partly",
+   "reason": "Passage gives the year as 2013, not 2006."
+  },
+  {
+   "id": "P-c4ba1b37",
+   "verdict": "partly",
+   "reason": "Passage says comparatively few could afford it, not that none could."
+  },
+  {
+   "id": "P-c4c4c8b7",
+   "verdict": "partly",
+   "reason": "Passage says \"most likely\" and \"not necessarily\"; it does not rule out activity."
+  },
+  {
+   "id": "P-c4d9a1ef",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-c4f647d4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-c5d63135",
+   "verdict": "partly",
+   "reason": "Passage dates the bleaching loss to 2005, not 2008."
+  },
+  {
+   "id": "P-c5e2828d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-c7817c8e",
+   "verdict": "partly",
+   "reason": "Poachers threatened to exterminate bison; passage doesn't say they did."
+  },
+  {
+   "id": "P-c7b888b3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-c88dceed",
+   "verdict": "partly",
+   "reason": "Episodes began with the October 1980 eruption, not October 1987."
+  },
+  {
+   "id": "P-c9dfec0d",
+   "verdict": "partly",
+   "reason": "Passage says 1886, not 1882."
+  },
+  {
+   "id": "P-ca2979f7",
+   "verdict": "partly",
+   "reason": "Mattingly lacked immunity; passage does not say he fell ill."
+  },
+  {
+   "id": "P-cc306ad3",
+   "verdict": "partly",
+   "reason": "Passage gives no ranking placing speculators ahead of the other recipients."
+  },
+  {
+   "id": "P-cc45955f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-cc644b57",
+   "verdict": "partly",
+   "reason": "Passage does not say a hardened dome prevented explosions."
+  },
+  {
+   "id": "P-cd2c7d91",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ce0ca6da",
+   "verdict": "partly",
+   "reason": "Passage names only Union soldiers, not veterans of both armies."
+  },
+  {
+   "id": "P-ce4a206d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ce56ff1f",
+   "verdict": "partly",
+   "reason": "Electricity was the most dramatic change, not the only one noticed."
+  },
+  {
+   "id": "P-ce678b94",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ce6900b1",
+   "verdict": "partly",
+   "reason": "No bonus is mentioned."
+  },
+  {
+   "id": "P-ceed5c30",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-cf44f943",
+   "verdict": "partly",
+   "reason": "Passage says 1995 and 1998, not 1997."
+  },
+  {
+   "id": "P-cfb7d0a2",
+   "verdict": "partly",
+   "reason": "Passage refers to the 1906 displacements, not 1904."
+  },
+  {
+   "id": "P-cfee7d24",
+   "verdict": "partly",
+   "reason": "Passage attributes the thermal stress to the 2005 event, not 2011."
+  },
+  {
+   "id": "P-d03028ea",
+   "verdict": "not",
+   "reason": "Passage says nothing about Voyager 1 detecting the heliopause."
+  },
+  {
+   "id": "P-d031ba6f",
+   "verdict": "partly",
+   "reason": "Passage says construction began in 1863, not 1854."
+  },
+  {
+   "id": "P-d04154f4",
+   "verdict": "partly",
+   "reason": "Nothing about the stage being left over from a cancelled moon landing."
+  },
+  {
+   "id": "P-d0a81c62",
+   "verdict": "partly",
+   "reason": "Passage says yield of raw cotton doubled, not income."
+  },
+  {
+   "id": "P-d0aa832f",
+   "verdict": "partly",
+   "reason": "Passage says ratification stalled, not that the amendment was defeated for good."
+  },
+  {
+   "id": "P-d0d7ddde",
+   "verdict": "partly",
+   "reason": "No \"soon\", and the long quiet is not given as the reason."
+  },
+  {
+   "id": "P-d122af96",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d1296ddf",
+   "verdict": "partly",
+   "reason": "70 times is an upper limit for extremely faint objects; generally at least 10."
+  },
+  {
+   "id": "P-d157d876",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d16491e1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d1a31508",
+   "verdict": "partly",
+   "reason": "Only social reformers began condemning it, citing detrimental effects; not \"everywhere\"."
+  },
+  {
+   "id": "P-d2c24faf",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d2eba436",
+   "verdict": "partly",
+   "reason": "Surface water was 275 billion gallons, not million."
+  },
+  {
+   "id": "P-d3328270",
+   "verdict": "not",
+   "reason": "Passage covers runoff and pollution, not cold water in Florida Keys 2010."
+  },
+  {
+   "id": "P-d3e6eb5c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d43a15b7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d45aac46",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d4b75b2a",
+   "verdict": "not",
+   "reason": "Passage mentions neither the gin's labor savings, seed removal, nor enslaved people."
+  },
+  {
+   "id": "P-d4e3545b",
+   "verdict": "partly",
+   "reason": "Nothing about Europe's economy growing faster than America's."
+  },
+  {
+   "id": "P-d5596d54",
+   "verdict": "not",
+   "reason": "Passage says over 27,000 megawatts, not more than 270,000."
+  },
+  {
+   "id": "P-d58e870a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d5ac1bf6",
+   "verdict": "partly",
+   "reason": "Passage says authorized to pay up to $10 million, not that they offered it."
+  },
+  {
+   "id": "P-d5fa7463",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d63511a9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d6861429",
+   "verdict": "partly",
+   "reason": "Passage says about 200,000 miles, not 2,000,000."
+  },
+  {
+   "id": "P-d8ccdc21",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d92807a0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-d941fb63",
+   "verdict": "partly",
+   "reason": "The death toll of about 190 is not given."
+  },
+  {
+   "id": "P-d9cb5baf",
+   "verdict": "partly",
+   "reason": "Nothing about finishing two years ahead of schedule."
+  },
+  {
+   "id": "P-da0deb4a",
+   "verdict": "partly",
+   "reason": "Other hotspots are only thought to exist, not proven."
+  },
+  {
+   "id": "P-da723098",
+   "verdict": "partly",
+   "reason": "Passage dates this to 1908, not 1910."
+  },
+  {
+   "id": "P-dba87e42",
+   "verdict": "not",
+   "reason": "Passage covers the COS spectrograph, not orbit altitude or atmospheric distortion."
+  },
+  {
+   "id": "P-dbe4217a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-dc73cfbb",
+   "verdict": "partly",
+   "reason": "Passage says $25 billion was authorized, not $15 billion."
+  },
+  {
+   "id": "P-dca17a20",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-dcbc5027",
+   "verdict": "partly",
+   "reason": "No technical fault in Voyager 1 is mentioned."
+  },
+  {
+   "id": "P-dd09d898",
+   "verdict": "partly",
+   "reason": "Passage says much of the housing was in poorer sections, not only."
+  },
+  {
+   "id": "P-dd645631",
+   "verdict": "partly",
+   "reason": "Nearly 300 covers all scientific and technical experiments, not only medical."
+  },
+  {
+   "id": "P-dd759dcc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-dd79e338",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ddbc33d4",
+   "verdict": "partly",
+   "reason": "Using up most of the fuel reserve is not mentioned."
+  },
+  {
+   "id": "P-dde77bd0",
+   "verdict": "partly",
+   "reason": "Only ultraviolet is covered; visible and near-infrared are not mentioned."
+  },
+  {
+   "id": "P-de578987",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-de5b5704",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-debf7e87",
+   "verdict": "partly",
+   "reason": "Passage says up to 70 times, not 76."
+  },
+  {
+   "id": "P-deff2017",
+   "verdict": "partly",
+   "reason": "Blocked shipping for weeks is not mentioned."
+  },
+  {
+   "id": "P-e03b35f4",
+   "verdict": "partly",
+   "reason": "Passage gives 1877 for the removal, not 1880."
+  },
+  {
+   "id": "P-e0f47b8b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e15e27d1",
+   "verdict": "partly",
+   "reason": "Average was 3,500, not 35,000."
+  },
+  {
+   "id": "P-e2838315",
+   "verdict": "partly",
+   "reason": "Passage gives these figures for 2010, not 2012."
+  },
+  {
+   "id": "P-e2c48687",
+   "verdict": "partly",
+   "reason": "Passage says 1890, not 1891."
+  },
+  {
+   "id": "P-e30e5828",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e379a91f",
+   "verdict": "partly",
+   "reason": "Maps show his version of a possible fit; no proof is claimed."
+  },
+  {
+   "id": "P-e3a9feb2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e3c2171d",
+   "verdict": "partly",
+   "reason": "Message followed Marshall's ideas; his insistence is not mentioned."
+  },
+  {
+   "id": "P-e40dbeea",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e48309f7",
+   "verdict": "partly",
+   "reason": "Passage does not say the network records every earthquake."
+  },
+  {
+   "id": "P-e4cee089",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e59a1e14",
+   "verdict": "partly",
+   "reason": "Passage does not say the arguments concerned tourist income."
+  },
+  {
+   "id": "P-e5b9b533",
+   "verdict": "partly",
+   "reason": "Funding was the main controversy, not the only dispute."
+  },
+  {
+   "id": "P-e7742df2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e84b240f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e85fe070",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-e8f26af2",
+   "verdict": "partly",
+   "reason": "Mission will determine whether life-supporting places exist; existence isn't established."
+  },
+  {
+   "id": "P-e99f00ff",
+   "verdict": "partly",
+   "reason": "Passage dates Whitney's improvements to 1794, not 1793."
+  },
+  {
+   "id": "P-e9e92d9c",
+   "verdict": "partly",
+   "reason": "Passage says 40,000 miles, not 49,000."
+  },
+  {
+   "id": "P-e9fccc95",
+   "verdict": "partly",
+   "reason": "Groundwater figure is 79.3 billion gallons, not 72.3 billion."
+  },
+  {
+   "id": "P-ea14a8de",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ea1970cc",
+   "verdict": "partly",
+   "reason": "Dome reached 876 feet above crater floor; summit not raised."
+  },
+  {
+   "id": "P-eacc4943",
+   "verdict": "partly",
+   "reason": "Passage says the study began in 2004, not that Cassini launched then."
+  },
+  {
+   "id": "P-eb333761",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-eb7f3a3b",
+   "verdict": "partly",
+   "reason": "Passage doesn't call its size unimportant or knowledge the only significance."
+  },
+  {
+   "id": "P-eba53620",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ec4ecaa5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ec51bc32",
+   "verdict": "partly",
+   "reason": "Passage reports 189 deaths elsewhere, not 689."
+  },
+  {
+   "id": "P-ece995a7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ecf192d6",
+   "verdict": "partly",
+   "reason": "India is not mentioned in the passage."
+  },
+  {
+   "id": "P-edb712b0",
+   "verdict": "partly",
+   "reason": "Only parts rise and fall, by up to 1 cm; not whole region rising."
+  },
+  {
+   "id": "P-edbfee52",
+   "verdict": "partly",
+   "reason": "Complete darkness was in Spokane, not across the United States."
+  },
+  {
+   "id": "P-eea74702",
+   "verdict": "not",
+   "reason": "Passage mentions neither a five-year design life nor a two-planet mission."
+  },
+  {
+   "id": "P-eebd0087",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-eec7fc11",
+   "verdict": "partly",
+   "reason": "5.5 million years is Kauai's oldest rock, not the whole chain's maximum."
+  },
+  {
+   "id": "P-f049c784",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-f092e695",
+   "verdict": "partly",
+   "reason": "Remaining power was 20 percent, not 24 percent."
+  },
+  {
+   "id": "P-f0cdf365",
+   "verdict": "partly",
+   "reason": "Passage says \"one of the greatest\" hazards, in Anchorage, not all Alaska."
+  },
+  {
+   "id": "P-f150a069",
+   "verdict": "not",
+   "reason": "Passage concerns Yellowstone ground movement, not Hawaiian seafarers or island ages."
+  },
+  {
+   "id": "P-f165525b",
+   "verdict": "not",
+   "reason": "Passage concerns subduction ruptures near Sitkinak Island, not Anchorage landslide hazards."
+  },
+  {
+   "id": "P-f1bae8c3",
+   "verdict": "partly",
+   "reason": "Passage says the dome reached 876 feet, not 376."
+  },
+  {
+   "id": "P-f3ffdd1b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-f4385732",
+   "verdict": "partly",
+   "reason": "Passage says \"likely\", not certain."
+  },
+  {
+   "id": "P-f4c470e2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-f5e157f4",
+   "verdict": "not",
+   "reason": "Passage says largest in Yellowstone, third largest in world; US not mentioned."
+  },
+  {
+   "id": "P-f60dd46c",
+   "verdict": "not",
+   "reason": "Passage concerns Reclamation's barrel use, not contractor deadlines or completion."
+  },
+  {
+   "id": "P-f6f039e9",
+   "verdict": "partly",
+   "reason": "Morgan's dismissal is not mentioned."
+  },
+  {
+   "id": "P-f757b76f",
+   "verdict": "not",
+   "reason": "Passage says nothing about sugar, Louisiana or tobacco."
+  },
+  {
+   "id": "P-f78aa57f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-f9ade07d",
+   "verdict": "not",
+   "reason": "Passage mentions maximum sentence of banishment, nothing about Langford's park visits."
+  },
+  {
+   "id": "P-f9bc55f4",
+   "verdict": "partly",
+   "reason": "Success despite difficulties is stated; quick repairs causing success is not."
+  },
+  {
+   "id": "P-f9e8113a",
+   "verdict": "partly",
+   "reason": "Passage does not attribute the San Francisco deaths to the fire."
+  },
+  {
+   "id": "P-faad91bc",
+   "verdict": "partly",
+   "reason": "Passage does not attribute stronger shaking to proximity to the fault."
+  },
+  {
+   "id": "P-fac1ca92",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-fad65893",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-fb318930",
+   "verdict": "not",
+   "reason": "Passage never says only the Wrights tested machines by flying them."
+  },
+  {
+   "id": "P-fc3580fb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-fc379ee6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-fc4fca6f",
+   "verdict": "partly",
+   "reason": "Companies were reluctant without federal assistance, not wholly unwilling to build."
+  },
+  {
+   "id": "P-fdb84e8d",
+   "verdict": "partly",
+   "reason": "Price and parties match, but the year was 1867, not 1869."
+  },
+  {
+   "id": "P-fe8997e8",
+   "verdict": "partly",
+   "reason": "Cost of extraction as the reason is not mentioned."
+  },
+  {
+   "id": "P-fee266d3",
+   "verdict": "partly",
+   "reason": "Passage only says some sources list it first, not that it was."
+  },
+  {
+   "id": "P-fee693d9",
+   "verdict": "partly",
+   "reason": "Passage says 6,500 miles, not 2,500."
+  },
+  {
+   "id": "P-ff0594e2",
+   "verdict": "not",
+   "reason": "Nothing on blast cloud distance or landslide extent; passage describes lahar formation."
+  },
+  {
+   "id": "P-ff3ee54b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "P-ff59cf17",
+   "verdict": "partly",
+   "reason": "Passage says \"most probably\"; statement presents the limitation as certain."
+  },
+  {
+   "id": "P-ff8bc188",
+   "verdict": "partly",
+   "reason": "Tests only indicated a possibility of poor insulation, not proof."
+  },
+  {
+   "id": "P-ffd273f9",
+   "verdict": "partly",
+   "reason": "500 million acres were dispersed by the Land Office, not total U.S. holdings."
+  }
+ ]
+}

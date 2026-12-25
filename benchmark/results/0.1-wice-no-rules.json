@@ -1,0 +1,615 @@
+{
+ "model": "claude-sonnet-5-6, effort medium",
+ "started": "2026-12-25T15:11:40.079Z",
+ "seconds": 49,
+ "rules": false,
+ "instructions": "a2c6fb6768fb",
+ "cases": "bf7e322adda2",
+ "batch_size": 6,
+ "seed": 1,
+ "usage": {
+  "input": 195031,
+  "cached": 0,
+  "output": 17446,
+  "cost_usd": 0.9762,
+  "calls": 20
+ },
+ "unanswered": [],
+ "answers": [
+  {
+   "id": "test00057",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test00060",
+   "verdict": "not",
+   "reason": "No mention of weddings, Namkaran, Shnathi Puja, Vedic style or Brahmin officiants."
+  },
+  {
+   "id": "test00188",
+   "verdict": "partly",
+   "reason": "No comparison with other derbies is made."
+  },
+  {
+   "id": "test00223",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test00228",
+   "verdict": "partly",
+   "reason": "\"Best known\" isn't stated; passage says current fame stems from Dandibiyo film."
+  },
+  {
+   "id": "test00231",
+   "verdict": "not",
+   "reason": "No 11 tackles or passes defended; 11 refers to total pressures."
+  },
+  {
+   "id": "test00287",
+   "verdict": "partly",
+   "reason": "Arsenal's 2002 win supported; not that 2002 was the first such final."
+  },
+  {
+   "id": "test00329",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test00454",
+   "verdict": "not",
+   "reason": "Passage contains no \"no panic\" remark or any response from Fernandes."
+  },
+  {
+   "id": "test00561",
+   "verdict": "partly",
+   "reason": "Birth name, over fifty films and five-decade career are not stated."
+  },
+  {
+   "id": "test00601",
+   "verdict": "not",
+   "reason": "Nothing about Capital One Arena, its distance, or the men's basketball team."
+  },
+  {
+   "id": "test00726",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test00737",
+   "verdict": "partly",
+   "reason": "Bristol Old Vic and advice to play anything are absent; only drama school veto."
+  },
+  {
+   "id": "test00772",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test00777",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test00837",
+   "verdict": "partly",
+   "reason": "Only Edgewater's adjacency is given; New Smyrna Beach, refuge and Space Center absent."
+  },
+  {
+   "id": "test00912",
+   "verdict": "partly",
+   "reason": "Transfer in 2001 is supported; becoming a student organization since then is not."
+  },
+  {
+   "id": "test00937",
+   "verdict": "partly",
+   "reason": "Nothing about distributing news or alerts to subscribers by email."
+  },
+  {
+   "id": "test01005",
+   "verdict": "partly",
+   "reason": "Episode title, NBC, US origin and 2006 air date are not in passage."
+  },
+  {
+   "id": "test01037",
+   "verdict": "not",
+   "reason": "No enrolment figures, out-of-school numbers or Ministry statistics appear in passage."
+  },
+  {
+   "id": "test01052",
+   "verdict": "not",
+   "reason": "No mention of the Persoon medal or Southern African Society for Plant Pathology."
+  },
+  {
+   "id": "test01062",
+   "verdict": "partly",
+   "reason": "No mention of the person or his task preparing for reintroduction."
+  },
+  {
+   "id": "test01064",
+   "verdict": "partly",
+   "reason": "Passage never says fans consider themselves fiercely left-wing."
+  },
+  {
+   "id": "test01084",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test01176",
+   "verdict": "partly",
+   "reason": "Passage doesn't say the EUROPA series highlights European culture and events."
+  },
+  {
+   "id": "test01181",
+   "verdict": "partly",
+   "reason": "Nothing about Arthur or his post-presidency being second shortest; only Polk's."
+  },
+  {
+   "id": "test01288",
+   "verdict": "partly",
+   "reason": "Passage gives one US citizen and five Japanese, not two and six."
+  },
+  {
+   "id": "test01371",
+   "verdict": "partly",
+   "reason": "Passage only announces scheduled dates; it doesn't confirm the matches were played."
+  },
+  {
+   "id": "test01426",
+   "verdict": "partly",
+   "reason": "Passage shows only a committee proposal, not that citizenship was granted thus."
+  },
+  {
+   "id": "test01447",
+   "verdict": "partly",
+   "reason": "Passage mentions a pre-season trial, not that Tyson played in friendlies."
+  },
+  {
+   "id": "test01464",
+   "verdict": "partly",
+   "reason": "No Russian translation mentioned; only Chinese translations and a revised English edition."
+  },
+  {
+   "id": "test01537",
+   "verdict": "partly",
+   "reason": "Resignation is supported; VanderMeer protesting before the decision was made is not."
+  },
+  {
+   "id": "test01606",
+   "verdict": "not",
+   "reason": "No bill, signing, Governor Sandoval or May 2017 is mentioned."
+  },
+  {
+   "id": "test01620",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test01645",
+   "verdict": "partly",
+   "reason": "Third-place finish not stated, nor that the Bermuda win was at home."
+  },
+  {
+   "id": "test01701",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test01741",
+   "verdict": "partly",
+   "reason": "The 1993 date for launching her own label is not given."
+  },
+  {
+   "id": "test01785",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test01842",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test01938",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test01979",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02052",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02149",
+   "verdict": "partly",
+   "reason": "Passage says he became senior adviser to Armstrong, not special assistant."
+  },
+  {
+   "id": "test02207",
+   "verdict": "not",
+   "reason": "Nothing about Austin, E-League selection, Zwed, the date or e-sports."
+  },
+  {
+   "id": "test02217",
+   "verdict": "partly",
+   "reason": "Passage gives approximately 20,000 fans, not 25,000."
+  },
+  {
+   "id": "test02269",
+   "verdict": "partly",
+   "reason": "Bell Media as seller and February 22 sale date unsupported; sales only planned."
+  },
+  {
+   "id": "test02272",
+   "verdict": "not",
+   "reason": "Passage never mentions Minneapolis, its fifth ranking, bicycle lanes, buses or LRT."
+  },
+  {
+   "id": "test02292",
+   "verdict": "partly",
+   "reason": "Graduation years 1993 and 1999 and the Dolan School are not mentioned."
+  },
+  {
+   "id": "test02315",
+   "verdict": "partly",
+   "reason": "Yudof wants program grown \"the right way\"; he never mentions Haskins or scandals."
+  },
+  {
+   "id": "test02326",
+   "verdict": "partly",
+   "reason": "THQ, the publisher, announced the demos; Nihilistic is not said to release them."
+  },
+  {
+   "id": "test02351",
+   "verdict": "not",
+   "reason": "Nothing about her parents, their origin, or founding the New York Daily Call."
+  },
+  {
+   "id": "test02423",
+   "verdict": "partly",
+   "reason": "Ladaria isn't named; passage gives June 29, not June 28."
+  },
+  {
+   "id": "test02480",
+   "verdict": "partly",
+   "reason": "June 2018 date and the name \"Honey Science Corporation\" are not given."
+  },
+  {
+   "id": "test02497",
+   "verdict": "partly",
+   "reason": "Passage never mentions Harris or shows she was on the team."
+  },
+  {
+   "id": "test02515",
+   "verdict": "partly",
+   "reason": "The 16th-century date is not stated in the passage."
+  },
+  {
+   "id": "test02543",
+   "verdict": "partly",
+   "reason": "No practice crash; car was retired from qualifying race due to water pump issue."
+  },
+  {
+   "id": "test02553",
+   "verdict": "partly",
+   "reason": "Passage does not say Madhavan wrote the Hindi version."
+  },
+  {
+   "id": "test02557",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02571",
+   "verdict": "partly",
+   "reason": "Comrade's name, machine-gunner role and Azeri penetration of the line are absent."
+  },
+  {
+   "id": "test02578",
+   "verdict": "partly",
+   "reason": "The Super Mario Galaxy soundtrack is not mentioned."
+  },
+  {
+   "id": "test02640",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02679",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02682",
+   "verdict": "partly",
+   "reason": "Syndication by 20th Television is not mentioned."
+  },
+  {
+   "id": "test02715",
+   "verdict": "not",
+   "reason": "Rapping return refers to the upcoming album F.E.A.R., not 2012's The Connection."
+  },
+  {
+   "id": "test02729",
+   "verdict": "partly",
+   "reason": "Leaving E1 Entertainment is not mentioned."
+  },
+  {
+   "id": "test02730",
+   "verdict": "partly",
+   "reason": "Passage doesn't describe the program as educational or about various classical music themes."
+  },
+  {
+   "id": "test02743",
+   "verdict": "partly",
+   "reason": "May 2017 IOC Emmy is there; Goldberg's involvement and 13th Emmy are not."
+  },
+  {
+   "id": "test02762",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02770",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02815",
+   "verdict": "not",
+   "reason": "Passage never mentions Dorothy Helen, her fashion sense or \"Smart Set\" columns."
+  },
+  {
+   "id": "test02816",
+   "verdict": "partly",
+   "reason": "Only death at 65 is supported; birthplace and place of death are absent."
+  },
+  {
+   "id": "test02823",
+   "verdict": "partly",
+   "reason": "Ordination not mentioned; church membership is stated only for Abernethy."
+  },
+  {
+   "id": "test02845",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02891",
+   "verdict": "partly",
+   "reason": "Passage never mentions Tite as the coach who selected the squad."
+  },
+  {
+   "id": "test02917",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02918",
+   "verdict": "partly",
+   "reason": "Bush was only booked for a one-off show; other tour dates were cancelled."
+  },
+  {
+   "id": "test02950",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test02993",
+   "verdict": "not",
+   "reason": "Nothing about Bernie Sanders, Vermont, third place or write-in draft percentages."
+  },
+  {
+   "id": "test03014",
+   "verdict": "not",
+   "reason": "No 2005 CD release is mentioned."
+  },
+  {
+   "id": "test03050",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03052",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03137",
+   "verdict": "partly",
+   "reason": "Ruth Wilson and her debut are absent; the 2014 debut was only announced."
+  },
+  {
+   "id": "test03214",
+   "verdict": "not",
+   "reason": "She says thangka techniques couldn't be recovered; no influence on her painting stated."
+  },
+  {
+   "id": "test03232",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03288",
+   "verdict": "not",
+   "reason": "Passage is only a bibliography and site navigation; onah is never discussed."
+  },
+  {
+   "id": "test03300",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03362",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03432",
+   "verdict": "partly",
+   "reason": "Sanctions lifting, nuclear deal and a rise in investment plans are not mentioned."
+  },
+  {
+   "id": "test03497",
+   "verdict": "partly",
+   "reason": "Passage never says the award honors the best collegiate player in America."
+  },
+  {
+   "id": "test03535",
+   "verdict": "partly",
+   "reason": "Appointment was announced in June 2018, not July."
+  },
+  {
+   "id": "test03553",
+   "verdict": "not",
+   "reason": "Nothing about Los Angeles or dubbing music for Walking with Dinosaurs."
+  },
+  {
+   "id": "test03587",
+   "verdict": "partly",
+   "reason": "Items described are images, books, articles and dissertations, not historical artifacts."
+  },
+  {
+   "id": "test03602",
+   "verdict": "not",
+   "reason": "Passage never mentions Dunipace or Conference B; only other clubs' 2018 move."
+  },
+  {
+   "id": "test03613",
+   "verdict": "partly",
+   "reason": "Re-establishment in 1938 is not mentioned; founding was in or before 1238."
+  },
+  {
+   "id": "test03629",
+   "verdict": "partly",
+   "reason": "La Liga membership and Atlético's ownership stake in San Luis are not mentioned."
+  },
+  {
+   "id": "test03636",
+   "verdict": "partly",
+   "reason": "The final's score (6–7, 6–3, 6–4) is not in the passage."
+  },
+  {
+   "id": "test03681",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03723",
+   "verdict": "partly",
+   "reason": "Music video release is supported, but passage says only \"Tuesday\", not November 6."
+  },
+  {
+   "id": "test03752",
+   "verdict": "not",
+   "reason": "Nothing on protecting Māori, illegal land sales or the 1843–1845 term."
+  },
+  {
+   "id": "test03774",
+   "verdict": "partly",
+   "reason": "Only flights are covered; rail and bus transport are not mentioned."
+  },
+  {
+   "id": "test03788",
+   "verdict": "partly",
+   "reason": "\"The following day\" refers to an earlier event the passage doesn't establish."
+  },
+  {
+   "id": "test03843",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test03922",
+   "verdict": "not",
+   "reason": "Nothing about Mason, his further years with Souths, or the 1955 final."
+  },
+  {
+   "id": "test04021",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test04024",
+   "verdict": "partly",
+   "reason": "501(c)(3) status and the organization's stated safety-and-success mission are not fully covered."
+  },
+  {
+   "id": "test04092",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test04144",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test04229",
+   "verdict": "partly",
+   "reason": "Hotel served people with court business and other travelers, not jail-related visitors."
+  },
+  {
+   "id": "test04279",
+   "verdict": "partly",
+   "reason": "Debt is attributed to the club, not a holding company; no qualified audit opinion stated."
+  },
+  {
+   "id": "test04305",
+   "verdict": "partly",
+   "reason": "Tule-Kaweah dialect classification and Tule-Kaweah Yokuts speakers are not mentioned."
+  },
+  {
+   "id": "test04307",
+   "verdict": "partly",
+   "reason": "Announcement is dated March 2005, not April; April 1 was the press conference."
+  },
+  {
+   "id": "test04310",
+   "verdict": "partly",
+   "reason": "Passage only announces planned performances; it does not confirm they happened."
+  },
+  {
+   "id": "test04328",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test04349",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "test04454",
+   "verdict": "partly",
+   "reason": "Stormwater treatment was a focus; underground drain improvement and eight named communities absent."
+  },
+  {
+   "id": "test04456",
+   "verdict": "partly",
+   "reason": "Passage does not call the drama a black comedy."
+  },
+  {
+   "id": "test04515",
+   "verdict": "partly",
+   "reason": "Austerity not mentioned; figure is two-thirds of affected people, not council houses."
+  },
+  {
+   "id": "test04524",
+   "verdict": "partly",
+   "reason": "Nothing says Ireland continued on the staff; only his earlier caretaker role."
+  },
+  {
+   "id": "test04541",
+   "verdict": "partly",
+   "reason": "Not called first promotional single; February 8 release date not stated."
+  }
+ ]
+}

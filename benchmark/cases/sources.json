@@ -1,0 +1,158 @@
+{
+  "1906": {
+    "title": "The Great 1906 San Francisco Earthquake",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://earthquake.usgs.gov/earthquakes/events/1906calif/18april/",
+    "accessed": "2026-12-25"
+  },
+  "alaska": {
+    "title": "M9.2 Alaska Earthquake and Tsunami of March 27, 1964",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://earthquake.usgs.gov/earthquakes/events/alaska1964/",
+    "accessed": "2026-12-25"
+  },
+  "apollo13": {
+    "title": "Apollo 13: Mission Details",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/missions/apollo/apollo-13-mission-details/",
+    "accessed": "2026-12-25"
+  },
+  "cassini": {
+    "title": "Cassini-Huygens",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/mission/cassini/",
+    "accessed": "2026-12-25"
+  },
+  "child-labor": {
+    "title": "Keating-Owen Child Labor Act (1916)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/keating-owen-child-labor-act",
+    "accessed": "2026-12-25"
+  },
+  "continental-drift": {
+    "title": "Historical perspective (This Dynamic Earth)",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://pubs.usgs.gov/gip/dynamic/historical.html",
+    "accessed": "2026-12-25"
+  },
+  "coral": {
+    "title": "What is coral bleaching?",
+    "publisher": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+    "accessed": "2026-12-25"
+  },
+  "cottongin": {
+    "title": "Patent for Cotton Gin (1794)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/patent-for-cotton-gin",
+    "accessed": "2026-12-25"
+  },
+  "highway": {
+    "title": "National Interstate and Defense Highways Act (1956)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/national-interstate-and-defense-highways-act",
+    "accessed": "2026-12-25"
+  },
+  "homestead": {
+    "title": "Homestead Act (1862)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/homestead-act",
+    "accessed": "2026-12-25"
+  },
+  "hoover": {
+    "title": "Hoover Dam: Historical Information",
+    "publisher": "Bureau of Reclamation",
+    "url": "https://www.usbr.gov/lc/hooverdam/history/storymain.html",
+    "accessed": "2026-12-25"
+  },
+  "hoover-faq": {
+    "title": "Hoover Dam: Questions about the dam",
+    "publisher": "Bureau of Reclamation",
+    "url": "https://www.usbr.gov/lc/hooverdam/faqs/damfaqs.html",
+    "accessed": "2026-12-25"
+  },
+  "hotspot": {
+    "title": "Hotspots (This Dynamic Earth)",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://pubs.usgs.gov/gip/dynamic/hotspots.html",
+    "accessed": "2026-12-25"
+  },
+  "hubble": {
+    "title": "About Hubble",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/mission/hubble/overview/about-hubble/",
+    "accessed": "2026-12-25"
+  },
+  "louisiana": {
+    "title": "Louisiana Purchase Treaty (1803)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty",
+    "accessed": "2026-12-25"
+  },
+  "marshall": {
+    "title": "Marshall Plan (1948)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/marshall-plan",
+    "accessed": "2026-12-25"
+  },
+  "railway": {
+    "title": "Pacific Railway Act (1862)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/pacific-railway-act",
+    "accessed": "2026-12-25"
+  },
+  "skylab": {
+    "title": "Skylab",
+    "publisher": "NASA",
+    "url": "https://www.nasa.gov/skylab/",
+    "accessed": "2026-12-25"
+  },
+  "sthelens": {
+    "title": "Mount St. Helens: From the 1980 Eruption to 2000 (Fact Sheet 036-00)",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://pubs.usgs.gov/fs/2000/fs036-00/",
+    "accessed": "2026-12-25"
+  },
+  "tsunami": {
+    "title": "What is a tsunami?",
+    "publisher": "NOAA",
+    "url": "https://oceanservice.noaa.gov/facts/tsunami.html",
+    "accessed": "2026-12-25"
+  },
+  "tva": {
+    "title": "Tennessee Valley Authority Act (1933)",
+    "publisher": "National Archives",
+    "url": "https://www.archives.gov/milestone-documents/tennessee-valley-authority-act",
+    "accessed": "2026-12-25"
+  },
+  "voyager": {
+    "title": "Voyager: Fact Sheet",
+    "publisher": "NASA",
+    "url": "https://science.nasa.gov/mission/voyager/fact-sheet/",
+    "accessed": "2026-12-25"
+  },
+  "water": {
+    "title": "How Much Water is There on Earth?",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+    "accessed": "2026-12-25"
+  },
+  "wright": {
+    "title": "1903: The First Flight",
+    "publisher": "National Park Service",
+    "url": "https://www.nps.gov/wrbr/learn/historyculture/thefirstflight.htm",
+    "accessed": "2026-12-25"
+  },
+  "yellowstone": {
+    "title": "Birth of a National Park",
+    "publisher": "National Park Service",
+    "url": "https://www.nps.gov/yell/learn/historyculture/yellowstoneestablishment.htm",
+    "accessed": "2026-12-25"
+  },
+  "yellowstone-volcano": {
+    "title": "Steam Explosions, Quakes, and Volcanic Eruptions: What's in Yellowstone's Future? (Fact Sheet 2005-3024)",
+    "publisher": "U.S. Geological Survey",
+    "url": "https://pubs.usgs.gov/fs/2005/3024/",
+    "accessed": "2026-12-25"
+  }
+}
