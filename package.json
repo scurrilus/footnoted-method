@@ -1,0 +1,10 @@
+{
+  "name": "footnoted-method",
+  "version": "0.0.0",
+  "private": true,
+  "description": "An open methodology for documenting, examining and connecting verifiable knowledge.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-method.mjs"
+  }
+}
