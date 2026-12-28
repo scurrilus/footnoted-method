@@ -16,8 +16,13 @@ node benchmark/score.mjs benchmark/results/A.json benchmark/results/B.json
 node benchmark/score.mjs FILE --misses
 ```
 
-- With two or more files, it also prints how often they reach the same decision.
+- For the open cases it also prints the pairs solved: sound statement accepted
+  and every faulty one objected to.
+- With two or more files, it compares each further file with the first: same
+  decisions, Cohen's kappa, and for faulty and sound statements apart how many
+  only one run objected to, with the exact McNemar p.
 - `--misses` lists every case the reader got wrong, with its reason.
+- `--verdicts` counts `fully`, `partly` and `not` for each kind of error.
 - For WiCE results, add `--cases benchmark/cases/wice.local.jsonl`.
 - A result file only scores against the cases it was made with. Otherwise
   `score.mjs` stops with "made with a different set of cases".
@@ -76,9 +81,32 @@ claude -p --model claude-sonnet-5-6 --effort medium --output-format json --tools
   --system-prompt "You are a careful reader. Follow the instructions in the message."
 ```
 
-For other agents, use their equivalent options: print mode, no tools, no
-global instruction files (such as `~/.codex/AGENTS.md` or `~/.gemini/GEMINI.md`)
-and no saved sessions. Write down the exact command in the pull request.
+For other providers, prefer `benchmark/readers/chat.mjs` to an agent CLI. It
+calls any OpenAI-compatible chat completions API directly, with no tools and no
+instruction files:
+
+```
+node benchmark/run.mjs --model 'MODEL EFFORT' --out /tmp/fm/NAME.json --limit 1 \
+  --command 'node /FULL/PATH/benchmark/readers/chat.mjs --model MODEL --effort EFFORT \
+    --base-url URL --key-env NAME_OF_KEY_VARIABLE --price-in IN --price-out OUT'
+```
+
+- The path to `chat.mjs` must be absolute. The command runs in a temporary
+  folder.
+- `--key-env` names the variable that holds the key. The key itself never goes
+  into the command. `--key-env=` (with nothing after `=`) sends no key, for a
+  local server. Do not write `--key-env ''` inside the single quotes.
+- `--base-url` defaults to OpenAI. Environment variables do not change it. Take
+  the URL for other providers from their documentation.
+- Give both `--price-in` and `--price-out`, or neither.
+- Prices are US dollars per million tokens, from the provider's price list on
+  the day of the run. Write them into the pull request. Without them the cost is
+  recorded as null.
+
+If you use an agent CLI instead, use its equivalent options: print mode, no
+tools, no global instruction files (such as `~/.codex/AGENTS.md` or
+`~/.gemini/GEMINI.md`) and no saved sessions. Write down the exact command in
+the pull request.
 
 ## Check after every run
 
@@ -90,9 +118,8 @@ and no saved sessions. Write down the exact command in the pull request.
   use it.
 - If `score.mjs` says "uncommitted changes", the run does not match any commit.
   Do not publish it.
-- `usage.cost_usd` is only filled if the command prints JSON in the format of
-  `claude --output-format json`. With other CLIs it stays 0 and does not mean
-  the run was free.
+- `usage.cost_usd` is filled by `claude --output-format json` and by
+  `chat.mjs` with prices. Otherwise it is null: the cost is unknown, not zero.
 - The results of the open cases are 100 % with current models. They can show a
   step backwards but not an improvement. Say so when you report them.
 
@@ -102,3 +129,8 @@ Give P1 and P2 together, never P1 alone: a reader that objects to everything
 reaches 100 % P1. Give counts and the 95 % interval that `score.mjs` prints,
 the model label, the instructions fingerprint, and whether the rules were
 included.
+
+To compare with and without rules, or two models, name both files in one
+`score.mjs` call. Report the cases only one run objected to and the McNemar p,
+not only the two shares. A p above 0.05 means the difference can be chance.
+Raw agreement says little when nearly every case is easy. Give kappa as well.

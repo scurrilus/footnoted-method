@@ -1,15 +1,18 @@
 // Compares recorded verdicts with the solution.
 //
-//   node benchmark/score.mjs benchmark/results/A.json [benchmark/results/B.json ...] [--cases FILE] [--misses]
+//   node benchmark/score.mjs benchmark/results/A.json [benchmark/results/B.json ...] [--cases FILE] [--misses] [--verdicts]
+//
+// With two or more files, every further run is compared with the first.
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { ROOT, agreement, fingerprint, interval, readJsonl, score } from './lib.mjs'
+import { ROOT, compare, fingerprint, interval, pairs, readJsonl, score, verdicts } from './lib.mjs'
 
 const { values: o, positionals } = parseArgs({
   allowPositionals: true,
   options: {
     cases: { type: 'string', default: `${ROOT}/benchmark/cases/open.jsonl` },
     misses: { type: 'boolean', default: false },
+    verdicts: { type: 'boolean', default: false },
   },
 })
 const cases = readJsonl(o.cases)
@@ -40,6 +43,20 @@ for (const r of runs) {
     const [low, high] = interval(hits, n)
     console.log(`| ${name} | ${hits} | ${n} | ${percent(hits / n)} | ${percent(low)} to ${percent(high)} |`)
   }
+  const solved = pairs(cases, r.answers)
+  if (solved.n > 0) {
+    const [low, high] = interval(solved.hits, solved.n)
+    console.log(`\nPairs solved (sound statement accepted, every faulty one objected to): ${solved.hits} of ${solved.n}, ${percent(solved.hits / solved.n)}, ${percent(low)} to ${percent(high)}`)
+  }
+  if (o.verdicts) {
+    console.log('\n| | fully | partly | not | unanswered |\n|---|---|---|---|---|')
+    const table = verdicts(cases, r.answers)
+    const rows = [...(table.has('sound') ? ['sound'] : []), ...[...table.keys()].filter((k) => k !== 'sound').sort()]
+    for (const row of rows) {
+      const v = table.get(row)
+      console.log(`| ${row} | ${v.fully} | ${v.partly} | ${v.not} | ${v.unanswered} |`)
+    }
+  }
   if (o.misses) {
     const given = new Map(r.answers.map((a) => [a.id, a]))
     for (const c of cases) {
@@ -49,7 +66,16 @@ for (const r of runs) {
     }
   }
 }
+const p = (x) => (x < 0.001 ? 'below 0.001' : x.toFixed(3))
 for (let i = 1; i < runs.length; i += 1) {
-  const { same, n } = agreement(cases, runs[0].answers, runs[i].answers)
-  console.log(`\nSame decision in ${runs[0].path} and ${runs[i].path}: ${same} of ${n} (${percent(same / n)})`)
+  const c = compare(cases, runs[0].answers, runs[i].answers)
+  const kappa = c.kappa === null ? 'undefined, both made one decision only' : c.kappa.toFixed(3)
+  console.log(`\nA = ${runs[0].path}\nB = ${runs[i].path}`)
+  if (c.n === 0) {
+    console.log('The two runs have no answered case in common.')
+    continue
+  }
+  console.log(`Same decision in ${c.same} of ${c.n} (${percent(c.same / c.n)}), Cohen's kappa ${kappa}`)
+  console.log(`Faulty statements objected to only in A: ${c.faulty.onlyA}, only in B: ${c.faulty.onlyB}, exact McNemar p = ${p(c.faulty.p)}`)
+  console.log(`Sound statements objected to only in A: ${c.sound.onlyA}, only in B: ${c.sound.onlyB}, exact McNemar p = ${p(c.sound.p)}`)
 }

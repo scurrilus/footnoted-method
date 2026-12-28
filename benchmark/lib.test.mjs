@@ -1,6 +1,20 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ROOT, agreement, batches, instructions, interval, parseAnswer, problems, readJsonl, score, visible } from './lib.mjs'
+import {
+  ROOT,
+  batches,
+  compare,
+  instructions,
+  interval,
+  mcnemar,
+  pairs,
+  parseAnswer,
+  problems,
+  readJsonl,
+  score,
+  verdicts,
+  visible,
+} from './lib.mjs'
 
 const cases = readJsonl(`${ROOT}/benchmark/cases/open.jsonl`)
 
@@ -71,9 +85,62 @@ test('a run with many unanswered cases or only failed calls is rejected', () => 
   assert.deepEqual(problems({ ...run, asked: 0, unanswered: 0 }), ['no case was asked'])
 })
 
-test('interval and agreement', () => {
+test('interval', () => {
   const [low, high] = interval(13, 50)
   assert.ok(Math.abs(low - 0.1587) < 0.001 && Math.abs(high - 0.3955) < 0.001)
-  const a = [{ id: 'a', verdict: 'partly' }]
-  assert.deepEqual(agreement([{ id: 'a' }], a, [{ id: 'a', verdict: 'not' }]), { same: 1, n: 1 })
+})
+
+test('a pair counts only if the sound statement is accepted and every faulty one objected to', () => {
+  const set = [
+    { id: 's1', pair: 1, supported: true },
+    { id: 'f1', pair: 1, supported: false },
+    { id: 'm1', pair: 1, supported: false },
+    { id: 's2', pair: 2, supported: true },
+    { id: 'f2', pair: 2, supported: false },
+    { id: 's3', pair: 3, supported: true },
+    { id: 'f3', pair: 3, supported: false },
+  ]
+  const v = (id, verdict) => ({ id, verdict })
+  const answers = [v('s1', 'fully'), v('f1', 'partly'), v('m1', 'not'), v('s2', 'not'), v('f2', 'not'), v('s3', 'fully')]
+  assert.deepEqual(pairs(set, answers), { hits: 1, n: 2 })
+  const everything = set.map((c) => v(c.id, 'not'))
+  assert.deepEqual(pairs(set, everything), { hits: 0, n: 3 })
+  assert.deepEqual(pairs([{ id: 'w', supported: true }], [v('w', 'fully')]), { hits: 0, n: 0 })
+})
+
+test('exact McNemar test matches the values in the README', () => {
+  assert.ok(Math.abs(mcnemar(6, 0) - 0.031) < 0.001)
+  assert.ok(Math.abs(mcnemar(0, 9) - 0.004) < 0.001)
+  assert.ok(Math.abs(mcnemar(8, 0) - 0.008) < 0.001)
+  assert.equal(mcnemar(1, 1), 1)
+  assert.equal(mcnemar(0, 0), 1)
+  assert.ok(mcnemar(700, 600) > 0 && mcnemar(700, 600) < 0.01)
+})
+
+test('compare counts one-sided objections and kappa', () => {
+  const set = [
+    { id: 'a', supported: false },
+    { id: 'b', supported: false },
+    { id: 'c', supported: true },
+    { id: 'd', supported: true },
+  ]
+  const run = (...verdicts) => verdicts.map((verdict, i) => ({ id: 'abcd'[i], verdict }))
+  const c = compare(set, run('not', 'not', 'fully', 'fully'), run('not', 'fully', 'partly', 'fully'))
+  assert.equal(c.same, 2)
+  assert.deepEqual([c.faulty.onlyA, c.faulty.onlyB, c.sound.onlyA, c.sound.onlyB], [1, 0, 0, 1])
+  assert.equal(c.kappa, 0)
+  const same = run('not', 'not', 'not', 'not')
+  assert.equal(compare(set, same, same).kappa, null)
+  assert.equal(compare(set, run('not', 'not', 'fully', 'fully'), run('partly', 'not', 'fully', 'fully')).kappa, 1)
+})
+
+test('verdicts are tabulated by kind', () => {
+  const set = [
+    { id: 'a', supported: true, kind: 'none' },
+    { id: 'b', supported: false, kind: 'scope' },
+    { id: 'c', supported: false, kind: 'scope' },
+  ]
+  const table = verdicts(set, [{ id: 'a', verdict: 'fully' }, { id: 'b', verdict: 'partly' }])
+  assert.deepEqual(table.get('sound'), { fully: 1, partly: 0, not: 0, unanswered: 0 })
+  assert.deepEqual(table.get('scope'), { fully: 0, partly: 1, not: 0, unanswered: 1 })
 })

@@ -5,7 +5,9 @@
 //
 // The command receives instructions and cases on standard input and must print
 // the answer. If it prints JSON with a "result" field, that field is read and
-// "usage" and "total_cost_usd" are recorded.
+// "usage" and "total_cost_usd" are recorded. `claude --output-format json` and
+// readers/chat.mjs print this format. If an answered call gives no cost, the
+// cost of the run is recorded as null.
 //
 // If more than --max-unanswered of the cases stay unanswered, or every call of
 // the command fails, the run is written to NAME.incomplete.json instead and the
@@ -80,6 +82,7 @@ const queue = planned.map((batch, i) => ({ batch, i }))
 const total = queue.length
 const answers = []
 const usage = { input: 0, cached: 0, output: 0, cost_usd: 0, calls: 0, failed_calls: 0 }
+let costUnknown = false
 
 function call(input) {
   return new Promise((resolve) => {
@@ -103,6 +106,7 @@ async function ask(batch) {
     console.error(`the command exited with code ${code}`)
   }
   let answer = raw
+  let cost = null
   try {
     const parsed = JSON.parse(raw)
     if (typeof parsed.result === 'string') {
@@ -111,11 +115,14 @@ async function ask(batch) {
       usage.input += (u.input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0)
       usage.cached += u.cache_read_input_tokens ?? 0
       usage.output += u.output_tokens ?? 0
-      usage.cost_usd += parsed.total_cost_usd ?? 0
+      if (typeof parsed.total_cost_usd === 'number') cost = parsed.total_cost_usd
     }
   } catch {
     // Plain text answer.
   }
+  if (cost !== null) usage.cost_usd += cost
+  // One answered call without a price makes the total unknown, not lower.
+  else if (!failed) costUnknown = true
   return { failed, ...parseAnswer(answer, batch.map((c) => c.id)) }
 }
 
@@ -157,7 +164,7 @@ const found = problems({
   maxUnanswered,
 })
 
-usage.cost_usd = Number(usage.cost_usd.toFixed(4))
+usage.cost_usd = costUnknown ? null : Number(usage.cost_usd.toFixed(4))
 const path = found.length > 0 ? incompleteOut : o.out
 writeFileSync(
   path,

@@ -129,10 +129,78 @@ export function score(cases, answers) {
   return { groups, unanswered }
 }
 
-/** How often two runs on the same cases reach the same decision (objection or none). */
-export function agreement(cases, a, b) {
+/**
+ * A pair is solved if its sound statement is accepted and every faulty one is
+ * objected to. Objecting to everything solves no pair. Pairs with an unanswered
+ * case are left out.
+ */
+export function pairs(cases, answers) {
+  const verdict = new Map(answers.map((a) => [a.id, a.verdict]))
+  const groups = new Map()
+  for (const c of cases) if (c.pair !== undefined) groups.set(c.pair, [...(groups.get(c.pair) ?? []), c])
+  let hits = 0
+  let n = 0
+  for (const group of groups.values()) {
+    if (!group.some((c) => c.supported) || !group.some((c) => !c.supported)) continue
+    if (!group.every((c) => verdict.has(c.id))) continue
+    n += 1
+    if (group.every((c) => (verdict.get(c.id) === 'fully') === c.supported)) hits += 1
+  }
+  return { hits, n }
+}
+
+/** Exact two-sided McNemar test: `b` cases objected to only in one run, `c` only in the other. */
+export function mcnemar(b, c) {
+  const n = b + c
+  if (n === 0) return 1
+  // Binomial terms in logarithms, so that large n does not underflow.
+  let logChoose = 0
+  let tail = 0
+  for (let k = 0; k <= Math.min(b, c); k += 1) {
+    tail += Math.exp(logChoose + n * Math.log(0.5))
+    logChoose += Math.log(n - k) - Math.log(k + 1)
+  }
+  return Math.min(1, 2 * tail)
+}
+
+/**
+ * Compares two runs on the same cases, for faulty and for sound statements
+ * apart: in how many cases only one of them objected, and whether that can be
+ * chance. Also Cohen's kappa over all cases, null if it is undefined because
+ * both runs made the same single decision everywhere.
+ */
+export function compare(cases, a, b) {
   const va = new Map(a.map((x) => [x.id, x.verdict !== 'fully']))
   const vb = new Map(b.map((x) => [x.id, x.verdict !== 'fully']))
   const both = cases.filter((c) => va.has(c.id) && vb.has(c.id))
-  return { same: both.filter((c) => va.get(c.id) === vb.get(c.id)).length, n: both.length }
+  const side = (list) => {
+    const onlyA = list.filter((c) => va.get(c.id) && !vb.get(c.id)).length
+    const onlyB = list.filter((c) => !va.get(c.id) && vb.get(c.id)).length
+    return { onlyA, onlyB, p: mcnemar(onlyA, onlyB) }
+  }
+  const n = both.length
+  const same = both.filter((c) => va.get(c.id) === vb.get(c.id)).length
+  const pa = both.filter((c) => va.get(c.id)).length / n
+  const pb = both.filter((c) => vb.get(c.id)).length / n
+  const expected = pa * pb + (1 - pa) * (1 - pb)
+  return {
+    n,
+    same,
+    kappa: n === 0 || expected === 1 ? null : (same / n - expected) / (1 - expected),
+    faulty: side(both.filter((c) => !c.supported)),
+    sound: side(both.filter((c) => c.supported)),
+  }
+}
+
+/** Every verdict, by kind of error. "sound" holds the supported statements. */
+export function verdicts(cases, answers) {
+  const verdict = new Map(answers.map((a) => [a.id, a.verdict]))
+  const table = new Map()
+  for (const c of cases) {
+    const row = c.supported ? 'sound' : c.kind
+    const counts = table.get(row) ?? { fully: 0, partly: 0, not: 0, unanswered: 0 }
+    counts[verdict.get(c.id) ?? 'unanswered'] += 1
+    table.set(row, counts)
+  }
+  return table
 }
