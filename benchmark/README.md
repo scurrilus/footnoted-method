@@ -19,6 +19,17 @@ advantage lies in borderline cases, so it is a hint and no proof.
 An objection is any verdict other than `fully`. P1 alone means little: whoever
 objects to everything reaches 100 %. There is no overall score.
 
+For the open cases, `score.mjs` also counts **pairs solved**: the sound
+statement of a passage is accepted and every faulty one is objected to. Whoever
+objects to everything solves no pair. The figure adds nothing that P1 and P2 do
+not contain, but it cannot be raised by objecting more often.
+
+With two result files, `score.mjs` compares them case by case. It counts the
+faulty and the sound statements that only one run objected to and gives the
+exact McNemar test for each. It also gives Cohen's kappa for the decisions.
+`--verdicts` shows how often each kind of error was judged `fully`, `partly` or
+`not`.
+
 The reader is given the "Rule" sections of FM-03, FM-04 and FM-07 as they stand
 in [`method/`](../method/README.md), so changing a rule changes the test. The
 task is in [`prompt.md`](prompt.md).
@@ -182,6 +193,29 @@ claude -p --model claude-sonnet-5-6 --effort medium --output-format json --tools
 ```
 
 A run over the open cases cost about 1.20 US dollars, one over WiCE about 1.10.
+
+Models of other providers can be run with
+[`readers/chat.mjs`](readers/chat.mjs). It works with any API that follows the
+OpenAI chat completions format, for example OpenAI, Gemini, OpenRouter, Vercel
+AI Gateway or a local Ollama:
+
+```
+node benchmark/run.mjs --model 'MODEL EFFORT' --out NAME.json \
+  --command 'node /FULL/PATH/benchmark/readers/chat.mjs --model MODEL --effort EFFORT \
+    --base-url URL --key-env NAME_OF_KEY_VARIABLE --price-in 1.25 --price-out 10'
+```
+
+The path must be absolute, because the command runs in a temporary folder.
+Prices are US dollars per million tokens, taken from the provider's price list
+on the day of the run. Without them the cost is recorded as unknown. This reader
+has not yet been used for a published result.
+
+If more than 2 % of the cases stay unanswered, or every call of the command
+fails, the run is written to `NAME.incomplete.json` and must not be used.
+`--max-unanswered` changes the share. The first batch runs alone. If it gets no
+answer at all, no further batch is started. A run records the command, the commit and whether the
+rules or scripts had uncommitted changes. Runs before version 0.2 lack these
+fields.
 
 ## Next
 
