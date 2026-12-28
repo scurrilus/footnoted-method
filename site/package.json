@@ -1,0 +1,17 @@
+{
+  "name": "footnoted-method-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 4300",
+    "build": "next build && node check-output.mjs",
+    "preview": "node preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "6.0.1",
+    "marked": "18.4.4",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -1,0 +1,14 @@
+The Footnoted logo is not covered by the MIT license (LICENSE) or by
+CC BY 4.0 (LICENSE-CONTENT). All rights reserved.
+
+The logo is the sheet with three lines and a raised "1", alone or together
+with the word "footnoted". In this repository it appears in:
+
+- site/components/frame.js
+- site/app/icon.svg
+- site/app/opengraph-image.js
+
+You may show it unchanged to refer to the Footnoted Method or footnoted.net.
+You may not use it as the logo of another project, or in a way that suggests
+that Footnoted made, checked or endorses something. Remove it from copies of
+the site that you publish as your own.

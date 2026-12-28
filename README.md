@@ -6,7 +6,7 @@ knowledge.
 > Footnoted does not define what is true. It makes the evidence behind
 > knowledge transparent, traceable and independently verifiable.
 
-**Status: draft.** The [15 rules](method/README.md) can be read and applied.
+**Status: version 0.2, draft.** The [15 rules](method/README.md) can be read and applied.
 There is no schema and no tool for checking your own research.
 
 The core is a second check: someone who did not write a text compares every
@@ -28,6 +28,7 @@ judged by a model and not by a person:
   [benchmark/](benchmark/README.md).
 - **Pilot:** texts written with and without the rules, before and after a second
   check. See [benchmark/pilot.md](benchmark/pilot.md).
+- **Website:** built from these files, for method.footnoted.net. See [site/](site).
 
 Planned:
 
@@ -54,4 +55,5 @@ merges into `main`.
 
 Code and schemas are licensed under [MIT](LICENSE). The method and all other
 texts are licensed under [CC BY 4.0](LICENSE-CONTENT). Please credit
-"The Footnoted Method" with a link to this repository.
+"The Footnoted Method" with a link to this repository. The logo is
+[not covered by either license](LICENSE-LOGO).
