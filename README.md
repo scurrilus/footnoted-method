@@ -6,9 +6,17 @@ knowledge.
 > Footnoted does not define what is true. It makes the evidence behind
 > knowledge transparent, traceable and independently verifiable.
 
-**Status: draft.** The [14 rules](method/README.md) can be read and applied.
-Whether they reduce errors outside the project they come from has not been
-measured yet. There is no schema and no tool for checking your own research.
+**Status: draft.** The [15 rules](method/README.md) can be read and applied.
+There is no schema and no tool for checking your own research.
+
+The core is a second check: someone who did not write a text compares every
+sentence with its quote. In a first [pilot](benchmark/pilot.md) with 50 texts,
+judged by a model and not by a person:
+
+- giving a model the rules while it writes made no visible difference: 12.7 % of
+  sentences were objected to without them, 12.8 % with them
+- a second check afterwards lowered the share from 12.8 % to 3.3 %, although many
+  corrections only removed a side detail
 
 ## Parts
 
@@ -18,13 +26,16 @@ measured yet. There is no schema and no tool for checking your own research.
 - **Benchmark, first part:** whether a reader who applies the rules notices
   statements that say more than their source. See
   [benchmark/](benchmark/README.md).
+- **Pilot:** texts written with and without the rules, before and after a second
+  check. See [benchmark/pilot.md](benchmark/pilot.md).
 
 Planned:
 
 - **Checks:** what a script can verify without judgement, and where a person or
   a model still has to decide.
-- **Measurements:** harder cases, and a comparison of research done with and
-  without the method. Poor results will be published too.
+- **Measurements:** harder cases, a judge whose standard people have confirmed, and
+  a second check compared with writers who check their own text. Poor results will
+  be published too.
 
 This repository will be the single source for the method. The archive at
 [footnoted.net](https://footnoted.net/) is where it comes from and will be its

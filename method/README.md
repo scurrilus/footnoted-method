@@ -4,8 +4,24 @@ What a sourced statement has to satisfy. The rules apply to any research result:
 a report, an article, an encyclopedia entry, an answer written by an AI agent.
 They work without any tool.
 
-**Status: draft.** The rules were learned in a single project. Whether they
-reduce errors elsewhere has not been measured yet.
+**Status: draft.** The rules were learned in a single project. In a first
+[pilot](../benchmark/pilot.md), giving them to a model while it writes made no
+visible difference. A second check afterwards did.
+
+## The procedure
+
+1. **Gather:** open sources and hand over quotes ([FM-11](FM-11.md)).
+2. **Write:** give every sentence its reference and quote
+   ([FM-01](FM-01.md), [FM-02](FM-02.md)).
+3. **Check:** someone who did not write the text compares every sentence with
+   its quote ([FM-15](FM-15.md)).
+4. **Correct:** change what is not covered, check it again, and remove what still
+   fails.
+
+Step 3 is the core. A text that has only been written with the rules in mind has
+not been checked. The other rules say what the checker looks for.
+
+## All rules
 
 | | Rule | Check |
 |---|---|---|
@@ -23,6 +39,7 @@ reduce errors elsewhere has not been measured yet.
 | [FM-12](FM-12.md) | Accept "cannot be supported" as a result | judgement |
 | [FM-13](FM-13.md) | Record failed attempts and refuted suspicions | both |
 | [FM-14](FM-14.md) | Cite only what readers can reach | both |
+| [FM-15](FM-15.md) | Have every sentence checked by someone who did not write it | both |
 
 ## How to read a rule
 
@@ -40,7 +57,8 @@ All examples are invented, including the places, publishers and quotes.
 
 The figures under "Evidence so far" come from one project, the archive at
 [footnoted.net](https://footnoted.net/), counted between September and December
-2026. They are observations, not experiments.
+2026. They are observations, not experiments. The exception is FM-15, whose
+figures come from the pilot.
 
 Rule numbers are permanent. If a rule is dropped, its number is not reused.
 
