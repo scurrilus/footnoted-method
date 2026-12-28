@@ -30,6 +30,8 @@ const percent = (x) => `${(100 * x).toFixed(1)} %`
 for (const r of runs) {
   const { groups, unanswered } = score(cases, r.answers)
   console.log(`\n${r.path}\n${r.model}, ${r.rules === false ? 'without rules' : 'with rules'}, instructions ${r.instructions}, ${unanswered} unanswered\n`)
+  if (r.problems) console.log(`INCOMPLETE, must not be used: ${r.problems.join('; ')}\n`)
+  if (r.uncommitted_changes) console.log(`Made with uncommitted changes to the rules or the scripts, on top of ${r.commit}\n`)
   console.log('| | Objected | Of | Share | 95 % interval |\n|---|---|---|---|---|')
   const order = ['P1 more than the source', 'P1 mechanical', 'P2']
   const names = [...order.filter((n) => groups.has(n)), ...[...groups.keys()].filter((n) => !order.includes(n)).sort()]

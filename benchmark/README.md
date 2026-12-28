@@ -183,6 +183,13 @@ claude -p --model claude-sonnet-5-6 --effort medium --output-format json --tools
 
 A run over the open cases cost about 1.20 US dollars, one over WiCE about 1.10.
 
+If more than 2 % of the cases stay unanswered, or every call of the command
+fails, the run is written to `NAME.incomplete.json` and must not be used.
+`--max-unanswered` changes the share. The first batch runs alone. If it gets no
+answer at all, no further batch is started. A run records the command, the commit and whether the
+rules or scripts had uncommitted changes. Runs before version 0.2 lack these
+fields.
+
 ## Next
 
 A person has to check the remaining solutions. The private cases have to grow to

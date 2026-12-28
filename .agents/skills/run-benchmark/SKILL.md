@@ -51,7 +51,8 @@ node benchmark/run.mjs --model LABEL --out PATH.json --command 'COMMAND' [--limi
 ```
 
 - `--command` gets the task on standard input and must print the answer.
-  Any CLI or script works.
+  Any CLI or script works. The command is stored in the result file, so pass
+  keys through the environment, never in the command.
 - Write trial runs to `/tmp`, with `--limit 1` for a single batch. Only runs
   that will be published go to `benchmark/results/`, named
   `VERSION-SET-RUN.json`, for example `0.2-open-1.json`.
@@ -81,9 +82,14 @@ and no saved sessions. Write down the exact command in the pull request.
 
 ## Check after every run
 
-- The last line must say `0 unanswered` or close to it. If most cases are
-  unanswered, the command failed: often the CLI is not logged in. Delete the
-  file and fix the command. Do not publish it.
+- If more than 2 % of the cases stay unanswered, or every call fails, `run.mjs`
+  exits with 1 and writes `NAME.incomplete.json` instead. Do not use or commit
+  that file. Read the reasons it prints. Often the CLI is not logged in. Fix
+  the command and start again under a new name.
+- `--max-unanswered 0.05` allows more gaps. Say so in the pull request if you
+  use it.
+- If `score.mjs` says "uncommitted changes", the run does not match any commit.
+  Do not publish it.
 - `usage.cost_usd` is only filled if the command prints JSON in the format of
   `claude --output-format json`. With other CLIs it stays 0 and does not mean
   the run was free.

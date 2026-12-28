@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ROOT, agreement, batches, instructions, interval, parseAnswer, readJsonl, score, visible } from './lib.mjs'
+import { ROOT, agreement, batches, instructions, interval, parseAnswer, problems, readJsonl, score, visible } from './lib.mjs'
 
 const cases = readJsonl(`${ROOT}/benchmark/cases/open.jsonl`)
 
@@ -58,6 +58,17 @@ test('score separates found errors, false alarms and unanswered cases', () => {
   assert.deepEqual(groups.get('P1 more than the source'), { hits: 0, n: 1 })
   assert.deepEqual(groups.get('P1 mechanical'), { hits: 1, n: 1 })
   assert.equal(unanswered, 1)
+})
+
+test('a run with many unanswered cases or only failed calls is rejected', () => {
+  const run = { asked: 100, unanswered: 2, calls: 5, failedCalls: 1, maxUnanswered: 0.02 }
+  assert.deepEqual(problems(run), [])
+  assert.equal(problems({ ...run, unanswered: 3 }).length, 1)
+  assert.deepEqual(problems({ ...run, unanswered: 100, failedCalls: 5 }), [
+    '100 of 100 cases unanswered, more than 2 %',
+    'all 5 calls of the command failed',
+  ])
+  assert.deepEqual(problems({ ...run, asked: 0, unanswered: 0 }), ['no case was asked'])
 })
 
 test('interval and agreement', () => {

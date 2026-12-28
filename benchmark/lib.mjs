@@ -78,6 +78,20 @@ export function parseAnswer(text, ids) {
   return { answers, missing: ids.filter((id) => !seen.has(id)) }
 }
 
+/**
+ * Reasons why a run must not be used. Many unanswered cases usually mean that
+ * the command failed, for example because the CLI was not logged in.
+ */
+export function problems({ asked, unanswered, calls, failedCalls, maxUnanswered }) {
+  const out = []
+  if (asked === 0) out.push('no case was asked')
+  else if (unanswered / asked > maxUnanswered) {
+    out.push(`${unanswered} of ${asked} cases unanswered, more than ${+(100 * maxUnanswered).toFixed(1)} %`)
+  }
+  if (calls > 0 && failedCalls === calls) out.push(`all ${calls} calls of the command failed`)
+  return out
+}
+
 /** 95 % Wilson interval. */
 export function interval(hits, n) {
   if (n === 0) return [0, 1]

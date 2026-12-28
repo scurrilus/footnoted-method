@@ -7,3 +7,4 @@ node_modules/
 benchmark/cases/*.local.jsonl
 out/
 next-env.d.ts
+*.incomplete.json
