@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter/wght.css'
+import { Analytics } from '@vercel/analytics/next'
 import './style.css'
 import { Header, Footer } from '../components/frame'
 import { SITE } from '../lib/content'
@@ -25,6 +26,8 @@ export default function Layout({ children }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        {/* Counts page views without cookies. See the privacy page. */}
+        <Analytics />
       </body>
     </html>
   )
