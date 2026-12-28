@@ -1,10 +1,9 @@
 import { ImageResponse } from 'next/og'
 // The logo in this picture is not under the MIT license, see LICENSE-LOGO.
 export const dynamic = 'force-static'
-export const alt = 'The Footnoted Method: every sentence, checked against its source'
-export const size = { width: 1200, height: 630 }
-export const contentType = 'image/png'
-export default () =>
+// A route with .png in its address, not opengraph-image.js: the static export
+// writes that one without an extension, and the server then does not know the type.
+export const GET = () =>
   new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 80, background: '#0d3a2f', color: '#fff' }}>
@@ -22,5 +21,5 @@ export default () =>
         <div style={{ display: 'flex', fontSize: 32, color: '#b9dcd0' }}>method.footnoted.net</div>
       </div>
     ),
-    size,
+    { width: 1200, height: 630 },
   )
