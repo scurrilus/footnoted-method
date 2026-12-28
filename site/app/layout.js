@@ -5,7 +5,7 @@ import { SITE } from '../lib/content'
 
 const description = 'An open method for texts that readers can verify: 15 rules, one independent check of every sentence, and published results.'
 
-const image = { url: '/preview.png', width: 1200, height: 630, type: 'image/png', alt: 'The Footnoted Method: every sentence, checked against its source' }
+const image = { url: '/preview.png', width: 1200, height: 630, type: 'image/png', alt: 'The Footnoted Method: every sentence, checked against its source. Four steps: gather, write, check, correct.' }
 
 export const metadata = {
   metadataBase: new URL(SITE),
