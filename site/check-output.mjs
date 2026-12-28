@@ -1,5 +1,6 @@
 // Reads the finished site: every internal link and anchor must lead somewhere,
-// every page needs its own title, one h1 and a canonical address.
+// every page needs its own title, one h1, a canonical address and a preview image
+// whose address ends in .png, because the server takes the type from the ending.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -13,6 +14,7 @@ const load = (file) => {
   if (!ids.has(file)) ids.set(file, new Set([...readFileSync(file, 'utf8').matchAll(/ id="([^"]+)"/g)].map((m) => m[1])))
   return ids.get(file)
 }
+const isPng = (file) => existsSync(file) && readFileSync(file).subarray(1, 4).toString() === 'PNG'
 
 for (const page of pages) {
   const text = readFileSync(join(out, page), 'utf8')
@@ -23,6 +25,11 @@ for (const page of pages) {
   if ((text.match(/<h1[ >]/g) ?? []).length !== 1) fail('needs exactly one h1')
   const canonical = `https://method.footnoted.net/${page.replace(/index\.html$/, '')}`
   if (!page.startsWith('_') && !page.startsWith('404') && !text.includes(`rel="canonical" href="${canonical}"`)) fail(`canonical is not ${canonical}`)
+  for (const name of ['og:image', 'twitter:image']) {
+    const image = new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)"`).exec(text)?.[1]
+    if (!image?.startsWith('https://method.footnoted.net/') || !image.endsWith('.png')) fail(`${name} is ${image}`)
+    else if (!isPng(join(out, new URL(image).pathname))) fail(`${name} is no PNG file`)
+  }
   for (const [, href] of text.matchAll(/<a [^>]*href="([^"]+)"/g)) {
     if (/^(https?:|mailto:)/.test(href)) continue
     const [path, hash] = href.split('#')
@@ -33,4 +40,4 @@ for (const page of pages) {
 }
 if (pages.length < 20) errors.push(`only ${pages.length} pages`)
 if (errors.length) { console.error(errors.join('\n')); process.exit(1) }
-console.log(`${pages.length} pages, links and titles fine`)
+console.log(`${pages.length} pages, links, titles and preview image fine`)

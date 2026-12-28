@@ -5,12 +5,14 @@ import { SITE } from '../lib/content'
 
 const description = 'An open method for texts that readers can verify: 15 rules, one independent check of every sentence, and published results.'
 
+const image = { url: '/preview.png', width: 1200, height: 630, type: 'image/png', alt: 'The Footnoted Method: every sentence, checked against its source' }
+
 export const metadata = {
   metadataBase: new URL(SITE),
   title: { default: 'The Footnoted Method: every sentence checked against its source', template: '%s | The Footnoted Method' },
   description,
-  openGraph: { siteName: 'The Footnoted Method', type: 'website', locale: 'en' },
-  twitter: { card: 'summary_large_image' },
+  openGraph: { siteName: 'The Footnoted Method', type: 'website', locale: 'en', images: [image] },
+  twitter: { card: 'summary_large_image', images: [image] },
 }
 
 export const viewport = { themeColor: '#0d3a2f', colorScheme: 'light dark' }
