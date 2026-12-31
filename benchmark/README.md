@@ -208,6 +208,12 @@ node benchmark/run.mjs --model 'MODEL EFFORT' --out NAME.json \
 ```
 
 The path must be absolute, because the command runs in a temporary folder.
+
+`--batch` sends each request through the OpenAI Batch API as a batch of one and
+waits for it. Batch requests cost about half and have limits of their own, but a
+call takes minutes to hours. Give the Batch prices of the price list. An account
+on a low usage tier allows only a few requests per minute and per day, so run
+such a provider with `--parallel 1`.
 Prices are US dollars per million tokens, taken from the provider's price list
 on the day of the run. Without them the cost is recorded as unknown. This reader
 has not yet been used for a published result.
