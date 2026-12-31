@@ -4,6 +4,9 @@
   "private": true,
   "description": "An open methodology for documenting, examining and connecting verifiable knowledge.",
   "type": "module",
+  "bin": {
+    "footnoted": "tool/cli.mjs"
+  },
   "scripts": {
     "check": "node scripts/check-method.mjs && node --test"
   }

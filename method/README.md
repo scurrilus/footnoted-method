@@ -21,6 +21,10 @@ visible difference. A second check afterwards did.
 Step 3 is the core. A text that has only been written with the rules in mind has
 not been checked. The other rules say what the checker looks for.
 
+[apply.md](apply.md) goes through these steps for your own text, with the format
+and the command of the [tool](../tool/README.md). Nobody outside the project has
+followed it yet.
+
 ## All rules
 
 | | Rule | Check |

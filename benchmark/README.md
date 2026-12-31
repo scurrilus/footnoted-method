@@ -32,7 +32,9 @@ exact McNemar test for each. It also gives Cohen's kappa for the decisions.
 
 The reader is given the "Rule" sections of FM-03, FM-04 and FM-07 as they stand
 in [`method/`](../method/README.md), so changing a rule changes the test. The
-task is in [`prompt.md`](prompt.md).
+task is in [`prompt.md`](prompt.md). [`guideline.md`](guideline.md) spells out
+the standard with 25 borderline cases. People who annotate cases use it. No
+person has applied it yet.
 
 ## Cases
 
@@ -219,10 +221,16 @@ fields.
 
 ## Next
 
-A person has to check the remaining solutions. The private cases have to grow to
-at least 200 errors, and the new ones should not be selected by the provider
-whose models are tested. A separate collection is still missing that is used only before a
-release.
+What has to happen before version 1.0, and what counts as success, is fixed in
+[preregistration-1.0.md](preregistration-1.0.md):
+
+- People judge a sample of 240 cases, see [annotations/](annotations/README.md).
+  That checks the solutions and the judges.
+- The [forge](forge/README.md) makes harder cases from texts that models write with
+  openly licensed sources. Judges of at least two providers decide them. A share of
+  each collection is sealed and used only before a release.
+- The private cases have to grow to at least 200 errors, and the new ones should
+  not be selected by the provider whose models are tested.
 
 ## License
 

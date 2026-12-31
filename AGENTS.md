@@ -8,7 +8,12 @@ This file is for every agent that works in this repository. People read
 - `method/`: the rules FM-01 to FM-15, one file each, and an index in
   `method/README.md`.
 - `benchmark/`: cases, scripts and results of part P. See
-  [benchmark/README.md](benchmark/README.md).
+  [benchmark/README.md](benchmark/README.md). `benchmark/forge/` makes new
+  cases, `benchmark/annotations/` holds what people decide, and
+  `benchmark/preregistration-1.0.md` fixes the measurements before 1.0.
+- `tool/` and `schema/`: the format for sourced texts and the command that
+  checks it. See [tool/README.md](tool/README.md).
+- `method/apply.md`: the guide for people outside the project.
 - `site/`: the website for method.footnoted.net, a Next.js app with its own
   `package.json`.
 - `scripts/check-method.mjs`: checks that every rule is complete.

@@ -11,10 +11,10 @@ const STEPS = [
 ]
 
 const OPEN = [
-  ['People as the standard', 'So far, models have judged models. People have to confirm the standard they judge by.'],
-  ['Use by others', 'The rules come from one archive. Someone outside has to apply them with nothing but this documentation.'],
-  ['A tool', 'There is no format and no command yet that checks your own text.'],
-  ['Harder tests', 'The pilot compared a second check with no check, not with writers who check their own text.'],
+  ['People as the standard', 'So far, models have judged models. People have to confirm the standard they judge by. A guideline and an annotation tool are ready. Nobody has annotated yet.'],
+  ['Use by others', 'The rules come from one archive. Someone outside has to apply them with nothing but this documentation. A guide and a report form are ready. Nobody outside has used them yet.'],
+  ['A tool', 'A first format and a command that checks your own text exist. They have not been used on a real text yet.'],
+  ['Harder tests', 'The pilot compared a second check with no check, not with writers who check their own text. Harder cases and this comparison are planned and their criteria fixed in advance. None of it has run yet.'],
 ]
 
 const jsonLd = {
