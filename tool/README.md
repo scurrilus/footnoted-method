@@ -24,7 +24,9 @@ statuses:
 
 A passed check never means that a statement is true. FM-03, FM-04, FM-11 and
 FM-12 can only be checked by reading. What the script checks for each rule is
-in [checks.mjs](checks.mjs). It follows the "Check" section of each rule.
+in [checks.mjs](checks.mjs). It follows the "Check" section of each rule. For
+FM-06, hosts that serve documents of many publishers, such as `doi.org` and
+`web.archive.org`, do not count as a shared host.
 
 ## The format
 
@@ -59,12 +61,16 @@ Traffic on the bridges fell by 57 % to 82 %.[^2][^3] {core}
   - `{conclusion rests-on=s2,s3}`: your own conclusion and the sentences it rests on (FM-01)
   - `{no-claim}`: a sentence that claims nothing
   - `{#id}`: a fixed id. Without it, sentences are numbered `s1`, `s2` and so on.
-    Use fixed ids if you record checks by hand and still edit the text.
+    A numbered id moves when a sentence is added before it. A check written by
+    hand for a numbered sentence therefore gets a warning unless it records the
+    checked wording with `checked=`. Several markers go into one pair of braces:
+    `{#s2 core}`.
+- **Headings** of any level are left out. Only the sections below are read.
 - **Footnotes:** `[^n]: SOURCE | "QUOTE"`, optionally followed by
   `| loc=p. 4`, `| translation="…"` and `| note=…` (FM-07: why a number differs).
 - **Sections** (all optional except Sources), one item per line with fields
   separated by ` | `:
-  - `## Sources`: `- id | title= | publisher= | url= or place= | accessed=YYYY-MM-DD | reader_access= | conditions= | agency= | press_release= | taken_from= | reprint_of= | obtained_via= | snapshot=`
+  - `## Sources`: `- id | title= | publisher= | url= or place= | date= | accessed=YYYY-MM-DD | reader_access= | conditions= | agency= | press_release= | taken_from= | reprint_of= | obtained_via= | snapshot=`
   - `## Disagreements`: `- SENTENCE | SOURCE=VALUE | SOURCE=VALUE | note=…`
   - `## Failed attempts`: `- url= | publisher= | date= | reason= | tried= | consequence=`
   - `## Refuted suspicions`: `- suspicion= | resolution=`
@@ -73,7 +79,9 @@ Traffic on the bridges fell by 57 % to 82 %.[^2][^3] {core}
 `snapshot=` points to the stored text or HTML of a page, relative to the file.
 With it, or with `--fetch`, the script checks that every quote appears word for
 word (FM-02, FM-09). Line breaks, typographic quotation marks, soft hyphens and
-words split at the end of a line are ignored. An ellipsis (`…` or `[…]`) marks
+words split at the end of a line are ignored. A hyphen at the end of a line is
+read both as splitting a word and as part of it ("well-known"). In HTML, inline
+tags such as `<sub>` are removed without a space. An ellipsis (`…` or `[…]`) marks
 an omission.
 
 A check written by hand without `checked=` applies to the sentence as it stands.
@@ -84,7 +92,9 @@ changes later, `check` asks for a new check (FM-15).
 
 `review` puts every sentence that has not been checked in its current wording to
 a separate model. The model gets what FM-15 allows: the sentence, the quote, the
-text before the quote if a snapshot exists, and the source's title. It does not
+text before the quote if a snapshot exists, and the source's title, publisher,
+address or place and date. A conclusion is checked against the quotes of the
+sentences it rests on. It does not
 get the writer's notes. The task and the rules are the same as in the
 [benchmark](../benchmark/README.md), so the benchmark measures this step.
 

@@ -22,6 +22,9 @@ const LEVELS = ['supported', 'partly supported', 'no result']
 const VERDICTS = ['fully', 'partly', 'not']
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
+/** Hosts that serve documents of many publishers. Sharing one of them says nothing about origin. */
+const SHARED_HOSTS = ['doi.org', 'dx.doi.org', 'web.archive.org', 'archive.org', 'archive.ph', 'archive.today', 'books.google.com', 'scholar.archive.org']
+
 const host = (url) => {
   try {
     return new URL(url).hostname.replace(/^www\./, '')
@@ -39,7 +42,7 @@ export function independentGroups(sources) {
   const find = (id) => (parent.get(id) === id ? id : find(parent.get(id)))
   const join = (a, b) => parent.has(a) && parent.has(b) && parent.set(find(a), find(b))
   const keys = (s) => [
-    host(s.url) && `host:${host(s.url)}`,
+    host(s.url) && !SHARED_HOSTS.includes(host(s.url)) && `host:${host(s.url)}`,
     s.publisher && `publisher:${s.publisher.toLowerCase()}`,
     s.agency && `agency:${s.agency.toLowerCase()}`,
     s.press_release && `release:${s.press_release.toLowerCase()}`,
@@ -58,7 +61,7 @@ export function independentGroups(sources) {
 }
 
 /** Checks a result. `pages` maps a source id to the text of its page, where one is available. */
-export function check(result, { pages = new Map() } = {}) {
+export function check(result, { pages = new Map(), notes = [] } = {}) {
   const findings = []
   const add = (rule, status, where, message) => findings.push({ rule, status, where, message })
   const sentences = result.sentences ?? []
@@ -66,6 +69,7 @@ export function check(result, { pages = new Map() } = {}) {
   const sourceById = new Map(sources.map((s) => [s.id, s]))
   const lang = result.lang ?? 'en'
   const withClaim = sentences.filter((s) => s.kind !== 'no-claim')
+  for (const n of notes) add(n.rule, 'warning', n.where, n.message)
 
   // Format: what every other check relies on.
   const seenIds = new Set()

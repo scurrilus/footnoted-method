@@ -54,6 +54,7 @@
         "publisher": { "type": "string" },
         "url": { "description": "FM-09: the exact address that was opened.", "type": "string" },
         "place": { "description": "FM-09: for sources without an address, such as an archive file.", "type": "string" },
+        "date": { "description": "FM-15: date of publication, as far as known.", "type": "string" },
         "accessed": { "description": "FM-09: date of access, YYYY-MM-DD.", "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
         "agency": { "description": "FM-06: the news agency, if the source carries an agency report.", "type": "string" },
         "press_release": { "description": "FM-06: the press release, if the source repeats one.", "type": "string" },

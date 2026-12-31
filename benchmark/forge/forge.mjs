@@ -221,7 +221,8 @@ const steps = {
           passage = best.passage
           origin = 'misquote'
         }
-        const id = `N-${shortHash(`${s.text}|${passage}`)}`
+        // One prefix for every case: a prefix of its own for planted cases would give them away.
+        const id = `F-${shortHash(`${s.text}|${passage}`)}`
         if (known.has(id)) continue
         known.add(id)
         report[origin] += 1
@@ -305,7 +306,7 @@ const steps = {
         for (const v of (a.variants ?? []).slice(0, Number(count))) {
           if (!v?.statement || v.statement === parent.statement) continue
           const { panel, supported, kind, agreement, ...rest } = parent
-          planted.push({ ...rest, id: `Q-${shortHash(`${v.statement}|${parent.passage}`)}`, statement: v.statement, origin: 'planted', intended_kind: v.kind, pair: parent.id })
+          planted.push({ ...rest, id: `F-${shortHash(`${v.statement}|${parent.passage}`)}`, statement: v.statement, origin: 'planted', intended_kind: v.kind, pair: parent.id })
         }
       }
     }

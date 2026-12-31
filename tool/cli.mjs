@@ -42,7 +42,7 @@ if (!existsSync(file)) {
 
 function load(path) {
   const text = readFileSync(path, 'utf8')
-  if (path.endsWith('.json')) return { result: JSON.parse(text), errors: [] }
+  if (path.endsWith('.json')) return { result: JSON.parse(text), errors: [], warnings: [] }
   return parse(text)
 }
 
@@ -72,7 +72,7 @@ async function pages(result, base) {
   return out
 }
 
-const { result, errors } = load(file)
+const { result, errors, warnings } = load(file)
 if (errors.length > 0) {
   console.error(`${file} could not be read completely:\n- ${errors.join('\n- ')}`)
   process.exit(2)
@@ -87,7 +87,7 @@ if (cmd === 'convert') {
     else process.stdout.write(json)
   }
 } else if (cmd === 'check') {
-  const findings = check(result, { pages: await pages(result, dirname(resolve(file))) })
+  const findings = check(result, { pages: await pages(result, dirname(resolve(file))), notes: warnings })
   const count = (status) => findings.filter((f) => f.status === status).length
   const summary = checkSummary(result)
   if (o.json) {
@@ -115,9 +115,13 @@ if (cmd === 'convert') {
     process.exit(2)
   }
   const page = await pages(result, dirname(resolve(file)))
-  const titles = new Map((result.sources ?? []).map((s) => [s.id, s.title]))
+  // The source as FM-15 describes it: title, publisher, place and date.
+  const describe = new Map((result.sources ?? []).map((s) => [s.id, [s.title, s.publisher, s.url ?? s.place, s.date].filter(Boolean).join(', ')]))
+  const byId = new Map(result.sentences.map((s) => [s.id, s]))
+  // A conclusion is checked against the quotes of the sentences it rests on (FM-01).
+  const refsOf = (s) => (s.kind === 'conclusion' ? (s.rests_on ?? []).flatMap((id) => byId.get(id)?.refs ?? []) : (s.refs ?? []))
   const due = result.sentences.filter((s) => {
-    if (s.kind === 'no-claim' || (s.refs ?? []).length === 0) return false
+    if (s.kind === 'no-claim' || refsOf(s).length === 0) return false
     const last = (result.checks ?? []).filter((c) => c.sentence === s.id).at(-1)
     return !last || last.checked_text !== s.text
   })
@@ -129,9 +133,9 @@ if (cmd === 'convert') {
   // quote and the source. Not the writer's notes or reasons.
   const cases = due.map((s) => ({
     id: s.id,
-    title: [...new Set(s.refs.map((r) => titles.get(r.source) ?? r.source))].join(' / '),
-    context: s.refs.map((r) => (page.has(r.source) ? contextBefore(r.quote, page.get(r.source)) : '')).filter(Boolean).join('\n\n'),
-    passage: s.refs.map((r) => r.quote).join('\n\n[next quote]\n\n'),
+    title: [...new Set(refsOf(s).map((r) => describe.get(r.source) ?? r.source))].join(' / '),
+    context: refsOf(s).map((r) => (page.has(r.source) ? contextBefore(r.quote, page.get(r.source)) : '')).filter(Boolean).join('\n\n'),
+    passage: refsOf(s).map((r) => r.quote).join('\n\n[next quote]\n\n'),
     statement: s.text,
   }))
   const text = instructions({ rules: true })

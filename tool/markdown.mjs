@@ -89,7 +89,7 @@ export function parse(markdown) {
       if (item) lists[section].push({ line: i + 1, ...fields(item[1]) })
       continue
     }
-    if (/^#\s/.test(line)) {
+    if (/^#{1,6}\s/.test(line)) {
       body.push('')
       continue
     }
@@ -97,13 +97,16 @@ export function parse(markdown) {
   }
 
   const sentences = []
+  const autoIds = new Set()
+  const warnings = []
   for (const paragraph of body.join('\n').split(/\n\s*\n/)) {
     for (const raw of splitSentences(paragraph)) {
       const marker = /\{([^}]*)\}\s*$/.exec(raw)
       const tokens = marker ? marker[1].trim().split(/\s+/) : []
       const marks = [...raw.matchAll(/\[\^([^\]]+)\]/g)].map((m) => m[1])
       const plain = raw.replace(/\s*\{[^}]*\}\s*$/, '').replace(/\[\^[^\]]+\]/g, '').trim()
-      const id = tokens.find((t) => t.startsWith('#'))?.slice(1) ?? `s${sentences.length + 1}`
+      const fixed = tokens.find((t) => t.startsWith('#'))?.slice(1)
+      const id = fixed ?? `s${sentences.length + 1}`
       const restsOn = tokens.find((t) => t.startsWith('rests-on='))?.slice(9).split(',').filter(Boolean)
       const kind = tokens.includes('conclusion') ? 'conclusion' : tokens.includes('no-claim') ? 'no-claim' : 'claim'
       const refs = []
@@ -111,6 +114,7 @@ export function parse(markdown) {
         if (notes.has(mark)) refs.push(notes.get(mark))
         else errors.push(`${id}: footnote [^${mark}] is not defined`)
       }
+      if (!fixed) autoIds.add(id)
       sentences.push({
         id,
         text: plain,
@@ -138,6 +142,10 @@ export function parse(markdown) {
     const sentence = plain[0]
     const current = byId.get(sentence)
     if (!named.checked && !current && named.action !== 'removed') errors.push(`line ${line}: check of unknown sentence ${sentence}`)
+    // Numbered ids move when a sentence is added, and the check would then apply to another sentence.
+    if (!named.checked && autoIds.has(sentence)) {
+      warnings.push({ rule: 'FM-15', where: sentence, message: `line ${line}: a check of a numbered sentence without checked=; give the sentence a fixed id {#${sentence}} or record the checked wording` })
+    }
     return {
       sentence,
       round: Number(named.round ?? 1),
@@ -164,5 +172,5 @@ export function parse(markdown) {
     refuted_suspicions: refuted,
     checks,
   }
-  return { result, errors }
+  return { result, errors, warnings }
 }

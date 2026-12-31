@@ -5,11 +5,13 @@
 // split at the end of a line. An ellipsis ("..." or "[…]") marks an omission:
 // the parts around it must appear in that order.
 
-export function normalize(text) {
+export function normalize(text, { hyphen = 'join' } = {}) {
   return String(text)
     .normalize('NFC')
     .replace(/­/g, '')
-    .replace(/(\p{L})-\s*\n\s*(\p{Ll})/gu, '$1$2')
+    // A hyphen at the end of a line splits a word ("re-\nport") or belongs to it
+    // ("well-\nknown"). findQuote tries both readings.
+    .replace(/(\p{L})-\s*\n\s*(\p{Ll})/gu, hyphen === 'join' ? '$1$2' : '$1-$2')
     .replace(/[‘’‚‛′`´]/g, "'")
     .replace(/[“”„‟″«»]/g, '"')
     .replace(/[‐-―−]/g, '-')
@@ -21,7 +23,11 @@ const ELLIPSIS = /\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\(\s*(?:\.\.\.|…)\s*\)|\.\.\.
 
 /** Where the quote starts in the page, or -1. Omissions marked by an ellipsis are allowed. */
 export function findQuote(quote, page) {
-  const text = normalize(page)
+  const joined = locate(quote, normalize(page))
+  return joined >= 0 ? joined : locate(quote, normalize(page, { hyphen: 'keep' }))
+}
+
+function locate(quote, text) {
   const parts = normalize(quote).split(ELLIPSIS).map((p) => p.trim()).filter(Boolean)
   if (parts.length === 0) return -1
   let from = 0
@@ -47,7 +53,26 @@ export function contextBefore(quote, page, length = 400) {
   return (cut > 0 && cut < before.length - 40 ? before.slice(cut) : before.replace(/^\S*\s/, '')).trim()
 }
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', shy: '', lsquo: '‘', rsquo: '’', ldquo: '“', rdquo: '”', bdquo: '„', laquo: '«', raquo: '»' }
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', shy: '',
+  lsquo: '‘', rsquo: '’', sbquo: '‚', ldquo: '“', rdquo: '”', bdquo: '„', laquo: '«', raquo: '»', lsaquo: '‹', rsaquo: '›',
+  auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß', euml: 'ë', iuml: 'ï',
+  eacute: 'é', egrave: 'è', ecirc: 'ê', aacute: 'á', agrave: 'à', acirc: 'â', iacute: 'í', oacute: 'ó', ograve: 'ò',
+  ocirc: 'ô', uacute: 'ú', ugrave: 'ù', ucirc: 'û', ccedil: 'ç', ntilde: 'ñ', Eacute: 'É', Ccedil: 'Ç', oslash: 'ø',
+  aring: 'å', aelig: 'æ', euro: '€', pound: '£', cent: '¢', yen: '¥', copy: '©', reg: '®', deg: '°', plusmn: '±',
+  times: '×', divide: '÷', frac12: '½', frac14: '¼', frac34: '¾', sup2: '²', sup3: '³', micro: 'µ', middot: '·',
+  sect: '§', para: '¶', minus: '−', thinsp: ' ', ensp: ' ', emsp: ' ', zwnj: '', zwj: '', lrm: '', rlm: '',
+}
+const INLINE = 'a|abbr|b|bdi|bdo|cite|code|data|dfn|em|i|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|u|var|wbr|font'
+
+/** A character from a numeric entity, or the entity itself if the number is no character. */
+const codePoint = (m, n) => {
+  try {
+    return String.fromCodePoint(n)
+  } catch {
+    return m
+  }
+}
 
 /** The readable text of an HTML page. Enough for finding quotes, not a full parser. */
 export function htmlToText(html) {
@@ -55,9 +80,11 @@ export function htmlToText(html) {
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<(br|\/p|\/div|\/li|\/h\d|\/tr|\/blockquote)\b[^>]*>/gi, '\n')
+    // Inline tags sit inside words ("H<sub>2</sub>O"), other tags between them.
+    .replace(new RegExp(`</?(?:${INLINE})\\b[^>]*>`, 'gi'), '')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&#(\d+);/g, (m, n) => codePoint(m, Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (m, n) => codePoint(m, parseInt(n, 16)))
     .replace(/&(\w+);/g, (m, name) => ENTITIES[name] ?? m)
     .replace(/[ \t]+/g, ' ')
     .replace(/ *\n */g, '\n')

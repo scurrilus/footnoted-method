@@ -35,6 +35,8 @@ test('a statement number missing from the quote is found', () => {
   assert.deepEqual(missingNumbers('It used 5.9 million barrels.', [quote]), [{ raw: '5.9 million', close: false }])
   assert.deepEqual(missingNumbers('The railroad cut the journey to about a week.', ['shortened a journey to about one week']), [])
   assert.deepEqual(missingNumbers('It lasted five years.', ['five years of continuous residence']), [])
+  assert.deepEqual(missingNumbers('Am 5.3.2020 begann es.', ['Am 5.3.2020 begann es.'], 'de'), [])
+  assert.deepEqual(missingNumbers('Am 5.3.2020 begann es.', ['Am 6.3.2020 begann es.'], 'de').map((m) => m.raw), ['5.3.2020'])
 })
 
 test('quotes are found word for word, allowing what a copy cannot keep', () => {
@@ -46,6 +48,8 @@ test('quotes are found word for word, allowing what a copy cannot keep', () => {
   assert.equal(findQuote('near the mill … The flood', page), -1)
   assert.equal(contextBefore('Later it rained.', page), 'The flood "damaged" several houses near the mill.')
   assert.equal(htmlToText('<p>a&nbsp;b</p><script>x()</script><p>c &amp; d&rsquo;s</p>'), 'a b\nc & d’s')
+  assert.equal(htmlToText('<p>H<sub>2</sub>O f&uuml;r <b>alle</b> &#99999999;</p>'), 'H2O für alle &#99999999;')
+  assert.ok(findQuote('a well-known fact', 'This is a well-\nknown fact.') >= 0)
 })
 
 test('sentences are split without breaking at abbreviations', () => {
@@ -68,6 +72,12 @@ test('sources that share host, publisher or origin are one group', () => {
     { id: 'f', url: 'https://u.example', publisher: 'U' },
   ])
   assert.deepEqual(groups.map((g) => g.sort().join('')).sort(), ['abe', 'cd', 'f'])
+  // doi.org serves many publishers; sharing it says nothing about origin.
+  const doi = independentGroups([
+    { id: 'a', url: 'https://doi.org/10.1/a', publisher: 'A' },
+    { id: 'b', url: 'https://doi.org/10.2/b', publisher: 'B' },
+  ])
+  assert.equal(doi.length, 2)
 })
 
 test('the example text passes the machine checks', () => {
@@ -110,6 +120,10 @@ test('convert keeps sentences, references and checks', () => {
   assert.equal(result.checks.length, 5)
   assert.equal(result.checks[1].checked_text, 'Traffic on the bridges fell by 57 % to 73 %.')
   assert.deepEqual(parse('One.[^9]').errors, ['s1: footnote [^9] is not defined'])
+  const headed = parse('### Background\n\nThe rate rose.[^1]\n\n## Checks\n\n- s1 | verdict=fully | separate=yes\n\n[^1]: a | "x"')
+  assert.deepEqual(headed.result.sentences.map((x) => x.text), ['The rate rose.'])
+  assert.equal(headed.warnings.length, 1, 'a check of a numbered sentence without checked= is flagged')
+  assert.equal(parse('The rate rose.[^1] {#rate}\n\n## Checks\n\n- rate | verdict=fully | separate=yes\n\n[^1]: a | "x"').warnings.length, 0)
 })
 
 test('review records a finding for every unchecked sentence and nothing else', () => {
@@ -119,12 +133,13 @@ test('review records a finding for every unchecked sentence and nothing else', (
   result.sources = result.sources.map(({ snapshot, ...s }) => s)
   result.checks = result.checks.filter((c) => c.sentence !== 's3')
   result.sentences[0].text = 'Northam introduced tolls on its bridges in 2024.'
+  result.sentences.push({ id: 'c1', kind: 'conclusion', rests_on: ['s2'], text: 'The tolls worked.', refs: [] })
   writeFileSync(file, JSON.stringify(result))
   const reader = `node ${here('./fixtures/reader.mjs')} partly`
   execFileSync('node', [cli, 'review', file, '--command', reader, '--checker', 'model:test'], { encoding: 'utf8' })
   const after = JSON.parse(readFileSync(file, 'utf8'))
   const added = after.checks.filter((c) => c.checker === 'model:test')
-  assert.deepEqual(added.map((c) => [c.sentence, c.round, c.verdict]).sort(), [['s1', 2, 'partly'], ['s3', 1, 'partly']])
+  assert.deepEqual(added.map((c) => [c.sentence, c.round, c.verdict]).sort(), [['c1', 1, 'partly'], ['s1', 2, 'partly'], ['s3', 1, 'partly']])
   assert.equal(added.find((c) => c.sentence === 's1').checked_text, 'Northam introduced tolls on its bridges in 2024.')
 })
 

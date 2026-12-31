@@ -72,6 +72,7 @@ test('sample, annotation by table and in the browser, adjudication and compariso
     const m = /localhost:(\d+)/.exec(String(d))
     if (m) resolve(m[1])
   }))
+  const json = { 'content-type': 'application/json' }
   try {
     const state = await (await fetch(`http://127.0.0.1:${port}/api/case`)).json()
     assert.equal(state.total, 2)
@@ -79,11 +80,15 @@ test('sample, annotation by table and in the browser, adjudication and compariso
     assert.equal(state.others.length, 2)
     for (const id of ['c0', 'c1']) {
       const verdict = id === 'c0' ? 'fully' : 'partly'
-      const res = await fetch(`http://127.0.0.1:${port}/api/answer`, { method: 'POST', body: JSON.stringify({ id, verdict }) })
+      const res = await fetch(`http://127.0.0.1:${port}/api/answer`, { method: 'POST', headers: json, body: JSON.stringify({ id, verdict }) })
       assert.equal(res.status, 200)
     }
-    const bad = await fetch(`http://127.0.0.1:${port}/api/answer`, { method: 'POST', body: JSON.stringify({ id: 'c2', verdict: 'fully' }) })
+    const bad = await fetch(`http://127.0.0.1:${port}/api/answer`, { method: 'POST', headers: json, body: JSON.stringify({ id: 'c2', verdict: 'fully' }) })
     assert.equal(bad.status, 400, 'a case outside the disagreements is refused')
+    const plain = await fetch(`http://127.0.0.1:${port}/api/answer`, { method: 'POST', body: JSON.stringify({ id: 'c0', verdict: 'not' }) })
+    assert.equal(plain.status, 415, 'a request another site could send without asking is refused')
+    const foreign = await fetch(`http://127.0.0.1:${port}/api/case`, { headers: { origin: 'https://evil.example' } })
+    assert.equal(foreign.status, 403, 'another site may not read the cases')
   } finally {
     server.kill()
   }

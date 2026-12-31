@@ -132,6 +132,15 @@ const json = (res, data) => {
   res.end(JSON.stringify(data))
 }
 const server = createServer((req, res) => {
+  // Only this page may talk to the server: other websites in the same browser could
+  // otherwise add verdicts, and a rebound host name could read the cases.
+  const port = server.address().port
+  const local = [`localhost:${port}`, `127.0.0.1:${port}`]
+  const origin = req.headers.origin
+  if (!local.includes(req.headers.host) || (origin && !local.some((h) => origin === `http://${h}`))) {
+    res.statusCode = 403
+    return res.end()
+  }
   const url = new URL(req.url, 'http://localhost')
   if (url.pathname === '/') return res.end(page)
   if (url.pathname === '/guide') {
@@ -142,7 +151,7 @@ const server = createServer((req, res) => {
     const answers = latest(read(out))
     const done = order.filter((c) => answers.has(c.id)).length
     const asked = url.searchParams.get('i')
-    const index = asked !== null ? Math.max(0, Math.min(order.length - 1, Number(asked))) : order.findIndex((c) => !answers.has(c.id))
+    const index = asked !== null && Number.isInteger(Number(asked)) ? Math.max(0, Math.min(order.length - 1, Number(asked))) : order.findIndex((c) => !answers.has(c.id))
     const c = index >= 0 ? order[index] : null
     return json(res, {
       total: order.length, done, index,
@@ -153,6 +162,11 @@ const server = createServer((req, res) => {
     })
   }
   if (url.pathname === '/api/answer' && req.method === 'POST') {
+    // A JSON content type cannot be sent by another site without the browser asking first.
+    if (!String(req.headers['content-type']).startsWith('application/json')) {
+      res.statusCode = 415
+      return res.end()
+    }
     let body = ''
     req.on('data', (d) => (body += d)).on('end', () => {
       try {

@@ -106,6 +106,11 @@ export function missingNumbers(statement, quotes, lang = 'en') {
   const inQuotes = quotes.flatMap((q) => numbers(q, lang)).flatMap((n) => [...n.values])
   const out = []
   for (const n of numbers(statement, lang)) {
+    // A token with no reading as one number, such as the date "5.3.2020", is compared as written.
+    if (n.values.size === 0) {
+      if (!quotes.some((q) => q.includes(n.raw))) out.push({ raw: n.raw, close: false })
+      continue
+    }
     if ([...n.values].some((v) => inQuotes.includes(v))) continue
     const close = hedged(n.before) && [...n.values].some((v) => inQuotes.some((q) => q !== 0 && Math.abs(v - q) / Math.abs(q) <= 0.1))
     out.push({ raw: n.raw, close })

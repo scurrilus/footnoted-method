@@ -110,6 +110,7 @@ test('the forge runs from topics to case files with stand-in models', async () =
       ['natural', true, 'none'],
       ['planted', false, 'scope'],
     ])
+    assert.ok(cases.every((c) => c.id.startsWith('F-')), 'planted and natural cases share one prefix')
     const sound = cases.find((c) => c.supported)
     assert.equal(cases.find((c) => c.origin === 'planted').pair, sound.id)
     assert.equal(sound.pair, sound.id)
