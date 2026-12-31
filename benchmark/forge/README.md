@@ -53,6 +53,15 @@ node $F status
 | `screen` | A reader without rules judges the variants that every judge saw as errors. Only the variants it accepts are kept. |
 | `freeze` | Writes `benchmark/cases/NAME.jsonl`, a sealed `NAME-holdout.local.jsonl` (30 % of the cases, not committed) and the hash of the sealed file. It never overwrites a file. |
 
+## Costs and budget
+
+Every model call is recorded in `work/costs.jsonl` with its cost and tokens, if the
+command reports them: `claude --output-format json` does, and so does
+`readers/chat.mjs` with `--price-in` and `--price-out`. `status` adds them up by
+step and model. With `--budget 30`, a step starts no further call once the recorded
+costs reach 30 US dollars. Calls that run in parallel can go over it by their own
+cost. Calls without a price count as zero, so give prices.
+
 ## Rules for a run that will be published
 
 - **Judges come from at least two providers.** None of them may be the reader

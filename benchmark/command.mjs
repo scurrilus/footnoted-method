@@ -28,12 +28,12 @@ export function unwrap(raw) {
   try {
     const parsed = JSON.parse(raw)
     if (typeof parsed.result === 'string') {
-      return { answer: parsed.result, cost: typeof parsed.total_cost_usd === 'number' ? parsed.total_cost_usd : null }
+      return { answer: parsed.result, cost: typeof parsed.total_cost_usd === 'number' ? parsed.total_cost_usd : null, usage: parsed.usage ?? null }
     }
   } catch {
     // Plain text answer.
   }
-  return { answer: raw, cost: null }
+  return { answer: raw, cost: null, usage: null }
 }
 
 /** The first JSON value of a kind ("[" or "{") in a text, or null. */

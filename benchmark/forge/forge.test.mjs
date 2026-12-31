@@ -120,3 +120,21 @@ test('the forge runs from topics to case files with stand-in models', async () =
     server.close()
   }
 })
+
+test('every call is recorded with its cost, and the budget stops further calls', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fm-budget-'))
+  const allowFile = join(dir, 'allow.json')
+  writeFileSync(allowFile, JSON.stringify({ hosts: [{ host: '127.0.0.1', license: 'test', family: 'test', lang: 'en' }] }))
+  const run = (...args) =>
+    execFileSync('node', [here('./forge.mjs'), ...args, '--work', join(dir, 'work'), '--allow', allowFile], {
+      env: { ...process.env, FAKE_COST: '0.6', FAKE_BASE: 'http://127.0.0.1:9' }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    })
+  const fake = `node ${here('./fixtures/fake-model.mjs')}`
+  run('topics', '--command', fake, '--budget', '1')
+  run('topics', '--command', fake, '--budget', '1')
+  const costs = readJsonl(join(dir, 'work', 'costs.jsonl'))
+  assert.deepEqual(costs.map((c) => [c.step, c.cost]), [['topics', 0.6], ['topics', 0.6]])
+  assert.throws(() => run('topics', '--command', fake, '--budget', '1'), /budget of 1 US dollars is used up/)
+  assert.equal(readJsonl(join(dir, 'work', 'costs.jsonl')).length, 2, 'no call was made after the budget was reached')
+  assert.match(run('status'), /costs recorded: 1\.20 US dollars in 2 calls/)
+})
