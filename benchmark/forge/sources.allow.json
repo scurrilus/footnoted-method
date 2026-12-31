@@ -1,0 +1,20 @@
+{
+  "note": "Hosts whose text may be published as part of a case. A host matches itself and its subdomains. Check the license of a page before it goes into a public case file: U.S. government sites sometimes carry third-party text, and the EU license has exceptions. Wikipedia text is CC BY-SA, so cases from it must go into a file under CC BY-SA.",
+  "hosts": [
+    { "host": "nasa.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "usgs.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "nps.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "noaa.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "archives.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "usbr.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "cdc.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "census.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "energy.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "fws.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "history.state.gov", "license": "public domain (U.S. government work)", "family": "us-gov", "lang": "en" },
+    { "host": "de.wikipedia.org", "license": "CC BY-SA 4.0", "family": "cc-by-sa", "lang": "de" },
+    { "host": "en.wikipedia.org", "license": "CC BY-SA 4.0", "family": "cc-by-sa", "lang": "en" },
+    { "host": "commission.europa.eu", "license": "CC BY 4.0 (Commission Decision 2011/833/EU), unless the page says otherwise", "family": "cc-by", "lang": "de" },
+    { "host": "destatis.de", "license": "dl-de/by-2-0 (Datenlizenz Deutschland, Namensnennung)", "family": "cc-by", "lang": "de" }
+  ]
+}

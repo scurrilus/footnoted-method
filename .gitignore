@@ -8,3 +8,4 @@ benchmark/cases/*.local.jsonl
 out/
 next-env.d.ts
 *.incomplete.json
+benchmark/forge/work/
