@@ -142,3 +142,19 @@ test('every call is recorded with its cost, and the budget stops further calls',
   assert.equal(readJsonl(join(dir, 'work', 'costs.jsonl')).length, 2, 'no call was made after the budget was reached')
   assert.match(run('status'), /costs recorded: 1\.20 US dollars in 2 calls/)
 })
+
+test('judgements made before the budget stop are kept', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fm-keep-'))
+  const work = join(dir, 'work')
+  execFileSync('mkdir', ['-p', work])
+  const cases = ['a', 'b', 'c'].map((x) => ({ id: `F-${x}`, title: 'T', context: '', passage: `Passage ${x}.`, statement: `Statement ${x}.` }))
+  writeFileSync(join(work, 'candidates.jsonl'), cases.map((c) => JSON.stringify(c)).join('\n') + '\n')
+  const fake = `node ${here('./fixtures/fake-model.mjs')}`
+  const run = () =>
+    execFileSync('node', [here('./forge.mjs'), 'panel', '--judge', `j=${fake}`, '--size', '1', '--parallel', '1', '--budget', '1', '--work', work], {
+      env: { ...process.env, FAKE_COST: '0.6' }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'],
+    })
+  assert.throws(run, /budget of 1 US dollars is used up/)
+  const judged = readJsonl(join(work, 'judged.jsonl'))
+  assert.equal(judged.filter((c) => c.panel.length === 1).length, 2, 'the two paid judgements are saved')
+})

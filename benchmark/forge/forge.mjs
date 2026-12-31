@@ -274,20 +274,30 @@ const steps = {
     const cases = load(input).map((c) => ({ ...c, panel: previous.get(c.id)?.panel ?? c.panel ?? [] }))
     const guideline = readFileSync(join(ROOT, 'benchmark/guideline.md'), 'utf8').replace(/^# .+\n/, '')
     const text = prompt('judge', { guideline })
+    // Every batch is saved as soon as it is answered, so that paid judgements
+    // survive a failure or the budget stop. Running the step again asks only
+    // for what is missing.
+    const persist = () => save(output, cases.map((c) => ({ ...c, panel: c.panel.map(({ id, ...p }) => p) })))
     for (const judge of judges) {
       const todo = cases.filter((c) => !c.panel.some((p) => p.judge === judge.label))
+      let judged = 0
       const askBatch = async (batch) => {
         const list = await ask(judge.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`, '[', judge.label)
-        return parseJudgements(list, batch.map((c) => c.id))
+        for (const g of parseJudgements(list, batch.map((c) => c.id))) {
+          const c = batch.find((x) => x.id === g.id)
+          if (c.panel.some((p) => p.judge === judge.label)) continue
+          const { id, ...rest } = g
+          c.panel.push({ judge: judge.label, ...rest })
+          judged += 1
+        }
+        persist()
       }
-      let got = (await pool(groupBatches(todo, Number(o.size), 1), Number(o.parallel), askBatch)).flat()
-      const missing = todo.filter((c) => !got.some((g) => g.id === c.id))
-      if (missing.length) got = got.concat((await pool(groupBatches(missing, Number(o.size), 2), Number(o.parallel), askBatch)).flat())
-      const byId = new Map(got.map((g) => [g.id, g]))
-      for (const c of todo) if (byId.has(c.id)) c.panel.push({ judge: judge.label, ...byId.get(c.id), id: undefined })
-      console.log(`${judge.label}: ${byId.size} of ${todo.length} cases judged`)
+      await pool(groupBatches(todo, Number(o.size), 1), Number(o.parallel), askBatch)
+      const missing = todo.filter((c) => !c.panel.some((p) => p.judge === judge.label))
+      if (missing.length) await pool(groupBatches(missing, Number(o.size), 2), Number(o.parallel), askBatch)
+      console.log(`${judge.label}: ${judged} of ${todo.length} cases judged`)
     }
-    save(output, cases.map((c) => ({ ...c, panel: c.panel.map(({ id, ...p }) => p) })))
+    persist()
     console.log(`written to ${output}`)
   },
 
