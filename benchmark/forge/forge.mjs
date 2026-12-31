@@ -372,7 +372,8 @@ const steps = {
     if (!/^[a-z0-9-]+$/.test(o.name)) fail('--name may only hold a-z, 0-9 and -')
     const outPath = join(o['cases-dir'], `${o.name}.jsonl`)
     const holdPath = join(o['cases-dir'], `${o.name}-holdout.local.jsonl`)
-    for (const p of [outPath, holdPath]) if (existsSync(p)) fail(`${p} exists. Case files are never overwritten.`)
+    const borderPath = join(o['cases-dir'], `${o.name}-borderline.jsonl`)
+    for (const p of [outPath, holdPath, borderPath]) if (existsSync(p)) fail(`${p} exists. Case files are never overwritten.`)
     const natural = load(o.in ?? W('judged.decided.jsonl'))
     const screened = load(W('planted.screened.jsonl'))
     const sound = new Map(natural.filter((c) => c.supported).map((c) => [c.id, c]))
@@ -397,10 +398,16 @@ const steps = {
     const { open, holdout } = splitHoldout(cases, Number(o.holdout), Number(o.seed))
     save(outPath, open.map(publicCase))
     save(holdPath, holdout.map(publicCase))
+    // Cases the judges disagreed on have no solution yet. They are published
+    // without one, so that people can decide them from a file anyone can read.
+    const border = [...load(W('judged.borderline.jsonl')), ...load(W('planted.judged.borderline.jsonl'))]
+      .filter((c) => !o.family || c.family === o.family)
+      .map((c) => ({ ...publicCase({ ...c, supported: null, kind: null, agreement: c.why }), ...(c.pair ? { pair: undefined, variant_of: c.pair } : {}) }))
+    save(borderPath, border)
     const sealed = readFileSync(holdPath, 'utf8')
     writeFileSync(join(o['cases-dir'], `${o.name}-holdout.sha256`), `${shortHash(sealed, 64)}  ${o.name}-holdout.local.jsonl\n`)
     const describe = (list) => `${list.length} cases, ${list.filter((c) => !c.supported).length} errors (${list.filter((c) => !c.supported && c.origin === 'planted').length} planted)`
-    console.log(`open: ${describe(open)} → ${outPath}\nholdout: ${describe(holdout)} → ${holdPath} (not committed; its hash is)`)
+    console.log(`open: ${describe(open)} → ${outPath}\nholdout: ${describe(holdout)} → ${holdPath} (not committed; its hash is)\nborderline, for people: ${border.length} cases → ${borderPath}`)
   },
 
   async status() {
