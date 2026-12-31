@@ -32,7 +32,9 @@ exact McNemar test for each. It also gives Cohen's kappa for the decisions.
 
 The reader is given the "Rule" sections of FM-03, FM-04 and FM-07 as they stand
 in [`method/`](../method/README.md), so changing a rule changes the test. The
-task is in [`prompt.md`](prompt.md).
+task is in [`prompt.md`](prompt.md). [`guideline.md`](guideline.md) spells out
+the standard with 25 borderline cases. People who annotate cases use it. No
+person has applied it yet.
 
 ## Cases
 
