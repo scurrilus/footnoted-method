@@ -12,7 +12,7 @@
 //   panel    --judge 'LABEL=COMMAND' ... [--in F --out F] several judges, blind
 //   triage   [--in F] [--min 3]                           unanimous → decided, else → people
 //   plant    --command C [--count 3]                      subtle errors from sound cases
-//   screen   --command C --label L                        a reader without rules
+//   screen   --command C --label L [--screen-size 20]     a reader without rules
 //   freeze   --name NAME [--family us-gov] [--holdout 0.3] write the case files
 //   status                                               what the work folder holds and cost
 //
@@ -54,6 +54,7 @@ const { values: o, positionals } = parseArgs({
     seed: { type: 'string', default: '1' },
     'cases-dir': { type: 'string', default: join(ROOT, 'benchmark/cases') },
     budget: { type: 'string' },
+    'screen-size': { type: 'string', default: '20' },
   },
 })
 const step = positionals[0]
@@ -353,18 +354,21 @@ const steps = {
     // not be one that is tested later on these cases, see README.
     const input = o.in ?? W('planted.judged.decided.jsonl')
     const output = o.out ?? W('planted.screened.jsonl')
-    const cases = load(input).filter((c) => c.supported === false)
+    // Screened cases are kept and saved after every batch, so a stopped run
+    // goes on where it ended.
+    const previous = new Map(load(output).filter((c) => c.screen).map((c) => [c.id, c.screen]))
+    const cases = load(input).filter((c) => c.supported === false).map((c) => (previous.has(c.id) ? { ...c, screen: previous.get(c.id) } : c))
     const text = instructions({ rules: false })
-    const answers = (
-      await pool(groupBatches(cases, 20, 1), Number(o.parallel), async (batch) => {
-        const { answer } = await call(o.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`)
-        return parseAnswer(answer, batch.map((c) => c.id)).answers
-      })
-    ).flat()
-    const byId = new Map(answers.map((a) => [a.id, a]))
-    save(output, cases.map((c) => (byId.has(c.id) ? { ...c, screen: { reader: o.label, verdict: byId.get(c.id).verdict } } : c)))
-    const accepted = answers.filter((a) => a.verdict === 'fully').length
-    console.log(`${answers.length} of ${cases.length} screened, ${accepted} accepted by the reader without rules`)
+    const persist = () => save(output, cases)
+    const todo = cases.filter((c) => !c.screen)
+    await pool(groupBatches(todo, Number(o['screen-size']), 1), Number(o.parallel), async (batch) => {
+      const { answer } = await call(o.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`)
+      for (const a of parseAnswer(answer, batch.map((c) => c.id)).answers) batch.find((c) => c.id === a.id).screen = { reader: o.label, verdict: a.verdict }
+      persist()
+    })
+    persist()
+    const done = cases.filter((c) => c.screen)
+    console.log(`${done.length} of ${cases.length} screened, ${done.filter((c) => c.screen.verdict === 'fully').length} accepted by the reader without rules`)
   },
 
   async freeze() {
