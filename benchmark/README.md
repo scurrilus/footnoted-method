@@ -221,10 +221,16 @@ fields.
 
 ## Next
 
-A person has to check the remaining solutions. The private cases have to grow to
-at least 200 errors, and the new ones should not be selected by the provider
-whose models are tested. A separate collection is still missing that is used only before a
-release.
+What has to happen before version 1.0, and what counts as success, is fixed in
+[preregistration-1.0.md](preregistration-1.0.md):
+
+- People judge a sample of 240 cases, see [annotations/](annotations/README.md).
+  That checks the solutions and the judges.
+- The [forge](forge/README.md) makes harder cases from texts that models write with
+  openly licensed sources. Judges of at least two providers decide them. A share of
+  each collection is sealed and used only before a release.
+- The private cases have to grow to at least 200 errors, and the new ones should
+  not be selected by the provider whose models are tested.
 
 ## License
 

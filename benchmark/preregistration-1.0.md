@@ -1,0 +1,166 @@
+# Preregistration for version 1.0
+
+This file fixes what will be measured before version 1.0, how, and what counts as
+success, before any of it is run. It is merged before the first paid run. After
+that it only changes in the section "Changes", with date and reason. Results are
+published whatever they show.
+
+Written 31 December 2026, before any of the runs below.
+
+## What is open
+
+The website names four gaps. This file covers three of them:
+
+| Gap | Part below |
+|---|---|
+| People as the standard | A |
+| Harder tests | B and C |
+| Use by others | not measured here, see [method/field-reports/](../method/field-reports/README.md) |
+| A tool | not measured here, see [tool/README.md](../tool/README.md) |
+
+## A. People as the standard
+
+**Question.** Do people judge cases the way the solutions and the model judges
+do?
+
+**Sample.** 240 cases, drawn with [sample.mjs](sample.mjs) and seed 1, in the
+strata listed in [annotations/README.md](annotations/README.md). If a stratum has
+fewer cases, all of them are taken and the shortfall is reported.
+
+**People.** Two annotators judge every case alone, with
+[guideline.md](guideline.md). A third adjudicates their disagreements. None of
+them has worked on the cases, the rules or this repository. Who they are is
+reported as far as they agree.
+
+**Measures.** Computed with [agreement.mjs](agreement.mjs). Only "objection or
+not" counts, as in the benchmark.
+
+1. Agreement between the two annotators: share and Cohen's kappa.
+2. For each case file: the share of solutions that the people's verdict
+   contradicts, with a 95 % interval.
+3. For each model judge: kappa against the people's verdict, and the share of
+   errors and of sound statements it objects to.
+
+**Criterion.** A model judge counts as confirmed by people if both hold:
+
+- its kappa against the people's verdict is at least the kappa between the two
+  annotators minus 0.05, and
+- it objects to at most 10 % of the statements that people judge sound.
+
+**Judges that are compared.** The benchmark reader of the published results
+(claude-sonnet-5-6, medium effort, with rules), each judge of the forge panel,
+and the panel's unanimous verdict. On the pilot's sentences, also the pilot's
+judge (Claude Opus 5.6).
+
+**What follows.**
+
+- If no judge meets the criterion, the website and the pilot say so next to their
+  figures. Part C then uses the panel, and its results are reported as not
+  confirmed by people.
+- If people contradict more than 10 % of the solutions of a case file, the
+  results on that file are reported with that share next to them.
+- If the annotators agree on fewer than 80 % of the cases, the guideline is not
+  precise enough. That is reported as a result. The guideline is changed only
+  after the people's verdict has been fixed, and the change is listed below.
+
+## B. Harder cases
+
+**Cases.** Made with the [forge](forge/README.md): natural cases from openly
+licensed pages, and planted variants that a reader without rules missed. Each
+collection gets a sealed holdout of 30 %. Before the runs below, its hash is
+committed. The goal is at least 200 errors and 150 sound statements in the
+natural cases, and 100 planted errors. If they are not reached, the counts that
+were reached are reported.
+
+**Who made them.** The judges of the panel come from at least two providers.
+None of them is tested as a reader on the collection it judged. The screening
+reader is tested on no planted case.
+
+**Readers.** At least three models of at least two providers, each with and
+without rules. Each run uses the published task in [prompt.md](prompt.md) and
+batches of 20.
+
+**Main analysis: the holdout.** For each model, with against without rules:
+
+- P1, the share of errors objected to, and P2, the share of sound statements
+  objected to, with 95 % intervals.
+- The errors and the sound statements that only one of the two runs objected to,
+  with the exact McNemar test.
+
+**Criterion.** The rules count as helping on harder cases if, for the majority
+of models, P1 is higher with rules (McNemar p below 0.05) and P2 rises by at most
+3 points. Otherwise the result is that the rules showed no advantage on these
+cases.
+
+**Secondary.** The same on the public part. P1 and P2 for each kind of error, for
+natural and planted cases apart, and against the people's verdict of part A
+where a case has one.
+
+## C. Pilot 2: a second check against writers who check their own text
+
+**Question.** Does a check by a separate run find more than the writer checking
+its own text with the same rules and the same effort?
+
+**Texts.** 40 topics with one question each. Writers of two providers write one
+text each per topic, so 80 texts. They get stored pages from the forge's
+allowlist, as in the forge, so that pages and texts can be published.
+
+**Arms.**
+
+| Arm | What happens |
+|---|---|
+| 0 | no check |
+| S | the writer gets its own task, pages and text back and checks its sentences with the "Rule" sections of FM-03, FM-04 and FM-07, then corrects them |
+| F | a separate run checks, as [FM-15](../method/FM-15.md) describes: only sentence, quote, text before the quote and source |
+| F× | as F, with a checker of the other provider |
+
+In S, F and F× a sentence is corrected at most twice and removed if it still
+fails. S and F get the same limit on output tokens. A command call cannot keep a
+conversation open, so S gives the writer's full task and answer back in one call.
+That is the nearest a stateless call comes to the same run.
+
+**Judge.** The judge confirmed in part A. If there is none, the panel. The judge
+sees each sentence with every stored page of its text and does not know the arm.
+
+**Main value.** As in the [pilot](pilot.md): the share of sentences objected to,
+where any page of the text may cover the sentence. Averaged over topics. 95 %
+intervals from 10,000 bootstrap samples over topics, seed 1.
+
+**Criterion.** Fixed now, before a trial:
+
+- F has at least 3 points fewer objections than S, with an interval that excludes
+  zero, and
+- F answers at most 5 points fewer questions than S.
+
+If this is not met, the result is that a second check did no better than
+the writer's own check.
+
+**Secondary.**
+
+- F against 0 (the first pilot's question), and F× against F.
+- **Substance.** A person classifies 60 changes drawn at random from F and S: a
+  correction of content, a side detail removed, an error added, or no change in
+  meaning. The share of each is reported for both arms. This addresses the first
+  pilot's limit that many corrections only removed a side detail.
+- Tokens and cost per text, words per text, questions answered.
+
+**Trial.** First 5 topics in all arms. The trial checks that the scripts work. Its
+texts are not part of the main analysis.
+
+**Not built yet.** The scripts for arms S, F× and the judge of part C do not exist
+yet. They follow this file. They may not change what it fixes.
+
+## Order and budget
+
+1. This file is merged.
+2. The forge makes the cases (part B), first with 10 texts as a trial.
+3. Annotation (part A) and the runs of part B can then run at the same time.
+4. Part C starts when part A has named a judge or has shown that none meets the
+   criterion.
+
+Every paid run is started only after the maintainer has approved it and its
+budget. Commands, models, versions and prices go into the pull request.
+
+## Changes
+
+None yet.

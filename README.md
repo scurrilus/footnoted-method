@@ -7,7 +7,8 @@ knowledge.
 > knowledge transparent, traceable and independently verifiable.
 
 **Status: version 0.2, draft.** The [15 rules](method/README.md) can be read and applied.
-There is no schema and no tool for checking your own research.
+A first format and a command that checks your own text exist. They have not been
+used on a real text yet.
 
 The core is a second check: someone who did not write a text compares every
 sentence with its quote. In a first [pilot](benchmark/pilot.md) with 50 texts,
@@ -28,15 +29,24 @@ judged by a model and not by a person:
   [benchmark/](benchmark/README.md).
 - **Pilot:** texts written with and without the rules, before and after a second
   check. See [benchmark/pilot.md](benchmark/pilot.md).
+- **Tool:** a format for sourced texts and a command that checks what a script
+  can see of the rules. See [tool/](tool/README.md).
+- **Guide:** how to apply the method to your own text, for people outside the
+  project. See [method/apply.md](method/apply.md).
 - **Website:** built from these files, for method.footnoted.net. See [site/](site).
 
-Planned:
+Planned before version 1.0, with criteria fixed in
+[benchmark/preregistration-1.0.md](benchmark/preregistration-1.0.md):
 
-- **Checks:** what a script can verify without judgement, and where a person or
-  a model still has to decide.
-- **Measurements:** harder cases, a judge whose standard people have confirmed, and
-  a second check compared with writers who check their own text. Poor results will
-  be published too.
+- **People as the standard:** two people judge 240 cases with a
+  [guideline](benchmark/guideline.md). That shows whether model judges and
+  solutions hold.
+- **Harder cases:** made from texts that models write with openly licensed
+  sources, see [benchmark/forge/](benchmark/forge/README.md).
+- **A second check compared with writers who check their own text.**
+- **Use by others:** people outside the project apply the method.
+
+Poor results will be published too.
 
 This repository will be the single source for the method. The archive at
 [footnoted.net](https://footnoted.net/) is where it comes from and will be its
@@ -45,7 +55,7 @@ first user. The archive's source code is not part of this project.
 ## Contributing
 
 `npm run check` tests whether every rule is complete and matches the overview, and
-runs the tests of the benchmark. It needs Node.js and nothing else. It does not
+runs the tests of the benchmark and the tool. It needs Node.js and nothing else. It does not
 check research.
 
 Please open an issue or send a pull request from a fork. Only the maintainer
