@@ -1,0 +1,153 @@
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { check, independentGroups } from './checks.mjs'
+import { parse, splitSentences } from './markdown.mjs'
+import { missingNumbers, numbers, readings } from './numbers.mjs'
+import { contextBefore, findQuote, htmlToText } from './quote.mjs'
+
+const here = (p) => fileURLToPath(new URL(p, import.meta.url))
+const cli = here('./cli.mjs')
+const values = (text, lang) => numbers(text, lang).map((n) => [...n.values])
+
+test('numbers are read the English and the German way', () => {
+  assert.deepEqual([...readings('5,862,000')], [5862000])
+  assert.deepEqual([...readings('5.862.000')], [5862000])
+  assert.deepEqual([...readings('3.3')], [3.3])
+  assert.deepEqual([...readings('12,8')], [12.8])
+  assert.deepEqual([...readings('1,000')].sort(), [1, 1000])
+  assert.deepEqual(values('5.5 million people'), [[5500000]])
+  assert.deepEqual(values('two weeks, a thousand glides'), [[2], [1000]])
+  assert.deepEqual(values('2 Billionen Euro', 'de'), [[2e12]])
+  assert.deepEqual(values('2 billion dollars', 'en'), [[2e9]])
+})
+
+test('a statement number missing from the quote is found', () => {
+  const quote = 'Reclamation had used only 5,862,000 barrels in its 27 years of construction activity preceding June 30, 1932.'
+  assert.deepEqual(missingNumbers('In the 27 years before mid-1932, Reclamation used only 5,862,000 barrels.', [quote]), [])
+  assert.deepEqual(missingNumbers('Reclamation used only 58,620,000 barrels.', [quote]).map((m) => m.raw), ['58,620,000'])
+  assert.deepEqual(missingNumbers('In the 27 years before mid-1930, it used them.', [quote]).map((m) => m.raw), ['1930'])
+  assert.deepEqual(missingNumbers('It used about 5.9 million barrels.', [quote]), [{ raw: '5.9 million', close: true }])
+  assert.deepEqual(missingNumbers('It used 5.9 million barrels.', [quote]), [{ raw: '5.9 million', close: false }])
+  assert.deepEqual(missingNumbers('The railroad cut the journey to about a week.', ['shortened a journey to about one week']), [])
+  assert.deepEqual(missingNumbers('It lasted five years.', ['five years of continuous residence']), [])
+})
+
+test('quotes are found word for word, allowing what a copy cannot keep', () => {
+  const page = 'The flood “damaged” several\nhouses near the mill. Later it rained. The re-\nport says more.'
+  assert.ok(findQuote('The flood "damaged" several houses', page) >= 0)
+  assert.ok(findQuote('The flood "damaged" […] near the mill.', page) >= 0)
+  assert.ok(findQuote('The report says more.', page) >= 0)
+  assert.equal(findQuote('The flood destroyed several houses', page), -1)
+  assert.equal(findQuote('near the mill … The flood', page), -1)
+  assert.equal(contextBefore('Later it rained.', page), 'The flood "damaged" several houses near the mill.')
+  assert.equal(htmlToText('<p>a&nbsp;b</p><script>x()</script><p>c &amp; d&rsquo;s</p>'), 'a b\nc & d’s')
+})
+
+test('sentences are split without breaking at abbreviations', () => {
+  assert.deepEqual(splitSentences('It costs 3.5 m. Dr. Smith agreed.[^1] {core} No. 2 followed. The end.'), [
+    'It costs 3.5 m.',
+    'Dr. Smith agreed.[^1] {core}',
+    'No. 2 followed.',
+    'The end.',
+  ])
+  assert.deepEqual(splitSentences('Er kam z. B. spät. Dann ging er.'), ['Er kam z. B. spät.', 'Dann ging er.'])
+})
+
+test('sources that share host, publisher or origin are one group', () => {
+  const groups = independentGroups([
+    { id: 'a', url: 'https://www.x.example/1', publisher: 'X' },
+    { id: 'b', url: 'https://x.example/2', publisher: 'Y' },
+    { id: 'c', url: 'https://z.example', publisher: 'Z', agency: 'AP' },
+    { id: 'd', url: 'https://w.example', publisher: 'W', agency: 'ap' },
+    { id: 'e', url: 'https://v.example', publisher: 'V', taken_from: 'a' },
+    { id: 'f', url: 'https://u.example', publisher: 'U' },
+  ])
+  assert.deepEqual(groups.map((g) => g.sort().join('')).sort(), ['abe', 'cd', 'f'])
+})
+
+test('the example text passes the machine checks', () => {
+  const out = spawnSync('node', [cli, 'check', here('./examples/bridges.md'), '--json'], { encoding: 'utf8' })
+  assert.equal(out.status, 0, out.stdout)
+  const { findings, summary } = JSON.parse(out.stdout)
+  assert.deepEqual(findings.filter((f) => f.status !== 'judgement'), [])
+  assert.deepEqual(summary, { checkers: ['person:second reader'], changed: 1, removed: 0 })
+})
+
+test('the broken text fails where it should', () => {
+  const out = spawnSync('node', [cli, 'check', here('./fixtures/broken.md'), '--json'], { encoding: 'utf8' })
+  assert.equal(out.status, 1)
+  const seen = new Set(JSON.parse(out.stdout).findings.filter((f) => f.status !== 'judgement').map((f) => `${f.rule} ${f.where}`))
+  for (const expected of [
+    'FM-01 s2', 'FM-01 s3', 'FM-02 s1', 'FM-05 s1', 'FM-05 -', 'FM-07 s1', 'FM-07 s4', 'FM-08 s1', 'FM-09 paper',
+    'FM-13 failed attempt 1', 'FM-14 paper', 'FM-15 s1', 'FM-15 s2', 'FM-15 s4',
+  ]) assert.ok(seen.has(expected), `${expected} missing`)
+})
+
+test('every rule example of the method is told apart from its counterexample', () => {
+  // FM-03: the counterexample of the rule says more than the quote; only reading finds it.
+  // FM-07: a number that is not in the quote is found by the script.
+  const base = {
+    title: 't', lang: 'en', access_setting: 'open', level: 'no result',
+    sources: [{ id: 'a', title: 'A', publisher: 'A', url: 'https://a.example', accessed: '2026-01-01', reader_access: 'open' }],
+  }
+  const sentence = (text, quote) => ({ ...base, sentences: [{ id: 's1', kind: 'claim', core: true, text, refs: [{ source: 'a', quote }] }] })
+  const fm07 = (r) => check(r).filter((f) => f.rule === 'FM-07' && f.status === 'warning')
+  assert.equal(fm07(sentence('Traffic fell by 57 % to 82 %.', 'fell by 57 % on the first, 73 % on the second and 82 % on the third')).length, 0)
+  assert.equal(fm07(sentence('Traffic fell by 57 % to 85 %.', 'fell by 57 % on the first, 73 % on the second and 82 % on the third')).length, 1)
+})
+
+test('convert keeps sentences, references and checks', () => {
+  const { result, errors } = parse(readFileSync(here('./examples/bridges.md'), 'utf8'))
+  assert.deepEqual(errors, [])
+  assert.equal(result.sentences.length, 4)
+  assert.equal(result.sentences[1].core, true)
+  assert.equal(result.sentences[1].refs.length, 2)
+  assert.equal(result.checks.length, 5)
+  assert.equal(result.checks[1].checked_text, 'Traffic on the bridges fell by 57 % to 73 %.')
+  assert.deepEqual(parse('One.[^9]').errors, ['s1: footnote [^9] is not defined'])
+})
+
+test('review records a finding for every unchecked sentence and nothing else', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fm-review-'))
+  const file = join(dir, 'text.json')
+  const { result } = parse(readFileSync(here('./examples/bridges.md'), 'utf8'))
+  result.sources = result.sources.map(({ snapshot, ...s }) => s)
+  result.checks = result.checks.filter((c) => c.sentence !== 's3')
+  result.sentences[0].text = 'Northam introduced tolls on its bridges in 2024.'
+  writeFileSync(file, JSON.stringify(result))
+  const reader = `node ${here('./fixtures/reader.mjs')} partly`
+  execFileSync('node', [cli, 'review', file, '--command', reader, '--checker', 'model:test'], { encoding: 'utf8' })
+  const after = JSON.parse(readFileSync(file, 'utf8'))
+  const added = after.checks.filter((c) => c.checker === 'model:test')
+  assert.deepEqual(added.map((c) => [c.sentence, c.round, c.verdict]).sort(), [['s1', 2, 'partly'], ['s3', 1, 'partly']])
+  assert.equal(added.find((c) => c.sentence === 's1').checked_text, 'Northam introduced tolls on its bridges in 2024.')
+})
+
+/** Enough of JSON Schema for this schema: type, required, properties, items, enum, const, pattern, $ref. */
+function validate(schema, value, root = schema, path = '$') {
+  if (schema.$ref) return validate(root.$defs[schema.$ref.split('/').pop()], value, root, path)
+  const errors = []
+  const type = Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : typeof value
+  if (schema.type && schema.type !== type && !(schema.type === 'number' && type === 'integer')) return [`${path}: ${type} instead of ${schema.type}`]
+  if (schema.const !== undefined && value !== schema.const) errors.push(`${path}: not ${schema.const}`)
+  if (schema.enum && !schema.enum.includes(value)) errors.push(`${path}: "${value}" not allowed`)
+  if (schema.pattern && !new RegExp(schema.pattern).test(value)) errors.push(`${path}: does not match ${schema.pattern}`)
+  for (const key of schema.required ?? []) if (value?.[key] === undefined) errors.push(`${path}: ${key} missing`)
+  for (const [key, sub] of Object.entries(schema.properties ?? {})) {
+    if (value?.[key] !== undefined) errors.push(...validate(sub, value[key], root, `${path}.${key}`))
+  }
+  if (schema.items && Array.isArray(value)) value.forEach((v, i) => errors.push(...validate(schema.items, v, root, `${path}[${i}]`)))
+  return errors
+}
+
+test('convert writes what the schema describes', () => {
+  const schema = JSON.parse(readFileSync(here('../schema/result.schema.json'), 'utf8'))
+  const { result } = parse(readFileSync(here('./examples/bridges.md'), 'utf8'))
+  assert.deepEqual(validate(schema, result), [])
+  assert.ok(validate(schema, { ...result, sources: [{ id: 'x' }] }).length > 0)
+})
