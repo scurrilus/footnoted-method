@@ -99,6 +99,12 @@ node benchmark/run.mjs --model 'MODEL EFFORT' --out /tmp/fm/NAME.json --limit 1 
 - `--base-url` defaults to OpenAI. Environment variables do not change it. Take
   the URL for other providers from their documentation.
 - Give both `--price-in` and `--price-out`, or neither.
+- `--batch` uses the OpenAI Batch API: about half the price, limits of its own,
+  minutes to hours per call. Give the Batch prices. On a low usage tier, add
+  `--parallel 1` to `run.mjs` or the forge, and expect at most a few dozen calls
+  per model and day.
+- If the account has no credits, `chat.mjs` stops at once with "no credits left".
+  That is not a rate limit; waiting does not help.
 - Prices are US dollars per million tokens, from the provider's price list on
   the day of the run. Write them into the pull request. Without them the cost is
   recorded as null.

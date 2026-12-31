@@ -14,7 +14,9 @@
 //   plant    --command C [--count 3]                      subtle errors from sound cases
 //   screen   --command C --label L                        a reader without rules
 //   freeze   --name NAME [--family us-gov] [--holdout 0.3] write the case files
-//   status                                               what the work folder holds
+//   status                                               what the work folder holds and cost
+//
+// --budget USD stops a step before a call once the recorded costs reach it.
 //
 // Every step that calls a model takes a command like run.mjs: the task on standard
 // input, the answer on standard output. All steps write into --work
@@ -51,6 +53,7 @@ const { values: o, positionals } = parseArgs({
     holdout: { type: 'string', default: '0.3' },
     seed: { type: 'string', default: '1' },
     'cases-dir': { type: 'string', default: join(ROOT, 'benchmark/cases') },
+    budget: { type: 'string' },
   },
 })
 const step = positionals[0]
@@ -72,14 +75,34 @@ function fail(message) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let failedCalls = 0
 
-/** Asks a command and returns the JSON in its answer, or null. */
-async function ask(command, input, open = '[') {
+// Every call is recorded with its cost in work/costs.jsonl. With --budget, no call
+// starts once the recorded costs reach it. Calls that run in parallel can still
+// go over it by the cost of those calls.
+const costPath = W('costs.jsonl')
+const costs = load(costPath)
+let spent = costs.reduce((n, c) => n + (c.cost ?? 0), 0)
+const budget = o.budget === undefined ? null : Number(o.budget)
+if (budget !== null && !(budget > 0)) fail('--budget must be US dollars, for example 30')
+
+/** Calls a command, records what it cost, and returns its answer. */
+async function call(command, input, label) {
+  if (budget !== null && spent >= budget) fail(`the budget of ${budget} US dollars is used up (${spent.toFixed(2)} recorded). Nothing more is started.`)
   const { out, code } = await callCommand(command, input)
   if (code !== 0) {
     failedCalls += 1
     console.error(`the command exited with code ${code}`)
   }
-  return extractJson(unwrap(out).answer, open)
+  const { answer, cost, usage } = unwrap(out)
+  spent += cost ?? 0
+  const row = { at: new Date().toISOString(), step, label: label ?? o.label ?? step, cost, usage, code }
+  costs.push(row)
+  writeFileSync(costPath, `${JSON.stringify(row)}\n`, { flag: 'a' })
+  return { answer, code }
+}
+
+/** Asks a command and returns the JSON in its answer, or null. */
+async function ask(command, input, open = '[', label) {
+  return extractJson((await call(command, input, label)).answer, open)
 }
 
 const steps = {
@@ -254,7 +277,7 @@ const steps = {
     for (const judge of judges) {
       const todo = cases.filter((c) => !c.panel.some((p) => p.judge === judge.label))
       const askBatch = async (batch) => {
-        const list = await ask(judge.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`)
+        const list = await ask(judge.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`, '[', judge.label)
         return parseJudgements(list, batch.map((c) => c.id))
       }
       let got = (await pool(groupBatches(todo, Number(o.size), 1), Number(o.parallel), askBatch)).flat()
@@ -324,9 +347,8 @@ const steps = {
     const text = instructions({ rules: false })
     const answers = (
       await pool(groupBatches(cases, 20, 1), Number(o.parallel), async (batch) => {
-        const { out, code } = await callCommand(o.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`)
-        if (code !== 0) failedCalls += 1
-        return parseAnswer(unwrap(out).answer, batch.map((c) => c.id)).answers
+        const { answer } = await call(o.command, `${text}\n## Cases\n\n${JSON.stringify(batch.map(visible), null, 1)}\n`)
+        return parseAnswer(answer, batch.map((c) => c.id)).answers
       })
     ).flat()
     const byId = new Map(answers.map((a) => [a.id, a]))
@@ -380,6 +402,17 @@ const steps = {
       ['judged', count('judged.jsonl')], ['decided', count('judged.decided.jsonl')], ['borderline', count('judged.borderline.jsonl')],
       ['planted', count('planted.jsonl')], ['planted, decided', count('planted.judged.decided.jsonl')], ['planted, screened', count('planted.screened.jsonl')],
     ]) console.log(`${name.padEnd(18)} ${n}`)
+    const by = new Map()
+    for (const c of costs) {
+      const key = `${c.step} ${c.label}`
+      const g = by.get(key) ?? { calls: 0, cost: 0, unknown: 0 }
+      g.calls += 1
+      g.cost += c.cost ?? 0
+      g.unknown += c.cost === null || c.cost === undefined ? 1 : 0
+      by.set(key, g)
+    }
+    console.log(`\ncosts recorded: ${spent.toFixed(2)} US dollars in ${costs.length} calls`)
+    for (const [key, g] of by) console.log(`  ${key}: ${g.calls} calls, ${g.cost.toFixed(2)} US dollars${g.unknown ? `, ${g.unknown} without a price` : ''}`)
   },
 }
 

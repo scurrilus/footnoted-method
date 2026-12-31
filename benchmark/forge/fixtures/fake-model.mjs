@@ -31,4 +31,6 @@ process.stdin.on('data', (d) => (input += d)).on('end', () => {
     print(cases().map((c) => ({ id: c.id, verdict: /all of/.test(c.statement) ? 'fully' : 'partly', reason: '' })))
   }
 })
-const print = (x) => console.log(JSON.stringify(x))
+// With FAKE_COST, the answer comes wrapped like `claude --output-format json` prints it.
+const print = (x) =>
+  console.log(JSON.stringify(process.env.FAKE_COST ? { result: JSON.stringify(x), total_cost_usd: Number(process.env.FAKE_COST), usage: { input_tokens: 10, output_tokens: 5 } } : x))
