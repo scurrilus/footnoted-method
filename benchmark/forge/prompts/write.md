@@ -1,7 +1,9 @@
 # Task: write
 
 Answer the question below in 10 to 14 sentences, in {{lang}}. Use only the pages
-below. Write for a general reader.
+below. Write for a general reader, as a plain text: do not quote the pages inside
+your sentences and do not mention them ("the page says"). The quotes go into the
+"quote" field only.
 
 {{rules}}
 

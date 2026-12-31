@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { readJsonl } from '../lib.mjs'
-import { allowed, closestPassage, groupBatches, robotsAllow, splitHoldout, triage } from './lib.mjs'
+import { allowed, closestPassage, groupBatches, pageTitle, robotsAllow, splitHoldout, triage } from './lib.mjs'
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url))
 
@@ -18,6 +18,10 @@ test('only allowed hosts and their subdomains pass', () => {
   assert.equal(allowed('https://usgs.gov.evil.example/x', allow), null)
   assert.equal(allowed('https://en.wikipedia.org/wiki/X', allow), null)
   assert.equal(allowed('file:///etc/passwd', allow), null)
+})
+
+test('page titles lose their HTML entities', () => {
+  assert.equal(pageTitle('<title>Fish &amp; Wildlife\n Service</title>'), 'Fish & Wildlife Service')
 })
 
 test('robots.txt is read for every program', () => {

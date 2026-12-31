@@ -1,6 +1,6 @@
 // Pure functions of the case forge, kept apart so that they can be tested without a model.
 import { createHash } from 'node:crypto'
-import { normalize } from '../../tool/quote.mjs'
+import { htmlToText, normalize } from '../../tool/quote.mjs'
 import { batches, random } from '../lib.mjs'
 
 export const KINDS = ['reference', 'scope', 'certainty', 'causation', 'addition', 'attribution', 'number', 'unrelated', 'other']
@@ -45,7 +45,7 @@ export function robotsAllow(robots, path) {
   return match ? match.allow : true
 }
 
-export const pageTitle = (html) => /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1].replace(/\s+/g, ' ').trim() ?? ''
+export const pageTitle = (html) => htmlToText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '').replace(/\s+/g, ' ').trim()
 
 const words = (text) => new Set(normalize(text).toLowerCase().match(/[\p{L}\d]{3,}/gu) ?? [])
 
