@@ -68,7 +68,7 @@ export function parseSubmission(body, manifest) {
     package: p.id,
     answers: ids.map((id) => {
       const a = byId.get(id)
-      return { id, verdict: a.v, unsure: a.u === true, reason: String(a.r ?? '').slice(0, 200), seconds: Number(a.s) || 0, control: p.controls.includes(id) }
+      return { id, verdict: a.v, unsure: a.u === true, reason: String(a.r ?? '').slice(0, 300), seconds: Number(a.s) || 0, control: p.controls.includes(id) }
     }),
   }
 }

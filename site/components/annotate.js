@@ -6,6 +6,9 @@
 import { useEffect, useMemo, useState } from 'react'
 
 const FORM = 'crowd-1'
+const REASON = 250
+// GitHub refuses longer addresses for a new issue. Longer answers go through the clipboard.
+const MAX_URL = 7500
 const VERDICTS = [
   ['fully', 'Fully', 'Everything the statement claims is in the passage.'],
   ['partly', 'Partly', 'Some of it is there, but the statement claims more or something different.'],
@@ -54,7 +57,7 @@ function Case({ c, value, onAnswer, feedback }) {
   useEffect(() => {
     const key = (e) => {
       if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return
-      if (e.target.tagName === 'INPUT' && e.target.type === 'text') return
+      if (e.target.tagName === 'TEXTAREA' || (e.target.tagName === 'INPUT' && e.target.type === 'text')) return
       const v = VERDICTS[Number(e.key) - 1]
       if (v) answer(v[0])
     }
@@ -70,7 +73,11 @@ function Case({ c, value, onAnswer, feedback }) {
       {!feedback && (
         <div className="crowd-extra">
           <label><input type="checkbox" checked={unsure} onChange={(e) => setUnsure(e.target.checked)} /> I am unsure</label>
-          <label>What is not covered? (optional) <input type="text" maxLength={80} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
+          <label className="crowd-reason">
+            <span>What is not covered, or why? (optional, up to {REASON} characters)</span>
+            <textarea rows={4} maxLength={REASON} value={reason} onChange={(e) => setReason(e.target.value)} />
+            <small>{reason.length} / {REASON}</small>
+          </label>
         </div>
       )}
       <div className="crowd-verdicts">
@@ -187,7 +194,18 @@ export default function Annotate({ data, repo }) {
     JSON.stringify({ form: FORM, sample: data.name, package: pkg.id, answers: ids.map((id) => ({ id, ...state.answers[id] })) }),
     '```',
   ].join('\n')
-  const url = `${repo}/issues/new?title=${encodeURIComponent(`[${data.name}] package ${pkg.id}`)}&body=${encodeURIComponent(body)}`
+  const title = encodeURIComponent(`[${data.name}] package ${pkg.id}`)
+  const url = `${repo}/issues/new?title=${title}&body=${encodeURIComponent(body)}`
+  const long = url.length > MAX_URL
+  const shortUrl = `${repo}/issues/new?title=${title}&body=${encodeURIComponent('Please paste your verdicts here: they were copied to the clipboard on the previous page.\n\n')}`
+  const sendLong = async () => {
+    try {
+      await navigator.clipboard.writeText(body)
+    } catch {
+      // Without clipboard access, the text field below still holds the answers for copying by hand.
+    }
+    window.open(shortUrl, '_blank', 'noopener')
+  }
   return (
     <div>
       <p className="intro">{complete ? 'Done. Thank you.' : `${ids.length - answered.length} cases are not answered yet.`}</p>
@@ -201,8 +219,16 @@ export default function Annotate({ data, repo }) {
       </ol>
       <p>The last step opens GitHub with your verdicts filled in. Check that you are signed in, then press “Create”. You can change your answers above until then.</p>
       <p className="actions">
-        {complete ? <a className="crowd-go" href={url} rel="noopener">Send my verdicts as a GitHub issue</a> : <button type="button" className="crowd-go" disabled>Answer every case first</button>}
+        {!complete && <button type="button" className="crowd-go" disabled>Answer every case first</button>}
+        {complete && !long && <a className="crowd-go" href={url} rel="noopener">Send my verdicts as a GitHub issue</a>}
+        {complete && long && <button type="button" className="crowd-go" onClick={sendLong}>Copy my verdicts and open GitHub</button>}
       </p>
+      {complete && long && (
+        <div className="crowd-long">
+          <p>Your explanations are too long to fill into GitHub directly. The button copies your verdicts to the clipboard and opens a new issue. Paste them into its text field, then press “Create”. If the copy does not work, copy the text below by hand.</p>
+          <textarea readOnly rows={6} value={body} onFocus={(e) => e.target.select()} />
+        </div>
+      )}
     </div>
   )
 }
