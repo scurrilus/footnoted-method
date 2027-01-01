@@ -209,7 +209,9 @@ th { color: var(--strong); border-bottom: 2px solid var(--strong); font-weight: 
 .crowd-verdicts b { display: block; color: var(--strong); }
 .crowd-verdicts span { display: block; font-size: .875rem; color: var(--muted); margin-top: 4px; }
 .crowd-extra { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: .9375rem; }
-.crowd-extra input[type=text] { margin-left: 6px; width: 16em; font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; }
+.crowd-reason { flex: 1 1 100%; display: grid; gap: 4px; }
+.crowd-reason textarea, .crowd-long textarea { width: 100%; box-sizing: border-box; font: inherit; line-height: 1.45; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: none; color: inherit; resize: vertical; }
+.crowd-reason small { justify-self: end; color: var(--muted); }
 .crowd-feedback { margin-top: 16px; padding: 14px 18px; border-radius: 8px; }
 .crowd-feedback.good { background: var(--good-bg); }
 .crowd-feedback.bad { background: var(--flag-bg); }
