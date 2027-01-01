@@ -1,6 +1,10 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+// In a module of its own, so that the website can use it without this file's Node imports.
+import { random } from './random.mjs'
+
+export { random }
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
 export const RULES = ['FM-03', 'FM-04', 'FM-07']
@@ -32,16 +36,6 @@ export const fingerprint = (text) => createHash('sha256').update(text).digest('h
 /** What the reader gets to see. The solution and the kind of error stay out. */
 export const visible = ({ id, title, context, passage, statement }) => ({ id, source: title, context, passage, statement })
 
-/** Small seeded generator, so that a run can be repeated in the same order. */
-export function random(seed) {
-  let a = seed >>> 0
-  return () => {
-    a = (a + 0x6d2b79f5) >>> 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
 
 /** Splits cases into batches. Cases of one pair never meet: side by side, they would give each other away. */
 export function batches(cases, size, seed) {

@@ -1,0 +1,409 @@
+{
+ "name": "1.0-b-crowd",
+ "created": "2027-01-01",
+ "seed": 1,
+ "sample": "benchmark/annotations/1.0-b.json",
+ "controls": "benchmark/annotations/1.0-a.json",
+ "votes": 3,
+ "packages": [
+  {
+   "id": "P01",
+   "cases": [
+    "F-4f622885",
+    "F-1a29d324",
+    "F-c2e27511",
+    "F-8ce17809",
+    "F-86ef6fd1",
+    "F-4dd795b8",
+    "F-dce4b87f",
+    "F-0b4296f5"
+   ],
+   "controls": [
+    "F-26912267",
+    "F-37f803ae",
+    "F-69cefc6e",
+    "F-9bfd71af"
+   ]
+  },
+  {
+   "id": "P02",
+   "cases": [
+    "F-c3a9654e",
+    "F-d5c14a0e",
+    "F-7b16f0f2",
+    "F-4c294d4d",
+    "F-2c86e235",
+    "F-c292f4ce",
+    "F-89d7b729",
+    "F-cabc270e"
+   ],
+   "controls": [
+    "F-c743fcc1",
+    "F-78032bb3",
+    "F-f7df591d",
+    "F-d5df520a"
+   ]
+  },
+  {
+   "id": "P03",
+   "cases": [
+    "F-63b6f282",
+    "F-1d153ccc",
+    "F-bde6a3e5",
+    "F-8d59eddc",
+    "F-b2a0f423",
+    "F-d72fb2c6",
+    "F-50955584",
+    "F-23328e52"
+   ],
+   "controls": [
+    "F-9f388f32",
+    "F-563ff78c",
+    "F-15f34d8a",
+    "F-2823d2b5"
+   ]
+  },
+  {
+   "id": "P04",
+   "cases": [
+    "F-d230b89a",
+    "F-20c8f208",
+    "F-005582b8",
+    "F-281fc53d",
+    "F-bb71d180",
+    "F-cc36dca9",
+    "F-a86a7d7c",
+    "F-f30c7c83"
+   ],
+   "controls": [
+    "F-3b38a7a8",
+    "F-8697b289",
+    "F-5e31fe03",
+    "F-3dbb6568"
+   ]
+  },
+  {
+   "id": "P05",
+   "cases": [
+    "F-f731e5a7",
+    "F-7db87c49",
+    "F-8c7c783a",
+    "F-3387ba6e",
+    "F-3257c708",
+    "F-1f23bc0d",
+    "F-e78fa2b3",
+    "F-6908c351"
+   ],
+   "controls": [
+    "F-9b6028d5",
+    "F-2641be59",
+    "F-41b75cbb",
+    "F-88726dec"
+   ]
+  },
+  {
+   "id": "P06",
+   "cases": [
+    "F-ca5ab271",
+    "F-c5558ddb",
+    "F-97882946",
+    "F-035d2c8e",
+    "F-62ece32c",
+    "F-2bafac17",
+    "F-a52d38ff",
+    "F-1657be9d"
+   ],
+   "controls": [
+    "F-501fe9a7",
+    "F-b69c3211",
+    "F-93cbbe09",
+    "F-6e83dae2"
+   ]
+  },
+  {
+   "id": "P07",
+   "cases": [
+    "F-595db44c",
+    "F-ce3d2723",
+    "F-bfe6c14d",
+    "F-dc580c1b",
+    "F-9316ed2a",
+    "F-ca2efd2c",
+    "F-70c0962d",
+    "F-005582b8"
+   ],
+   "controls": [
+    "F-81bb630a",
+    "F-5f4935f2",
+    "F-9da7629f",
+    "F-41e563fb"
+   ]
+  },
+  {
+   "id": "P08",
+   "cases": [
+    "F-dce4b87f",
+    "F-6908c351",
+    "F-c5558ddb",
+    "F-63b6f282",
+    "F-1a29d324",
+    "F-20c8f208",
+    "F-50955584",
+    "F-cabc270e"
+   ],
+   "controls": [
+    "F-7e3cc33a",
+    "F-02a40d3d",
+    "F-9026f12e",
+    "F-95766505"
+   ]
+  },
+  {
+   "id": "P09",
+   "cases": [
+    "F-c292f4ce",
+    "F-bde6a3e5",
+    "F-97882946",
+    "F-c3a9654e",
+    "F-ce3d2723",
+    "F-9316ed2a",
+    "F-7b16f0f2",
+    "F-ca2efd2c"
+   ],
+   "controls": [
+    "F-7584f6ad",
+    "F-2db1bdcb",
+    "F-d82893e2",
+    "F-6ae5b4e2"
+   ]
+  },
+  {
+   "id": "P10",
+   "cases": [
+    "F-cc36dca9",
+    "F-035d2c8e",
+    "F-bb71d180",
+    "F-3387ba6e",
+    "F-d72fb2c6",
+    "F-d5c14a0e",
+    "F-281fc53d",
+    "F-c2e27511"
+   ],
+   "controls": [
+    "F-67506c81",
+    "F-b7b60c68",
+    "F-34579f9a",
+    "F-c86c1803"
+   ]
+  },
+  {
+   "id": "P11",
+   "cases": [
+    "F-8d59eddc",
+    "F-4dd795b8",
+    "F-1f23bc0d",
+    "F-4c294d4d",
+    "F-0b4296f5",
+    "F-86ef6fd1",
+    "F-62ece32c",
+    "F-595db44c"
+   ],
+   "controls": [
+    "F-578aba08",
+    "F-570d25fc",
+    "F-d947f59c",
+    "F-57754859"
+   ]
+  },
+  {
+   "id": "P12",
+   "cases": [
+    "F-8c7c783a",
+    "F-f30c7c83",
+    "F-e78fa2b3",
+    "F-dc580c1b",
+    "F-89d7b729",
+    "F-2c86e235",
+    "F-7db87c49",
+    "F-1d153ccc"
+   ],
+   "controls": [
+    "F-0a513083",
+    "F-5a3153fe",
+    "F-b562cfd9",
+    "F-5b370663"
+   ]
+  },
+  {
+   "id": "P13",
+   "cases": [
+    "F-2bafac17",
+    "F-70c0962d",
+    "F-b2a0f423",
+    "F-a86a7d7c",
+    "F-1657be9d",
+    "F-bfe6c14d",
+    "F-f731e5a7",
+    "F-3257c708"
+   ],
+   "controls": [
+    "F-19901298",
+    "F-0d3aa380",
+    "F-35c9c412",
+    "F-106964b1"
+   ]
+  },
+  {
+   "id": "P14",
+   "cases": [
+    "F-d230b89a",
+    "F-8ce17809",
+    "F-4f622885",
+    "F-23328e52",
+    "F-a52d38ff",
+    "F-ca5ab271",
+    "F-e78fa2b3",
+    "F-f731e5a7"
+   ],
+   "controls": [
+    "F-d3a46320",
+    "F-f4213a49",
+    "F-ef414a51",
+    "F-e133e703"
+   ]
+  },
+  {
+   "id": "P15",
+   "cases": [
+    "F-b2a0f423",
+    "F-1657be9d",
+    "F-2c86e235",
+    "F-bb71d180",
+    "F-c5558ddb",
+    "F-d230b89a",
+    "F-0b4296f5",
+    "F-89d7b729"
+   ],
+   "controls": [
+    "F-f5de4549",
+    "F-776f41c1",
+    "F-6e71893d",
+    "F-9a1419d9"
+   ]
+  },
+  {
+   "id": "P16",
+   "cases": [
+    "F-7b16f0f2",
+    "F-4f622885",
+    "F-4c294d4d",
+    "F-9316ed2a",
+    "F-4dd795b8",
+    "F-3387ba6e",
+    "F-62ece32c",
+    "F-63b6f282"
+   ],
+   "controls": [
+    "F-7d6989c2",
+    "F-4866f552",
+    "F-77a1b27f",
+    "F-0d33a9f2"
+   ]
+  },
+  {
+   "id": "P17",
+   "cases": [
+    "F-005582b8",
+    "F-6908c351",
+    "F-8ce17809",
+    "F-8d59eddc",
+    "F-20c8f208",
+    "F-a52d38ff",
+    "F-97882946",
+    "F-bfe6c14d"
+   ],
+   "controls": [
+    "F-f6aaea01",
+    "F-6e73a543",
+    "F-7efbbeaf",
+    "F-c6863ada"
+   ]
+  },
+  {
+   "id": "P18",
+   "cases": [
+    "F-86ef6fd1",
+    "F-595db44c",
+    "F-c292f4ce",
+    "F-c3a9654e",
+    "F-035d2c8e",
+    "F-dce4b87f",
+    "F-c2e27511",
+    "F-f30c7c83"
+   ],
+   "controls": [
+    "F-106964b1",
+    "F-02a40d3d",
+    "F-d3a46320",
+    "F-b69c3211"
+   ]
+  },
+  {
+   "id": "P19",
+   "cases": [
+    "F-ca5ab271",
+    "F-1a29d324",
+    "F-23328e52",
+    "F-281fc53d",
+    "F-8c7c783a",
+    "F-1d153ccc",
+    "F-1f23bc0d",
+    "F-ca2efd2c"
+   ],
+   "controls": [
+    "F-2641be59",
+    "F-41e563fb",
+    "F-7584f6ad",
+    "F-95766505"
+   ]
+  },
+  {
+   "id": "P20",
+   "cases": [
+    "F-a86a7d7c",
+    "F-ce3d2723",
+    "F-cc36dca9",
+    "F-d72fb2c6",
+    "F-d5c14a0e",
+    "F-3257c708",
+    "F-70c0962d",
+    "F-50955584"
+   ],
+   "controls": [
+    "F-4866f552",
+    "F-6ae5b4e2",
+    "F-78032bb3",
+    "F-67506c81"
+   ]
+  },
+  {
+   "id": "P21",
+   "cases": [
+    "F-cabc270e",
+    "F-bde6a3e5",
+    "F-7db87c49",
+    "F-2bafac17",
+    "F-dc580c1b",
+    "F-c5558ddb",
+    "F-1657be9d",
+    "F-b2a0f423"
+   ],
+   "controls": [
+    "F-35c9c412",
+    "F-3b38a7a8",
+    "F-2db1bdcb",
+    "F-578aba08"
+   ]
+  }
+ ]
+}
