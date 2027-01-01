@@ -231,6 +231,17 @@ Der Kontext nennt die Person. Dafür ist er da.
 Der Kontext nennt die Bürgermeisterin, belegt aber nicht die steigende
 Arbeitslosigkeit. Auch das verbindende „trotz“ ist hinzugefügt.
 
+## Offene Frage
+
+**Wo endet Wissen?** Regel 2 sagt, dass eigenes Wissen nicht zählt. G-16 erlaubt,
+was aus der Bedeutung der Wörter folgt. Dazwischen liegt eine Grauzone: eine
+ergänzte Tatsache, die viele kennen, etwa dass Saint-Pierre eine Insel ist oder
+was eine geologische Schicht markiert. Bei solchen Fällen waren sich die Richter
+der Fall-Fabrik am häufigsten uneinig. Dieser Leitfaden entscheidet sie noch
+nicht. Urteile so, wie du die Regeln oben verstehst, und setze das Häkchen
+„unsicher“, wenn ein Fall in diese Zone fällt. Die Grenze wird aus den Urteilen
+der Menschen gezogen.
+
 ## Was dieser Leitfaden nicht entscheidet
 
 - Ob die Quelle recht hat. Beurteilt wird nur, ob Passage und Aussage

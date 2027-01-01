@@ -139,6 +139,40 @@ The run cost 34.76 US dollars, and a trial before it 2.70.
   island, or that a layer of rock marks the end of the Cretaceous.
 - **Planted errors are mostly easy.** A reader without rules found 80 % of them.
 
+### What the errors and disputes suggest
+
+These are proposals, drawn from the 232 errors and the 294 disputes, and from 55
+cases read one by one. None of them has been adopted. Each one will be tested
+against the baseline before it changes a rule.
+
+1. **Small words add claims.** "Later", "still", "already", "from here on" and
+   "historically" turned into a time or a scope the quote does not give. The
+   table of shifts in FM-03 could list them.
+2. **A link between two facts is a claim.** "Because", "so that" or "reflects"
+   join two things the quote states separately. The source has to make the link
+   itself.
+3. **A remark about the evidence is a claim about sources.** "Commonly cited",
+   "an estimate", "well documented" or "no source gives" need a source that says
+   so, or a mark as the text's own conclusion. claude-sonnet-5-6 wrote 39 such
+   sentences, gpt-5.4-mini 27.
+4. **The quote has to carry the whole sentence.** In 14 % of the errors, the
+   missing part stood right next to the quote in the source. Quoting both parts,
+   or splitting the sentence, would have avoided it.
+5. **A number check while writing.** The FM-07 check of `footnoted check` finds a
+   number or year that is not in the quote. In the open cases it flagged 3 of 221
+   sound statements.
+6. **Quotes from tables and unclear references.** A quote from a table needs its
+   column headers. 34 cases went to the borderline files because a judge could
+   not tell who or what a sentence was about.
+
+**Open question: where does knowledge end?** Many disputes turn on small
+additions that some readers call knowledge and others call a new claim: that
+Saint-Pierre is an island, that a layer of rock marks the end of the Cretaceous,
+what a megathrust is. The guideline allows what follows from the meaning of words
+("Osaka" → "Japanese") and forbids own knowledge. Where the line runs between the
+two is not decided. People will judge such cases in the annotation, and the line
+will be drawn from what they decide.
+
 ### What this run does not show
 
 - **Whether the rules help.** No reader has been tested on these cases yet. The
