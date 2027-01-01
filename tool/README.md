@@ -70,11 +70,18 @@ Traffic on the bridges fell by 57 % to 82 %.[^2][^3] {core}
   `| loc=p. 4`, `| translation="…"` and `| note=…` (FM-07: why a number differs).
 - **Sections** (all optional except Sources), one item per line with fields
   separated by ` | `:
-  - `## Sources`: `- id | title= | publisher= | url= or place= | date= | accessed=YYYY-MM-DD | reader_access= | conditions= | agency= | press_release= | taken_from= | reprint_of= | obtained_via= | snapshot=`
+  - `## Sources`: `- id | title= | publisher= | url= or place= | date= | accessed=YYYY-MM-DD | reader_access= | conditions= | agency= | press_release= | taken_from= | reprint_of= | obtained_via= | snapshot= | lang=`
   - `## Disagreements`: `- SENTENCE | SOURCE=VALUE | SOURCE=VALUE | note=…`
   - `## Failed attempts`: `- url= | publisher= | date= | reason= | tried= | consequence=`
   - `## Refuted suspicions`: `- suspicion= | resolution=`
   - `## Checks`: `- SENTENCE | round= | checker= | separate=yes | verdict=fully|partly|not | reason= | checked=…`
+
+`lang=` is the language of a source, such as `en` or `de`. The FM-07 check
+reads its quotes in that language, so that a German "385,8 Milliarden" matches an
+English "€385.8 billion". Without `lang=`, the script guesses the language from
+the words of the quote. If the quote gives no sign, "billion" is read both as a
+thousand million and as a million million, and a number that matches only one
+reading is left for judgement.
 
 `snapshot=` points to the stored text or HTML of a page, relative to the file.
 With it, or with `--fetch`, the script checks that every quote appears word for
@@ -109,9 +116,13 @@ removed.
 
 ## How well the number check works
 
-`node tool/measure-numbers.mjs` runs the FM-07 check over the 591 open cases of
-the benchmark. No model is involved. A case counts as objected to if a number of
-the statement is missing from the passage.
+`node tool/measure-numbers.mjs` runs the FM-07 check over cases of the
+benchmark. No model is involved. A case counts as objected to if a number of the
+statement is missing from the passage.
+
+### The open cases
+
+591 cases, with errors written on purpose:
 
 | Cases | Objected to |
 |---|---|
@@ -133,3 +144,35 @@ Limits:
   "up to 70 times". The script marks it for judgement as a possible rounding.
 - The errors in these cases were written on purpose, and each changes exactly one
   number. Numbers in real texts are messier.
+
+### The forge's natural cases
+
+1 January 2027, the 736 natural cases of `natural-gov-1`, `natural-wiki-1` and
+`natural-ccby-1`. Models wrote the sentences; the errors were not made on
+purpose. The check was not adjusted on these cases.
+
+```
+node tool/measure-numbers.mjs --origin natural \
+  --cases benchmark/cases/natural-gov-1.jsonl --cases benchmark/cases/natural-wiki-1.jsonl --cases benchmark/cases/natural-ccby-1.jsonl
+```
+
+| Cases | Objected to | 95 % interval |
+|---|---|---|
+| sound statements (false alarms) | 23 of 586 (3.9 %) | 2.6 to 5.8 % |
+| errors | 19 of 150 (12.7 %) | |
+| of them errors of the kind "addition" | 17 of 119 (14.3 %) | 9.1 to 21.7 % |
+
+Limits:
+
+- Before the check read each quote in its own language, it raised 34 false
+  alarms here, 13 of them among the 59 sound statements of `natural-ccby-1`.
+  Most were German sentences that cite English pages: "385,8 Milliarden" against
+  "€385.8 billion". It also counted 2 errors that had nothing to do with their
+  numbers.
+- 2 more sound statements go to judgement, because their quote shows no language
+  and says "billion".
+- Most natural errors are not about numbers. The check finds errors that add a
+  year or a figure. None of the 5 errors that the judges called "number" was
+  found: their digits are right, but a hedge such as "about" was dropped or the
+  figure was put to another use.
+- A model panel labelled these cases. No person has checked them yet.

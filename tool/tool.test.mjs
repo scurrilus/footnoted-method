@@ -7,7 +7,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { check, independentGroups } from './checks.mjs'
 import { parse, splitSentences } from './markdown.mjs'
-import { missingNumbers, numbers, readings } from './numbers.mjs'
+import { guessLang, missingNumbers, numbers, readings } from './numbers.mjs'
 import { contextBefore, findQuote, htmlToText } from './quote.mjs'
 
 const here = (p) => fileURLToPath(new URL(p, import.meta.url))
@@ -37,6 +37,13 @@ test('a statement number missing from the quote is found', () => {
   assert.deepEqual(missingNumbers('It lasted five years.', ['five years of continuous residence']), [])
   assert.deepEqual(missingNumbers('Am 5.3.2020 begann es.', ['Am 5.3.2020 begann es.'], 'de'), [])
   assert.deepEqual(missingNumbers('Am 5.3.2020 begann es.', ['Am 6.3.2020 begann es.'], 'de').map((m) => m.raw), ['5.3.2020'])
+  // A quote is read in its own language, not in the sentence's (FM-07: "billion").
+  assert.deepEqual(missingNumbers('Auf Darlehen entfallen 385,8 Milliarden Euro.', ['of which, loans €385.8 billion'], 'de'), [])
+  assert.deepEqual(missingNumbers('Der Fonds erhält 10,9 Milliarden Euro.', [{ text: 'Just Transition Fund (JTF) €10.9 billion', lang: 'en' }], 'de'), [])
+  assert.deepEqual(missingNumbers('Die Schulden betragen 2 Milliarden Euro.', [{ text: 'Die Schulden betragen 2 Billionen Euro.', lang: 'de' }], 'de').map((m) => m.raw), ['2 Milliarden'])
+  assert.deepEqual(missingNumbers('The debt is 2 billion euros.', [{ text: 'Die Schulden betragen 2 Billionen Euro.', lang: 'de' }], 'en').map((m) => m.raw), ['2 billion'])
+  // Without a sign of its language, "billion" in a quote is read both ways, and such a match is marked.
+  assert.deepEqual(missingNumbers('Der Fonds erhält 10,9 Milliarden Euro.', ['Just Transition Fund (JTF) €10.9 billion'], 'de'), [{ raw: '10,9 Milliarden', close: false, scale: true }])
 })
 
 test('quotes are found word for word, allowing what a copy cannot keep', () => {
@@ -169,4 +176,10 @@ test('convert writes what the schema describes', () => {
   const { result } = parse(readFileSync(here('./examples/bridges.md'), 'utf8'))
   assert.deepEqual(validate(schema, result), [])
   assert.ok(validate(schema, { ...result, sources: [{ id: 'x' }] }).length > 0)
+})
+
+test('the language of a quote is guessed from its words, or left open', () => {
+  assert.equal(guessLang('of which, loans €385.8 billion'), 'en')
+  assert.equal(guessLang('Die Schulden der Stadt sind gestiegen.'), 'de')
+  assert.equal(guessLang('Just Transition Fund (JTF) €10.9 billion'), null)
 })
