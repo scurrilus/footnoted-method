@@ -119,6 +119,10 @@ test('the forge runs from topics to case files with stand-in models', async () =
     assert.equal(cases.find((c) => c.origin === 'planted').pair, sound.id)
     assert.equal(sound.pair, sound.id)
     assert.ok(existsSync(join(casesDir, 'test-set-holdout.sha256')))
+    const border = readJsonl(join(casesDir, 'test-set-borderline.jsonl'))
+    assert.equal(border.length, 1, 'the case the judges disagreed on is published for people')
+    assert.equal(border[0].supported, null)
+    assert.equal(border[0].origin, 'misquote')
     await assert.rejects(forge('freeze', '--name', 'test-set'), /never overwritten/)
   } finally {
     server.close()

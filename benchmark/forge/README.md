@@ -1,6 +1,7 @@
 # Case forge
 
-**Status: built and tested with stand-in models. Not yet run with real models.**
+**Status: run once with real models, on 1 January 2027 (`full-1`).** The cases
+are described in the [benchmark README](../README.md#cases).
 
 The forge makes benchmark cases that fix two weaknesses of the present ones:
 
@@ -38,6 +39,8 @@ node $F panel   --judge ... --in benchmark/forge/work/planted.jsonl --out benchm
 node $F triage  --in benchmark/forge/work/planted.judged.jsonl
 node $F screen  --command 'READER WITHOUT RULES' --label 'MODEL EFFORT'
 node $F freeze  --name natural-1 --family us-gov
+# commit NAME-holdout.sha256, then:
+node benchmark/seal.mjs seal benchmark/cases/natural-1
 node $F status
 ```
 
@@ -51,7 +54,19 @@ node $F status
 | `triage` | Unanimous verdicts decide. Everything else goes into `*.borderline.jsonl`, for people. So does every case whose subject a judge found unclear. |
 | `plant` | A generator writes subtle variants of sound statements, with the shifts of FM-03. |
 | `screen` | A reader without rules judges the variants that every judge saw as errors. Only the variants it accepts are kept. |
-| `freeze` | Writes `benchmark/cases/NAME.jsonl`, a sealed `NAME-holdout.local.jsonl` (30 % of the cases, not committed) and the hash of the sealed file. It never overwrites a file. |
+| `freeze` | Writes `benchmark/cases/NAME.jsonl`, a sealed `NAME-holdout.local.jsonl` (30 % of the cases, not committed), the hash of the sealed file and `NAME-borderline.jsonl`. It never overwrites a file. `seal.mjs` then encrypts the holdout, so that it can be committed as `NAME-holdout.sealed.json`. |
+
+## Runs
+
+| Run | Texts | Candidates | Decided | Borderline | Planted kept | Cost |
+|---|---|---|---|---|---|---|
+| trial, not used | 10 | 107 | 83 | 24 | 11 of 89 | 2.70 US dollars |
+| `full-1` | 130 | 1,369 | 1,075 | 294 | 253 of 1,292 | 34.76 US dollars |
+
+In `full-1`, claude-opus-5-6 as a judge cost 21.93 of the 34.76 dollars. The
+OpenAI calls went through the Batch API, because the account allowed only 50
+requests per model and day otherwise. A batch call waited up to nine minutes in
+the queue, so the run took about 14 hours, including two restarts.
 
 ## Costs and budget
 

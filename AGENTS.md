@@ -34,7 +34,11 @@ This file is for every agent that works in this repository. People read
 - Overwrite or edit files in `benchmark/results/`. A new run gets a new file.
   `run.mjs` refuses to overwrite one.
 - Commit `benchmark/cases/*.local.jsonl`. These are other people's texts that
-  are not ours to publish. Only results of them are published.
+  are not ours to publish, or sealed holdouts. Only results of them are
+  published. A holdout goes into the repository only encrypted, as
+  `*-holdout.sealed.json`, made with `benchmark/seal.mjs`.
+- Unseal a holdout or run a reader on it, unless the maintainer asked for the
+  preregistered main analysis.
 - Commit `.env` files or keys.
 - Change the "Rule" section of FM-03, FM-04 or FM-07 without saying so in the
   pull request. The benchmark reads those sections, so the change changes the

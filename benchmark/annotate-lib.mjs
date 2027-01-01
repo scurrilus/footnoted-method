@@ -6,9 +6,11 @@ import { ROOT, fingerprint, random, readJsonl } from './lib.mjs'
 export const VERDICTS = ['fully', 'partly', 'not']
 const abs = (file) => (isAbsolute(file) ? file : join(ROOT, file))
 
-/** Selects cases of one file. `filter` is all, supported, errors, or objected-sound=RESULT.json. */
+/** Selects cases of one file. `filter` is all, supported, errors, origin=NAME, or objected-sound=RESULT.json. */
 export function selectCases(cases, filter = 'all') {
   if (filter === 'all') return cases
+  const origin = /^origin=(.+)$/.exec(filter)
+  if (origin) return cases.filter((c) => c.origin === origin[1])
   if (filter === 'supported') return cases.filter((c) => c.supported === true)
   if (filter === 'errors') return cases.filter((c) => c.supported === false)
   const m = /^objected-sound=(.+)$/.exec(filter)
