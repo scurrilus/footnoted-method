@@ -7,7 +7,8 @@
 //     [--seed 1]
 //
 // Each --from is FILE:COUNT[:FILTER]. Filters: all (default), supported, errors,
-// origin=NAME (for example origin=planted), objected-sound=RESULT.json (sound by the solution, objected to by that run).
+// origin=NAME (for example origin=planted), objected-sound=RESULT.json (sound by the solution, objected to by that run),
+// objected-sound-only=A.json,B.json (sound by the solution, objected to by run A and accepted by run B).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, isAbsolute, join, relative } from 'node:path'
 import { parseArgs } from 'node:util'

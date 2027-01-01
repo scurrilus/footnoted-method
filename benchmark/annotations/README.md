@@ -8,8 +8,8 @@ they disagree. The result shows three things:
 - how often the solutions that models set are wrong,
 - whether a model judge reaches the people's standard.
 
-**Status: sample drawn, no annotation yet.** [1.0-a.json](1.0-a.json) holds 175
-cases. The people are still missing.
+**Status: samples drawn, no annotation yet.** [1.0-a.json](1.0-a.json) holds
+175 cases, [1.0-b.json](1.0-b.json) 55. The people are still missing.
 
 German instructions for annotators are in [anleitung.md](anleitung.md). The
 standard is in [guideline.md](../guideline.md).
@@ -54,8 +54,28 @@ Drawn on 1 January 2027 with seed 1 as `1.0-a`, 175 cases:
 | private cases | 30 | 0 | not on this machine |
 | sentences of the pilot | 30 | 0 | not on this machine |
 
-The maintainer adds the private cases and the pilot's sentences as a second
-sample, `1.0-b`, from local files. The sealed holdouts are never sampled.
+The maintainer adds the private cases and the pilot's sentences as a third
+sample, `1.0-c`, from local files. The sealed holdouts are never sampled.
+
+### 1.0-b: sound statements that only a reader with rules objected to
+
+Drawn on 1 January 2027, after the baseline, as `1.0-b`. It holds every sound
+statement of the public forge cases that claude-sonnet-5-6 or gpt-5.5 objected
+to with rules and accepted without them: 59 objections, 55 cases. 2 of them are
+also in `1.0-a`.
+
+```
+node benchmark/sample.mjs --out benchmark/annotations/1.0-b.json \
+  --from benchmark/cases/natural-FILE-1.jsonl:999:objected-sound-only=benchmark/results/0.2-natural-FILE-1-READER.json,benchmark/results/0.2-natural-FILE-1-READER-no-rules.json
+```
+
+once for each of the three files and the two readers.
+
+The people decide whether these statements are sound, as the model panel said,
+or whether the rules are right to object. That decides whether a rise in P2 with
+rules is a cost, and whether proposals 1 to 3 on the
+[benchmark page](../README.md) are adopted. The sample is not random, so its
+share of wrong solutions says nothing about the forge cases as a whole.
 
 ## Files
 

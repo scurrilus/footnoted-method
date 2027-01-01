@@ -221,7 +221,13 @@ rules (`results/0.2-natural-*`). After it, three of six proposals drawn from the
 forge's errors went into the "Rule" sections of FM-03, FM-04 and FM-07: the quote
 carries the whole sentence, numbers are compared while writing, and a quote from
 a table keeps its headers. The other three would make a reader stricter; they
-wait for the annotation. The holdouts have
-not been read. This file does not say which version of the rules the main
-analysis uses. Before the holdouts are unsealed, the commit of the rules used is
-added here.
+wait for the annotation. The holdouts have not been read. This file does not
+say which version of the rules the main analysis uses. Before the holdouts are
+unsealed, the commit of the rules used is added here.
+
+**1 January 2027, part A, a second sample.** `1.0-b` holds the 55 sound
+statements of the public forge cases that claude-sonnet-5-6 or gpt-5.5 objected
+to only with rules. It was drawn after the baseline, to see whether the rules or
+the solutions are right there. It is not random and is reported apart from
+`1.0-a`. The private cases and the pilot's sentences, planned as `1.0-b`, become
+`1.0-c`.
