@@ -286,3 +286,25 @@ who clears the browser or uses a second one counts twice. The server accepts at
 most three submissions per address in ten minutes and none that took less than
 60 seconds for the whole package. Both kinds of issue are analysed together;
 how many came each way is reported.
+
+**1 January 2027, part B, cases with leaked wiki markup.** Fixed before the
+holdouts are unsealed. In some Wikipedia cases, wiki markup leaked into the
+context or the passage while the pages were turned into text (see #29). A case
+counts as affected if its context or its passage matches the regular expression
+`\{\{|\}\}|"wt":|<ref|\\"`. The main analysis of the holdout is reported twice,
+side by side in one table: on all cases, and on the cases that are not affected.
+
+| Reader | Cases | P1 with rules | P1 without | P2 with rules | P2 without | Only with / only without, faulty, p | Only with / only without, sound, p |
+|---|---|---|---|---|---|---|---|
+| each reader | all | | | | | | |
+| each reader | not affected | | | | | | |
+
+- The criterion above is decided on all cases, as fixed before. The table
+  without the affected cases shows whether the markup changed the result.
+- If the criterion comes out differently on the two sets, both outcomes are
+  reported, and that is said next to the result.
+- How the affected cases were counted: on 1 January 2027, the same regular
+  expression was run over the contexts and passages of the local holdout file.
+  It found 9 affected contexts and 1 affected passage in `natural-wiki-1`, and
+  none in the other two files. No solution, no kind of error and no verdict was
+  read, and no reader ran on the holdout.
