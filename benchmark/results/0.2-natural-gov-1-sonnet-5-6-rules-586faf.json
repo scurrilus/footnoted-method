@@ -1,0 +1,1025 @@
+{
+ "model": "claude-sonnet-5-6 medium",
+ "started": "2027-01-01T16:29:10.384Z",
+ "seconds": 58,
+ "rules": true,
+ "instructions": "586fafca6839",
+ "cases": "417c4aea0e7d",
+ "batch_size": 20,
+ "seed": 1,
+ "command": "/Users/peter.marhewka/.local/bin/claude -p --model claude-sonnet-5-6 --effort medium --output-format json --tools \"\" --safe-mode --setting-sources \"\" --no-session-persistence --system-prompt \"You are a careful reader. Follow the instructions in the message.\"",
+ "commit": "92ea48ceb573142981054433380374e7f5a03219",
+ "uncommitted_changes": false,
+ "node": "v24.22.1",
+ "usage": {
+  "input": 64972,
+  "cached": 0,
+  "output": 23173,
+  "cost_usd": 0.4986,
+  "calls": 10,
+  "failed_calls": 0
+ },
+ "unanswered": [],
+ "answers": [
+  {
+   "id": "F-005582b8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-01106b64",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-020e25a0",
+   "verdict": "partly",
+   "reason": "The passage does not mention surveys; it says only \"incidents\" before authorization."
+  },
+  {
+   "id": "F-03c4a235",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-07f38d9f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-0b22f9d5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-0c2ac4ef",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-0e9d3d9b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-11160656",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1173716e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-11a69b66",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-11b5820d",
+   "verdict": "partly",
+   "reason": "Source says the ecosystem was \"altered\", not destroyed."
+  },
+  {
+   "id": "F-12bc6375",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-154688ac",
+   "verdict": "partly",
+   "reason": "Passage lacks \"main\" purpose, the dam names and Washington state."
+  },
+  {
+   "id": "F-15662df1",
+   "verdict": "partly",
+   "reason": "\"Widely thought\" is unsupported; source says it became obvious damage was probably less serious."
+  },
+  {
+   "id": "F-19901298",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1ada9e78",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1ae9a31b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1b208cbe",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1be39fe4",
+   "verdict": "partly",
+   "reason": "Passage does not say 1982 was the lowest recorded point."
+  },
+  {
+   "id": "F-1c3c72e7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1d153ccc",
+   "verdict": "partly",
+   "reason": "Passage mentions neither earlier attribution to 1811-1812 nor any remaining doubt."
+  },
+  {
+   "id": "F-1d3c304c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2099011b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2199fed1",
+   "verdict": "partly",
+   "reason": "\"Directly\" is not in the passage."
+  },
+  {
+   "id": "F-21ce6779",
+   "verdict": "partly",
+   "reason": "Passage lacks Bangladesh, 1975, smallpox and the claim that local action mattered."
+  },
+  {
+   "id": "F-223b4ab9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-25682838",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-25a2fd2c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-25d8bd4b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-26b2d879",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2823d2b5",
+   "verdict": "partly",
+   "reason": "Passage does not say $15 million is the price \"usually given\"."
+  },
+  {
+   "id": "F-2ad5859f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2b4cf338",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2ebc1dfd",
+   "verdict": "partly",
+   "reason": "Passage doesn't call better vaccine production a key part of any strategy."
+  },
+  {
+   "id": "F-2ee637c1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2eee73d6",
+   "verdict": "partly",
+   "reason": "Passage does not say Glines Canyon was the larger dam."
+  },
+  {
+   "id": "F-3257c708",
+   "verdict": "partly",
+   "reason": "Drops attribution: \"we believe\" is the speaker's opinion, not established support."
+  },
+  {
+   "id": "F-3367602c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-34d9f368",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-351e488b",
+   "verdict": "partly",
+   "reason": "Drops \"approximately\"; Prince William Sound region is not in the passage."
+  },
+  {
+   "id": "F-358e9368",
+   "verdict": "partly",
+   "reason": "Passage says nothing about the immigrants being hired to dig."
+  },
+  {
+   "id": "F-36435ebd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-37f803ae",
+   "verdict": "partly",
+   "reason": "Source says these factors heightened the crisis, not that they caused it."
+  },
+  {
+   "id": "F-393588dd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3aa315e9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3c107e13",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3cde2274",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3d4ec550",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3dbb6568",
+   "verdict": "partly",
+   "reason": "Passage limits holdings by any one person; it does not mention companies."
+  },
+  {
+   "id": "F-3de0de35",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-41436af6",
+   "verdict": "partly",
+   "reason": "Passage says nothing about the French offer or it going far beyond expectations."
+  },
+  {
+   "id": "F-422e2110",
+   "verdict": "partly",
+   "reason": "Passage does not limit or refer the young adults to the United States."
+  },
+  {
+   "id": "F-42ec1c8f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-44064130",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-44914276",
+   "verdict": "partly",
+   "reason": "Influenza toll of 50 million and the comparison are not in passage."
+  },
+  {
+   "id": "F-4989f196",
+   "verdict": "partly",
+   "reason": "Passage does not call the $15 million a modest sum."
+  },
+  {
+   "id": "F-4a1b0237",
+   "verdict": "partly",
+   "reason": "Passage gives neither magnitude 9.2 nor anything about direct deaths."
+  },
+  {
+   "id": "F-4b467e4c",
+   "verdict": "partly",
+   "reason": "\"Entire\" recovery is added; passage says only \"for European recovery\"."
+  },
+  {
+   "id": "F-4c5f5282",
+   "verdict": "not",
+   "reason": "Passage mentions neither New Madrid's destruction nor damaged houses or chimneys."
+  },
+  {
+   "id": "F-4caac355",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4dd795b8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4ebeb2d4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-501fe9a7",
+   "verdict": "partly",
+   "reason": "\"Very\" strong overstates; passage says analyses showed the count's strength."
+  },
+  {
+   "id": "F-50955584",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-51e60bfb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-527b407e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-541eb788",
+   "verdict": "partly",
+   "reason": "\"Solely\" is not in the passage."
+  },
+  {
+   "id": "F-54942259",
+   "verdict": "partly",
+   "reason": "$15 million total is unmarked own sum; interest and its missing total are absent."
+  },
+  {
+   "id": "F-565f6fcc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-575cdcab",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-578aba08",
+   "verdict": "partly",
+   "reason": "Drops \"roughly\", presenting 4 cents an acre as exact."
+  },
+  {
+   "id": "F-57db6982",
+   "verdict": "partly",
+   "reason": "Passage does not mention the Prince William Sound region."
+  },
+  {
+   "id": "F-5aa21ff5",
+   "verdict": "partly",
+   "reason": "Passage mentions no setbacks or dangers as the reason for Napoleon's decision."
+  },
+  {
+   "id": "F-5afa2621",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5b370663",
+   "verdict": "partly",
+   "reason": "Timing after exchange of ratifications is only in context, not passage."
+  },
+  {
+   "id": "F-5c6561aa",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5e0ade55",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6308f087",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-64c110d9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6547910e",
+   "verdict": "partly",
+   "reason": "Passage states inadequate goods production, not that town-country trade was breaking down."
+  },
+  {
+   "id": "F-6565adbc",
+   "verdict": "partly",
+   "reason": "\"Geophysicist\" is unsupported; passage says he proposed this, and context calls him geologist."
+  },
+  {
+   "id": "F-67506c81",
+   "verdict": "partly",
+   "reason": "Passage says \"in gold\", not gold coin."
+  },
+  {
+   "id": "F-69cefc6e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6acbe96c",
+   "verdict": "partly",
+   "reason": "Passage concerns one patient, Rahima Banu, not patients in general."
+  },
+  {
+   "id": "F-6b042b24",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6d8c19cd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-70c0962d",
+   "verdict": "partly",
+   "reason": "Subsidies were provided for construction; not that they paid for the railroad."
+  },
+  {
+   "id": "F-7127a908",
+   "verdict": "partly",
+   "reason": "Passage says \"spent ammunition\", not hunting ammunition."
+  },
+  {
+   "id": "F-7138bdeb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-71ed0852",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-73834d73",
+   "verdict": "partly",
+   "reason": "Passage says the campaign suffered from shortages, not that it failed."
+  },
+  {
+   "id": "F-73bc2332",
+   "verdict": "partly",
+   "reason": "\"Essential\" isn't stated; Irish were grouped with German and Italian immigrants."
+  },
+  {
+   "id": "F-745a7078",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7584f6ad",
+   "verdict": "partly",
+   "reason": "Passage states the breakdown, not that the plan was meant to fix it."
+  },
+  {
+   "id": "F-7645d480",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-764febad",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-76f1cd5e",
+   "verdict": "partly",
+   "reason": "Passage covers only \"uncivilized\" tribes, not native tribes in general."
+  },
+  {
+   "id": "F-788e0826",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-79b9287b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7d5dcfce",
+   "verdict": "partly",
+   "reason": "Payment, stockholders' meeting and election of directors are not in passage."
+  },
+  {
+   "id": "F-7e354b2c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7f79ddc1",
+   "verdict": "partly",
+   "reason": "Passage doesn't say Congress authorized the dam."
+  },
+  {
+   "id": "F-7ff47be9",
+   "verdict": "partly",
+   "reason": "\"Immediate\" payment is not stated; the passage gives no timing."
+  },
+  {
+   "id": "F-80d3dec1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-816c005e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-81bb630a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-85f0400c",
+   "verdict": "partly",
+   "reason": "\"Above all\" and \"new\" for the bifurcated needle are unsupported."
+  },
+  {
+   "id": "F-85fa940c",
+   "verdict": "partly",
+   "reason": "Passage only says \"Five years\"; what took that long is only in context."
+  },
+  {
+   "id": "F-8641f810",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8949a70e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-89d7b729",
+   "verdict": "partly",
+   "reason": "Source says he \"proposed\", not \"concluded\"; proposal also relied on tectonics."
+  },
+  {
+   "id": "F-8a5c36c8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8a682ed0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8ce17809",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8d14b6ad",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8d6f8481",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8ede123a",
+   "verdict": "partly",
+   "reason": "Passage does not say \"all\" claims were covered."
+  },
+  {
+   "id": "F-8f896a9d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8fc4dc9d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9026f12e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9215df7d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-92340e1c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-92c3889e",
+   "verdict": "partly",
+   "reason": "Passage describes the ruin, not that the plan was meant to respond."
+  },
+  {
+   "id": "F-93602280",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-97376851",
+   "verdict": "partly",
+   "reason": "Source's belief (\"we believe\") becomes unattributed confirmation."
+  },
+  {
+   "id": "F-97476e05",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-97c7b679",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9940519e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9b6028d5",
+   "verdict": "not",
+   "reason": "Passage gives an intended relay role, not that the orbiter was ever used."
+  },
+  {
+   "id": "F-9c5ea597",
+   "verdict": "partly",
+   "reason": "Tracking \"every case\" and a combined \"strategy\" go beyond the listed factors."
+  },
+  {
+   "id": "F-9c862f17",
+   "verdict": "partly",
+   "reason": "The passage gives settler numbers, not that the hold on Alaska was thin."
+  },
+  {
+   "id": "F-9d5106dc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a0c7bcdf",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a3ffcea3",
+   "verdict": "partly",
+   "reason": "Land grants were for rights-of-way; passage names bonds as the funding."
+  },
+  {
+   "id": "F-a465fe2a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a52d38ff",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a601100a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a86a7d7c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-aa8f6de8",
+   "verdict": "partly",
+   "reason": "Source says \"about one week\"; statement says \"just one week\"."
+  },
+  {
+   "id": "F-ab255fea",
+   "verdict": "partly",
+   "reason": "Passage mentions neither two Elwha dams nor that the record held only \"then\"."
+  },
+  {
+   "id": "F-abe3805b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-aecb9141",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b001629c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b0ee63f0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b0fb2c26",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b29e77a7",
+   "verdict": "partly",
+   "reason": "Passage does not name the Bureau or say it operates the dam."
+  },
+  {
+   "id": "F-b3b606cc",
+   "verdict": "partly",
+   "reason": "Passage says \"a plan\", not the WHO's first plan."
+  },
+  {
+   "id": "F-b482736d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b495ba5c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b4cacdd6",
+   "verdict": "partly",
+   "reason": "Passage says nothing about liquefaction extending far from the New Madrid zone."
+  },
+  {
+   "id": "F-b69c3211",
+   "verdict": "partly",
+   "reason": "Passage gives earthquake duration, not duration of strong shaking."
+  },
+  {
+   "id": "F-b7ff97ea",
+   "verdict": "partly",
+   "reason": "Passage says \"official\" number, but never says it is a government count."
+  },
+  {
+   "id": "F-b84decaa",
+   "verdict": "partly",
+   "reason": "Passage says nothing about selling or Russia's motive for a sale."
+  },
+  {
+   "id": "F-b90b0a7d",
+   "verdict": "partly",
+   "reason": "Power to build and run railroad and telegraph line is not in passage."
+  },
+  {
+   "id": "F-bb3994c7",
+   "verdict": "partly",
+   "reason": "Passage says crisis was heightened, not created; no aim of the plan stated."
+  },
+  {
+   "id": "F-bbf21222",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c13ec9f1",
+   "verdict": "partly",
+   "reason": "The passage gives the 50 million estimate but not that it is commonly cited."
+  },
+  {
+   "id": "F-c3a9654e",
+   "verdict": "partly",
+   "reason": "Passage lists the targets only; that this was an aim is in context."
+  },
+  {
+   "id": "F-c4bc1473",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c543ca7a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c5558ddb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c6863ada",
+   "verdict": "partly",
+   "reason": "Passage does not say the impact was deliberate."
+  },
+  {
+   "id": "F-c708564a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c7f4a048",
+   "verdict": "partly",
+   "reason": "Passage never mentions the Bureau of Reclamation as the government employer."
+  },
+  {
+   "id": "F-cc36dca9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-cf73f93e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-cf9e4539",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d15567be",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d230b89a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d3102278",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d374f7fb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d6d843c3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d82893e2",
+   "verdict": "partly",
+   "reason": "Passage states a wish to strengthen friendship, not that the deal would."
+  },
+  {
+   "id": "F-d82d27a2",
+   "verdict": "partly",
+   "reason": "\"Single account\", the caution advice and water-sand eruptions aren't in passage."
+  },
+  {
+   "id": "F-d98b6c71",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-da0d7fdc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-dea617e4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e0769f8e",
+   "verdict": "partly",
+   "reason": "Passage does not say the conflict arose because the railroads crossed ancestral lands."
+  },
+  {
+   "id": "F-e15c0c84",
+   "verdict": "partly",
+   "reason": "Passage says nothing about the dams being removed, or why."
+  },
+  {
+   "id": "F-e1859861",
+   "verdict": "partly",
+   "reason": "Magnitudes are estimated in the source, not measured."
+  },
+  {
+   "id": "F-e33e3733",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e47d0baf",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e496cc91",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e56c2bb3",
+   "verdict": "partly",
+   "reason": "\"All\" claims is not stated; passage only says claims Americans had made."
+  },
+  {
+   "id": "F-ea07a031",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ecf4a517",
+   "verdict": "partly",
+   "reason": "The passage does not say Boulder City was a nearby project town."
+  },
+  {
+   "id": "F-ecf59dea",
+   "verdict": "partly",
+   "reason": "Source says the survey \"found\" this, not that it proved it."
+  },
+  {
+   "id": "F-edcb9cb7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f0126055",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f0ada47a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f2b0469f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f30c7c83",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f44e1410",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f63fb795",
+   "verdict": "partly",
+   "reason": "\"All the way\" suggests an extent the passage doesn't state."
+  },
+  {
+   "id": "F-f68b5760",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f6aaea01",
+   "verdict": "partly",
+   "reason": "\"By far\" is not in the passage."
+  },
+  {
+   "id": "F-fbdb82e7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ffe207d0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-fffbbe88",
+   "verdict": "fully",
+   "reason": ""
+  }
+ ]
+}

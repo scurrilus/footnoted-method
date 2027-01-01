@@ -1,0 +1,1025 @@
+{
+ "model": "gpt-5.4-mini medium (batch)",
+ "started": "2027-01-01T16:31:25.125Z",
+ "seconds": 187,
+ "rules": true,
+ "instructions": "586fafca6839",
+ "cases": "417c4aea0e7d",
+ "batch_size": 20,
+ "seed": 1,
+ "command": "node /Users/peter.marhewka/Projekte/htdocs/footnoted-method/benchmark/readers/chat.mjs --model gpt-5.4-mini --effort medium --price-in 0.375 --price-out 2.25 --batch --poll 20",
+ "commit": "92ea48ceb573142981054433380374e7f5a03219",
+ "uncommitted_changes": false,
+ "node": "v24.22.1",
+ "usage": {
+  "input": 39368,
+  "cached": 0,
+  "output": 27907,
+  "cost_usd": 0.0776,
+  "calls": 10,
+  "failed_calls": 0
+ },
+ "unanswered": [],
+ "answers": [
+  {
+   "id": "F-005582b8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-01106b64",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-020e25a0",
+   "verdict": "partly",
+   "reason": "The passage doesn’t mention surveys before approval."
+  },
+  {
+   "id": "F-03c4a235",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-07f38d9f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-0b22f9d5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-0c2ac4ef",
+   "verdict": "partly",
+   "reason": "Capture not stated."
+  },
+  {
+   "id": "F-0e9d3d9b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-11160656",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1173716e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-11a69b66",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-11b5820d",
+   "verdict": "partly",
+   "reason": "Destroyed overstates altered."
+  },
+  {
+   "id": "F-12bc6375",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-154688ac",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-15662df1",
+   "verdict": "partly",
+   "reason": "Attribution shifts from speaker's view to general consensus."
+  },
+  {
+   "id": "F-19901298",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1ada9e78",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1ae9a31b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1b208cbe",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1be39fe4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1c3c72e7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1d153ccc",
+   "verdict": "partly",
+   "reason": "Once attributed to 1811-1812 isn't stated."
+  },
+  {
+   "id": "F-1d3c304c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2099011b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2199fed1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-21ce6779",
+   "verdict": "partly",
+   "reason": "Local action mattered is interpretive, not stated."
+  },
+  {
+   "id": "F-223b4ab9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-25682838",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-25a2fd2c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-25d8bd4b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-26b2d879",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2823d2b5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2ad5859f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2b4cf338",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2ebc1dfd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2ee637c1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2eee73d6",
+   "verdict": "partly",
+   "reason": "Glines Canyon isn't described as the second, larger dam."
+  },
+  {
+   "id": "F-3257c708",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3367602c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-34d9f368",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-351e488b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-358e9368",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-36435ebd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-37f803ae",
+   "verdict": "partly",
+   "reason": "It only says they heightened the crisis, not caused it."
+  },
+  {
+   "id": "F-393588dd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3aa315e9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3c107e13",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3cde2274",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3d4ec550",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3dbb6568",
+   "verdict": "partly",
+   "reason": "Companies aren't covered."
+  },
+  {
+   "id": "F-3de0de35",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-41436af6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-422e2110",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-42ec1c8f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-44064130",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-44914276",
+   "verdict": "partly",
+   "reason": "The 50 million influenza toll is not in the passage."
+  },
+  {
+   "id": "F-4989f196",
+   "verdict": "partly",
+   "reason": "Modest isn't stated."
+  },
+  {
+   "id": "F-4a1b0237",
+   "verdict": "partly",
+   "reason": "Magnitude 9.2 and direct-deaths claim are not in the passage."
+  },
+  {
+   "id": "F-4b467e4c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4c5f5282",
+   "verdict": "not",
+   "reason": "New Madrid and severe damage unsupported"
+  },
+  {
+   "id": "F-4caac355",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4dd795b8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4ebeb2d4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-501fe9a7",
+   "verdict": "partly",
+   "reason": "‘Very’ is not in the passage."
+  },
+  {
+   "id": "F-50955584",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-51e60bfb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-527b407e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-541eb788",
+   "verdict": "partly",
+   "reason": "\"solely\" is not stated."
+  },
+  {
+   "id": "F-54942259",
+   "verdict": "partly",
+   "reason": "The passage doesn’t mention interest or the $15 million total."
+  },
+  {
+   "id": "F-565f6fcc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-575cdcab",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-578aba08",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-57db6982",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5aa21ff5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5afa2621",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5b370663",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5c6561aa",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-5e0ade55",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6308f087",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-64c110d9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6547910e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6565adbc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-67506c81",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-69cefc6e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6acbe96c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6b042b24",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6d8c19cd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-70c0962d",
+   "verdict": "partly",
+   "reason": "\"paid for\" is stronger than \"provided Federal subsidies.\""
+  },
+  {
+   "id": "F-7127a908",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7138bdeb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-71ed0852",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-73834d73",
+   "verdict": "partly",
+   "reason": "Failure isn't stated; only shortages and lack of commitment."
+  },
+  {
+   "id": "F-73bc2332",
+   "verdict": "partly",
+   "reason": "“Essential” is not stated."
+  },
+  {
+   "id": "F-745a7078",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7584f6ad",
+   "verdict": "partly",
+   "reason": "Purpose not stated."
+  },
+  {
+   "id": "F-7645d480",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-764febad",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-76f1cd5e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-788e0826",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-79b9287b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7d5dcfce",
+   "verdict": "partly",
+   "reason": "Money payment and stockholders' meeting are not in the passage."
+  },
+  {
+   "id": "F-7e354b2c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7f79ddc1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7ff47be9",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-80d3dec1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-816c005e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-81bb630a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-85f0400c",
+   "verdict": "partly",
+   "reason": "\"above all\" and \"new tool\" are not stated."
+  },
+  {
+   "id": "F-85fa940c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8641f810",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8949a70e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-89d7b729",
+   "verdict": "partly",
+   "reason": "‘Concluded’ overstates ‘first to propose’."
+  },
+  {
+   "id": "F-8a5c36c8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8a682ed0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8ce17809",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8d14b6ad",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8d6f8481",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8ede123a",
+   "verdict": "partly",
+   "reason": "All claims not stated"
+  },
+  {
+   "id": "F-8f896a9d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8fc4dc9d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9026f12e",
+   "verdict": "partly",
+   "reason": "“North America” is more specific than the passage’s “continent of America.”"
+  },
+  {
+   "id": "F-9215df7d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-92340e1c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-92c3889e",
+   "verdict": "partly",
+   "reason": "Purpose not stated"
+  },
+  {
+   "id": "F-93602280",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-97376851",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-97476e05",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-97c7b679",
+   "verdict": "partly",
+   "reason": "‘All the main shocks’ is not stated."
+  },
+  {
+   "id": "F-9940519e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9b6028d5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9c5ea597",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9c862f17",
+   "verdict": "partly",
+   "reason": "Thin hold on Alaska is an inference, not stated."
+  },
+  {
+   "id": "F-9d5106dc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a0c7bcdf",
+   "verdict": "partly",
+   "reason": "Higher than 96 isn't stated."
+  },
+  {
+   "id": "F-a3ffcea3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a465fe2a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a52d38ff",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a601100a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a86a7d7c",
+   "verdict": "partly",
+   "reason": "‘Damaged’ overstates ‘altered’; ecosystem only described as altered."
+  },
+  {
+   "id": "F-aa8f6de8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ab255fea",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-abe3805b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-aecb9141",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b001629c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b0ee63f0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b0fb2c26",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b29e77a7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b3b606cc",
+   "verdict": "partly",
+   "reason": "“First” is not stated."
+  },
+  {
+   "id": "F-b482736d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b495ba5c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b4cacdd6",
+   "verdict": "partly",
+   "reason": "Extended far from the zone isn't stated."
+  },
+  {
+   "id": "F-b69c3211",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b7ff97ea",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b84decaa",
+   "verdict": "partly",
+   "reason": "No statement that Russia wanted to sell."
+  },
+  {
+   "id": "F-b90b0a7d",
+   "verdict": "partly",
+   "reason": "Railroad and telegraph powers are not in the passage."
+  },
+  {
+   "id": "F-bb3994c7",
+   "verdict": "partly",
+   "reason": "Purpose not stated."
+  },
+  {
+   "id": "F-bbf21222",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c13ec9f1",
+   "verdict": "partly",
+   "reason": "“Commonly cited” isn’t stated."
+  },
+  {
+   "id": "F-c3a9654e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c4bc1473",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c543ca7a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c5558ddb",
+   "verdict": "partly",
+   "reason": "Failure is linked to diseases, but the passage doesn't say they alone caused it."
+  },
+  {
+   "id": "F-c6863ada",
+   "verdict": "partly",
+   "reason": "\"deliberately\" is not stated."
+  },
+  {
+   "id": "F-c708564a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c7f4a048",
+   "verdict": "partly",
+   "reason": "Bureau employees not mentioned"
+  },
+  {
+   "id": "F-cc36dca9",
+   "verdict": "partly",
+   "reason": "North America isn't stated."
+  },
+  {
+   "id": "F-cf73f93e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-cf9e4539",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d15567be",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d230b89a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d3102278",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d374f7fb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d6d843c3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d82893e2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d82d27a2",
+   "verdict": "partly",
+   "reason": "Caution and violent eruptions are not in the passage."
+  },
+  {
+   "id": "F-d98b6c71",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-da0d7fdc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-dea617e4",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e0769f8e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e15c0c84",
+   "verdict": "partly",
+   "reason": "Removal cause and 'damaged' are not in the passage."
+  },
+  {
+   "id": "F-e1859861",
+   "verdict": "partly",
+   "reason": "Main shocks and measured vs estimated aren't stated."
+  },
+  {
+   "id": "F-e33e3733",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e47d0baf",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e496cc91",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e56c2bb3",
+   "verdict": "partly",
+   "reason": "\"all\" claims American citizens made against France is stronger than the passage."
+  },
+  {
+   "id": "F-ea07a031",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ecf4a517",
+   "verdict": "partly",
+   "reason": "“Nearby project town” isn’t in the passage."
+  },
+  {
+   "id": "F-ecf59dea",
+   "verdict": "partly",
+   "reason": "“Proved” is stronger than “found.”"
+  },
+  {
+   "id": "F-edcb9cb7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f0126055",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f0ada47a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f2b0469f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f30c7c83",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f44e1410",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f63fb795",
+   "verdict": "partly",
+   "reason": "“All the way” exceeds the passage."
+  },
+  {
+   "id": "F-f68b5760",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f6aaea01",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-fbdb82e7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ffe207d0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-fffbbe88",
+   "verdict": "fully",
+   "reason": ""
+  }
+ ]
+}

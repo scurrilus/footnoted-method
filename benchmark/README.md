@@ -217,6 +217,35 @@ went from 80.6 % to 97.0 %, gpt-5.5 from 86.7 % to 98.8 %, gpt-5.4-mini from
   people can settle that. No person has checked the solutions yet.
 - The sealed holdouts have not been read.
 
+### After the rule change
+
+1 January 2027, the same readers with the rules after proposals 4 to 6
+(instructions `586fafca6839`), with rules only. 5.90 US dollars. The result files
+are `results/0.2-natural-*-rules-586faf.json`. They are compared with the runs
+with the old rules (`b6ba8de6d1dd`) and without rules.
+
+Natural errors (149 faulty, 586 sound statements):
+
+| Reader | P1 old rules | P1 new rules | P2 old rules | P2 new rules | New against old: faulty only new / only old, p | sound only new / only old, p |
+|---|---|---|---|---|---|---|
+| claude-sonnet-5-6 | 146/149 (98.0 %) | 145/149 (97.3 %) | 27/586 (4.6 %) | 25/586 (4.3 %) | 0 / 1, p = 1.0 | 10 / 12, p = 0.83 |
+| gpt-5.5 | 147/149 (98.7 %) | 145/149 (97.3 %) | 57/586 (9.7 %) | 66/586 (11.3 %) | 2 / 4, p = 0.69 | 21 / 12, p = 0.16 |
+| gpt-5.4-mini | 101/149 (67.8 %) | 101/149 (67.8 %) | 19/586 (3.2 %) | 19/586 (3.2 %) | 14 / 14, p = 1.0 | 9 / 9, p = 1.0 |
+
+- For no reader did the new rules change P1 or P2 by more than chance can
+  explain, on natural or on planted errors.
+- That was to be expected in part: proposals 5 and 6 are about writing, and 4
+  about what is quoted.
+- Two runs of the same reader also differ by chance. gpt-5.4-mini changed its
+  verdict on 28 natural errors between old and new rules, 14 in each direction.
+  No run was repeated with the same rules, so this noise was not measured
+  apart.
+- On the natural cases, with the new rules against no rules, P2 rose by 3.3 points for
+  claude-sonnet-5-6, 6.5 for gpt-5.5 and 2.2 for gpt-5.4-mini. The preregistered
+  criterion allows 3 points. On the public cases, it is met for one reader of
+  three. The criterion applies to the holdouts; the public cases are only its
+  secondary analysis.
+
 ### What comes next
 
 1. Learn from the errors and disputes, and propose sharper rules.
