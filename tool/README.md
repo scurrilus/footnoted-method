@@ -172,7 +172,6 @@ Limits:
 - 2 more sound statements go to judgement, because their quote shows no language
   and says "billion".
 - Most natural errors are not about numbers. The check finds errors that add a
-  year or a figure. None of the 5 errors that the judges called "number" was
-  found: their digits are right, but a hedge such as "about" was dropped or the
-  figure was put to another use.
+  year or a figure. The one natural error that the judges called "number" was
+  not found: its digits are right, but the figure is put to another use.
 - A model panel labelled these cases. No person has checked them yet.
