@@ -234,6 +234,16 @@ The context names the person. That is its purpose.
 The context names the mayor, but it is not evidence for the rising unemployment.
 The link "despite" is added too.
 
+## Open question
+
+**Where does knowledge end?** Rule 2 says your own knowledge does not count.
+G-16 allows what follows from the meaning of words. Between the two lies a grey
+zone: an added fact that many readers know, such as that Saint-Pierre is an
+island, or what a geological layer marks. The judges of the forge disagreed most
+often on such cases. This guideline does not decide them yet. Judge each case as
+you read the rules above, and tick "unsure" if it falls in this zone. The line
+will be drawn from what people decide.
+
 ## What this guideline does not decide
 
 - Whether the source is right. Only the fit between passage and statement is
