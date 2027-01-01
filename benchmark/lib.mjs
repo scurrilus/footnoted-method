@@ -192,6 +192,25 @@ export function compare(cases, a, b) {
   }
 }
 
+/**
+ * Adds fields from extra rows to the cases, matched by id. The case's own
+ * fields win, so extra rows cannot change a solution.
+ */
+export function withMeta(cases, rows) {
+  const extra = new Map(rows.map((r) => [r.id, r]))
+  return cases.map((c) => ({ ...extra.get(c.id), ...c }))
+}
+
+/** The cases split by the value of one field, sorted by value. Cases without it go under "(none)". */
+export function splitBy(cases, field) {
+  const groups = new Map()
+  for (const c of cases) {
+    const value = c[field] === undefined || c[field] === null ? '(none)' : String(c[field])
+    groups.set(value, [...(groups.get(value) ?? []), c])
+  }
+  return new Map([...groups].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+}
+
 /** Every verdict, by kind of error. "sound" holds the supported statements. */
 export function verdicts(cases, answers) {
   const verdict = new Map(answers.map((a) => [a.id, a.verdict]))

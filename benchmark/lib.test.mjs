@@ -12,8 +12,10 @@ import {
   problems,
   readJsonl,
   score,
+  splitBy,
   verdicts,
   visible,
+  withMeta,
 } from './lib.mjs'
 
 const cases = readJsonl(`${ROOT}/benchmark/cases/open.jsonl`)
@@ -72,6 +74,19 @@ test('score separates found errors, false alarms and unanswered cases', () => {
   assert.deepEqual(groups.get('P1 more than the source'), { hits: 0, n: 1 })
   assert.deepEqual(groups.get('P1 mechanical'), { hits: 1, n: 1 })
   assert.equal(unanswered, 1)
+})
+
+test('extra fields join by id and cannot change the solution', () => {
+  const set = [
+    { id: 'a', supported: true, origin: 'natural' },
+    { id: 'b', supported: false, origin: 'planted' },
+    { id: 'c', supported: false },
+  ]
+  const joined = withMeta(set, [{ id: 'a', writer: 'x', supported: false }, { id: 'b', writer: 'y' }])
+  assert.deepEqual(joined.map((c) => [c.writer, c.supported]), [['x', true], ['y', false], [undefined, false]])
+  const parts = splitBy(joined, 'origin')
+  assert.deepEqual([...parts.keys()], ['(none)', 'natural', 'planted'])
+  assert.deepEqual(parts.get('planted').map((c) => c.id), ['b'])
 })
 
 test('a run with many unanswered cases or only failed calls is rejected', () => {

@@ -32,7 +32,9 @@ With two result files, `score.mjs` compares them case by case. It counts the
 faulty and the sound statements that only one run objected to and gives the
 exact McNemar test for each. It also gives Cohen's kappa for the decisions.
 `--verdicts` shows how often each kind of error was judged `fully`, `partly` or
-`not`.
+`not`. `--by FIELD` splits all figures by a field of the cases, such as
+`origin`. `--meta FILE` adds fields kept outside the case file, such as the
+writer of each statement in the forge's `*.meta.jsonl` files.
 
 The reader is given the "Rule" sections of FM-03, FM-04 and FM-07 as they stand
 in [`method/`](../method/README.md), so changing a rule changes the test. The

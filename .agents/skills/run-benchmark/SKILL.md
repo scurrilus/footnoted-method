@@ -23,6 +23,13 @@ node benchmark/score.mjs FILE --misses
   only one run objected to, with the exact McNemar p.
 - `--misses` lists every case the reader got wrong, with its reason.
 - `--verdicts` counts `fully`, `partly` and `not` for each kind of error.
+- `--by FIELD` splits P1, P2 and the comparison by a field of the cases, for
+  example `--by origin` (natural, planted, misquote) or `--by lang`. It can be
+  given more than once.
+- `--meta FILE` adds fields from a JSONL file with the same ids. The forge's
+  files have `natural-NAME-1.meta.jsonl` with the writer of each statement:
+  `--meta benchmark/cases/natural-gov-1.meta.jsonl --by writer`. The fields of
+  the case file win, so a meta file cannot change a solution.
 - For WiCE results, add `--cases benchmark/cases/wice.local.jsonl`.
 - A result file only scores against the cases it was made with. Otherwise
   `score.mjs` stops with "made with a different set of cases".
