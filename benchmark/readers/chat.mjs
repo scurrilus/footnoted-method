@@ -35,6 +35,7 @@ const { values: o } = parseArgs({
     batch: { type: 'boolean', default: false },
     poll: { type: 'string', default: '30' },
     'batch-hours': { type: 'string', default: '24' },
+    'max-tokens': { type: 'string' },
   },
 })
 
@@ -63,6 +64,8 @@ const body = {
     { role: 'user', content: task },
   ],
   ...(o.effort ? { reasoning_effort: o.effort } : {}),
+  // A limit on output tokens, reasoning included, for arms that must get the same one.
+  ...(o['max-tokens'] ? { max_completion_tokens: Number(o['max-tokens']) } : {}),
 }
 
 const base = o['base-url'].replace(/\/$/, '')
