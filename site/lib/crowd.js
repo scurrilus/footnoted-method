@@ -1,7 +1,7 @@
 // Builds the data of the crowd page from the repository, at build time. Only what
 // a reader may see goes in: no solution, no kind of error, no model verdict.
 import { readFileSync } from 'node:fs'
-import { packageOrder } from '../../benchmark/crowd-lib.mjs'
+import { cleanContext, packageOrder } from '../../benchmark/crowd-lib.mjs'
 import { join } from 'node:path'
 
 // Read at build time only, for prerendered pages; the server function never reads the repository.
@@ -21,7 +21,7 @@ export function crowdData() {
     // Only openly licensed forge files; the page never shows a local file.
     if (!/^benchmark\/cases\/natural-[a-z]+-1\.jsonl$/.test(file)) continue
     for (const c of jsonl(file)) {
-      if (wanted.has(c.id)) cases[c.id] = { id: c.id, title: c.title, context: c.context ?? '', passage: c.passage, statement: c.statement, url: c.url, license: c.license, lang: c.lang }
+      if (wanted.has(c.id)) cases[c.id] = { id: c.id, title: c.title, context: cleanContext(c.context), passage: c.passage, statement: c.statement, url: c.url, license: c.license, lang: c.lang }
     }
   }
   const missing = [...wanted].filter((id) => !cases[id])

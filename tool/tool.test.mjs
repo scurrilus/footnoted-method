@@ -57,6 +57,9 @@ test('quotes are found word for word, allowing what a copy cannot keep', () => {
   assert.equal(contextBefore('Later it rained.', page), 'The flood "damaged" several houses near the mill.')
   assert.equal(htmlToText('<p>a&nbsp;b</p><script>x()</script><p>c &amp; d&rsquo;s</p>'), 'a b\nc & d’s')
   assert.equal(htmlToText('<p>H<sub>2</sub>O f&uuml;r <b>alle</b> &#99999999;</p>'), 'H2O für alle &#99999999;')
+  // A ">" inside a quoted attribute, as in Wikipedia's data-mw JSON, does not end the tag.
+  assert.equal(htmlToText(`<table data-mw='{"wt":"1918<ref name=\\"npr\\"/>"}'><tr><td>Deaths 25-50 million</td></tr></table>`), 'Deaths 25-50 million')
+  assert.equal(htmlToText('<span title="a > b">x</span>y'), 'xy')
   assert.ok(findQuote('a well-known fact', 'This is a well-\nknown fact.') >= 0)
   // A quote that ends a sentence early, or capitalises its first word, is still the page's text.
   assert.ok(findQuote('The contractors were allowed seven years.', 'The contractors were allowed seven years, but finished early.') >= 0)
