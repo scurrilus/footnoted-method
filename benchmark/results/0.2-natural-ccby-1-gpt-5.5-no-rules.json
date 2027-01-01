@@ -1,0 +1,455 @@
+{
+ "model": "gpt-5.5 medium (batch)",
+ "started": "2027-01-01T10:58:14.279Z",
+ "seconds": 206,
+ "rules": false,
+ "instructions": "a2c6fb6768fb",
+ "cases": "804354af9167",
+ "batch_size": 20,
+ "seed": 1,
+ "command": "node /Users/peter.marhewka/Projekte/htdocs/footnoted-method/benchmark/readers/chat.mjs --model gpt-5.5 --effort medium --price-in 2.5 --price-out 15 --batch --poll 20",
+ "commit": "c54971e53914e48981b9916fd646cd3ef350d241",
+ "uncommitted_changes": false,
+ "node": "v24.22.1",
+ "usage": {
+  "input": 16307,
+  "cached": 0,
+  "output": 17101,
+  "cost_usd": 0.2973,
+  "calls": 5,
+  "failed_calls": 0
+ },
+ "unanswered": [],
+ "answers": [
+  {
+   "id": "F-02a40d3d",
+   "verdict": "partly",
+   "reason": "Passage gives eastern non-city states collectively, not each individual state."
+  },
+  {
+   "id": "F-04874b60",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-106964b1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-15c13f31",
+   "verdict": "partly",
+   "reason": "Horizon Europe, RescEU and “smaller amounts” are not in the passage."
+  },
+  {
+   "id": "F-16abe7bc",
+   "verdict": "partly",
+   "reason": "„Erneut“ wird in der Passage nicht belegt."
+  },
+  {
+   "id": "F-16d2a1e6",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-1c0dd826",
+   "verdict": "partly",
+   "reason": "The passage does not support that the decline happened again."
+  },
+  {
+   "id": "F-20c64c80",
+   "verdict": "partly",
+   "reason": "The passage does not say the decline intensified year by year."
+  },
+  {
+   "id": "F-20d1448e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-21349268",
+   "verdict": "partly",
+   "reason": "Die Passage sagt „viele Länder“, nicht „die meisten anderen Länder“."
+  },
+  {
+   "id": "F-227f56c7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-23924854",
+   "verdict": "partly",
+   "reason": "„weitaus“ ist im Passage nicht belegt."
+  },
+  {
+   "id": "F-24138f0d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-26912267",
+   "verdict": "partly",
+   "reason": "Die Bedingung, dass keine Frau vorzeitig stürbe, fehlt."
+  },
+  {
+   "id": "F-2b291909",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2b2c33fb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2bacaaec",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-2cbeacfd",
+   "verdict": "partly",
+   "reason": "„Market prices“ is not stated; only current prices are."
+  },
+  {
+   "id": "F-2fa1c29a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-34d1de7b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-38dbea5f",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3ad55f6c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-3b63bae0",
+   "verdict": "partly",
+   "reason": "The passage does not support “only” or “more concrete” steps."
+  },
+  {
+   "id": "F-4215e2cd",
+   "verdict": "partly",
+   "reason": "Der Zweck der Anpassung an tatsächlichen Konsum wird nicht genannt."
+  },
+  {
+   "id": "F-4841fc7a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4847817c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-49bf5cbc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-49d410f7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4bf9356d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4c96cabc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-4f622885",
+   "verdict": "partly",
+   "reason": "Plan helping is not in the passage."
+  },
+  {
+   "id": "F-570d25fc",
+   "verdict": "partly",
+   "reason": "Necessity for the EU is not stated."
+  },
+  {
+   "id": "F-576d9c57",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-61a83831",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-624f09bd",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-64feb47e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-6aebdc44",
+   "verdict": "partly",
+   "reason": "Launch date and Commission launching are not in the passage."
+  },
+  {
+   "id": "F-6e71893d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-72aae264",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-74052073",
+   "verdict": "partly",
+   "reason": "„Wie gewohnt“ wird nicht belegt."
+  },
+  {
+   "id": "F-74ed7b42",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-798b54e2",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-7a851e10",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-898ed072",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8a74dc5a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8aaba1be",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8abb2265",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8c6f9cb3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8cb4776c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8dc3ec2a",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8e196998",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-8f496407",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-909263cd",
+   "verdict": "partly",
+   "reason": "„gesamten“ Zuschussteil und ausreichende Rückzahlung werden nicht belegt."
+  },
+  {
+   "id": "F-922cd2a3",
+   "verdict": "partly",
+   "reason": "NextGenerationEU, Befristung und aktuelle Preise stehen nicht in der Passage."
+  },
+  {
+   "id": "F-93b37b38",
+   "verdict": "partly",
+   "reason": "Passage states the goal, not that the Green Deal is a path."
+  },
+  {
+   "id": "F-95766505",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-9821e6f7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-a10e93f2",
+   "verdict": "partly",
+   "reason": "„deutliche“ Höchstwerte werden nicht belegt."
+  },
+  {
+   "id": "F-a2d0ed01",
+   "verdict": "partly",
+   "reason": "Automatic adjustment and everyday-life framing are not covered."
+  },
+  {
+   "id": "F-a6addceb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b00b2005",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b01603d1",
+   "verdict": "partly",
+   "reason": "Der Bezug auf den Plan und dessen Ziel wird nicht belegt."
+  },
+  {
+   "id": "F-b144b10c",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-b14bd951",
+   "verdict": "partly",
+   "reason": "Pandemic timing is not stated."
+  },
+  {
+   "id": "F-baeae96e",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-bba58d37",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-bf293c2b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-bfe6c14d",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-c880e590",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ca016566",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-cbc87385",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ce5814d1",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ceac19d8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d1713bc0",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-d69291f8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-dc580c1b",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-dcc089dc",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e78fa2b3",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-e8e58a10",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-ebd452c5",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-eca74beb",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f2f58ef8",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f4213a49",
+   "verdict": "partly",
+   "reason": "Tatsächlich jährlich verzeichnete Todesfälle werden nicht belegt."
+  },
+  {
+   "id": "F-f49a747f",
+   "verdict": "partly",
+   "reason": "It says on average, not that every woman would have that many."
+  },
+  {
+   "id": "F-f731e5a7",
+   "verdict": "fully",
+   "reason": ""
+  },
+  {
+   "id": "F-f7df591d",
+   "verdict": "fully",
+   "reason": ""
+  }
+ ]
+}
