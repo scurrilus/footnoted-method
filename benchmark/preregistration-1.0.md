@@ -247,3 +247,32 @@ They settle points this file left open:
 - Only texts that every arm has are scored.
 - The limit on output tokens is set in the commands and written into the pull
   request.
+
+**1 January 2027, part A, the crowd for `1.0-b`.** Nobody has annotated yet.
+`1.0-b` is also judged by a crowd, on the page `/annotate/` of the website.
+`1.0-a` keeps the design above. What is fixed now, before anyone takes part:
+
+- **Packages.** `annotations/1.0-b-crowd.json`, drawn with
+  `crowd.mjs packages` and seed 1: 21 packages, each with 8 cases of `1.0-b` and
+  4 control cases. Every case of `1.0-b` is in 3 or 4 packages. The controls are
+  the 68 forge cases of `1.0-a` with a solution, each used once or twice. The
+  page gives a person the package with the fewest issues so far, as GitHub's
+  search counts them, or a random package if the search does not answer.
+- **People.** Anyone with a GitHub account. They read a short summary of the
+  guideline and judge two invented practice cases with feedback. They send their
+  verdicts as a GitHub issue, which the page opens only when every case of the
+  package is answered.
+- **What counts.** The first submission of each account. A submission whose
+  median time per case is under 5 seconds does not count. Controls are not used
+  to exclude anyone.
+- **Analysis.** `crowd.mjs analyze`: Krippendorff's alpha for the three verdicts
+  and for accepted against objected; the crowd's majority for every case with at
+  least 3 votes, ties left open; how often that majority agrees with the panel's
+  solution and with each reader. This is reported separately for `1.0-b` and for
+  the controls.
+- **Reading.** If the crowd's majority objects to a case of `1.0-b`, the rules
+  were right there and the panel's solution was not. The share of such cases is
+  reported with its interval. The 80 % threshold for the agreement of two
+  annotators does not apply to the crowd; alpha is reported instead.
+- **Limits.** Who takes part is not controlled. Issues are public, so later
+  people can see earlier verdicts. The solutions are in the repository.

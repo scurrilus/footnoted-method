@@ -58,6 +58,32 @@ Drawn on 1 January 2027 with seed 1 as `1.0-a`, 175 cases:
 The maintainer adds the private cases and the pilot's sentences as a third
 sample, `1.0-c`, from local files. The sealed holdouts are never sampled.
 
+### The crowd for 1.0-b
+
+`1.0-b` is also judged by a crowd, on the page
+[method.footnoted.net/annotate](https://method.footnoted.net/annotate/). Each
+person judges one package of 12 cases in about ten minutes and sends the
+verdicts back as a GitHub issue. The page opens the issue only when every case
+is answered. What counts and how it is analysed is fixed in the
+[preregistration](../preregistration-1.0.md), under "Changes".
+
+```
+node benchmark/crowd.mjs packages --sample benchmark/annotations/1.0-b.json \
+  --controls benchmark/annotations/1.0-a.json --out benchmark/annotations/1.0-b-crowd.json
+node benchmark/crowd.mjs import --manifest benchmark/annotations/1.0-b-crowd.json
+node benchmark/crowd.mjs analyze --manifest benchmark/annotations/1.0-b-crowd.json \
+  --result benchmark/results/0.2-natural-wiki-1-sonnet-5-6.json
+```
+
+- 21 packages: 8 cases of `1.0-b` and 4 controls each. Every case of `1.0-b`
+  gets 3 or 4 votes if each package is taken once. The controls are forge cases
+  of `1.0-a` with a solution. They hide that every case of `1.0-b` is sound by
+  the panel, and they show how often the crowd agrees with the panel.
+- The page shows only openly licensed forge cases, with their source and
+  license. It holds no solution and no model verdict.
+- `import` reads the issues with `gh` and writes `1.0-b-crowd.jsonl`: issue,
+  account, package, case, verdict, unsure, reason and seconds.
+
 ### 1.0-b: sound statements that only a reader with rules objected to
 
 Drawn on 1 January 2027, after the baseline, as `1.0-b`. It holds every sound
