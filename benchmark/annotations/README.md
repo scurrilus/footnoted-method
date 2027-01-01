@@ -11,7 +11,8 @@ they disagree. The result shows three things:
 **Status: samples drawn, no annotation yet.** [1.0-a.json](1.0-a.json) holds
 175 cases, [1.0-b.json](1.0-b.json) 55. The people are still missing.
 
-German instructions for annotators are in [anleitung.md](anleitung.md). The
+German instructions for annotators are in [anleitung.md](anleitung.md), a
+letter of invitation in [einladung.md](einladung.md). The
 standard is in [guideline.md](../guideline.md).
 
 ## Procedure

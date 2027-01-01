@@ -11,20 +11,26 @@ eigenes Wissen zählt nicht, nur die Passage.
 
 1. Lies den [Leitfaden](../guideline.de.md). Das dauert etwa 20 Minuten. Die
    Beispiele sind der wichtigste Teil.
-2. Plane etwa 45 Sekunden pro Fall ein, bei 240 Fällen also rund 3 bis 4 Stunden.
-   Mach Pausen. Dein Fortschritt wird nach jedem Fall gespeichert.
+2. Plane etwa 45 Sekunden pro Fall ein. Es sind zwei Stichproben, `1.0-a` mit 175
+   und `1.0-b` mit 55 Fällen, zusammen 230, also rund 3 Stunden. Die Schätzung
+   stammt aus keiner Messung; das Werkzeug misst die Zeit mit. Mach Pausen. Dein
+   Fortschritt wird nach jedem Fall gespeichert.
 3. Sprich während der Arbeit nicht mit anderen Annotatoren über die Fälle. Es
    geht gerade darum, ob ihr unabhängig voneinander zum selben Urteil kommt.
 
 ## Im Browser
 
-Du bekommst von der Projektleitung einen Befehl wie diesen (dein Kürzel statt AB):
+Du bekommst von der Projektleitung zwei Befehle wie diese (dein Kürzel statt AB).
+Bearbeite die Stichproben nacheinander, in dieser Reihenfolge:
 
 ```
-node benchmark/annotate.mjs --sample benchmark/annotations/1.0.json --annotator AB --lang de
+node benchmark/annotate.mjs --sample benchmark/annotations/1.0-a.json --annotator AB --lang de
+node benchmark/annotate.mjs --sample benchmark/annotations/1.0-b.json --annotator AB --lang de
 ```
 
-Öffne danach http://localhost:4321 im Browser.
+Öffne danach http://localhost:4321 im Browser. Die Reihenfolge der Fälle ist für
+jede Person eine andere. Zwei Fälle kommen in beiden Stichproben vor; beurteile
+sie jedes Mal so, als sähest du sie zum ersten Mal.
 
 - **1**, **2** oder **3** wählt `fully`, `partly` oder `not`, und der nächste Fall
   erscheint.

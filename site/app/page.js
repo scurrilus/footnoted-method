@@ -11,10 +11,10 @@ const STEPS = [
 ]
 
 const OPEN = [
-  ['People as the standard', 'So far, models have judged models. People have to confirm the standard they judge by. A guideline, an annotation tool and a sample of 175 cases are ready. Nobody has annotated yet.'],
+  ['People as the standard', 'So far, models have judged models. People have to confirm the standard they judge by. A guideline, an annotation tool and two samples of 230 cases are ready. Nobody has annotated yet.'],
   ['Use by others', 'The rules come from one archive. Someone outside has to apply them with nothing but this documentation. A guide and a report form are ready. Nobody outside has used them yet.'],
-  ['A tool', 'A first format and a command that checks your own text exist. They have not been used on a real text yet.'],
-  ['Harder tests', 'The pilot compared a second check with no check, not with writers who check their own text. Harder cases exist now: 1,328 from 130 texts that models wrote, 30 % of them sealed, and 571 that the judges disagreed on. No reader has been tested on them yet, and the comparison with writers who check their own text has not run.'],
+  ['A tool', 'A format and a command that checks your own text exist. Its number check flagged 23 of 586 sound statements and found 19 of 150 errors in texts that models wrote. It has not been used on a real text yet.'],
+  ['Harder tests', 'Harder cases exist now: 1,328 from 130 texts that models wrote, 30 % of them sealed. Three readers ran on the public part. With the rules, all three found more planted errors, but only one found more natural errors, and all three objected to more sound statements. The sealed part has not been read. The comparison with writers who check their own text is built but has not run.'],
 ]
 
 const jsonLd = {
