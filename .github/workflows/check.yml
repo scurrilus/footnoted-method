@@ -30,3 +30,5 @@ jobs:
           persist-credentials: false
       - run: npm ci
       - run: npm run build
+      # The pages are checked here, not on Vercel: Vercel's build puts them elsewhere.
+      - run: npm run check
