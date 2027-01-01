@@ -1,0 +1,51 @@
+{
+ "created": "2027-01-01",
+ "manifest": "benchmark/annotations/1.0-b-crowd.json",
+ "contexts": {
+  "F-281fc53d": {
+   "context": "S 118°00'E / 8.25°S 118.00°E / -8.25; 118.00 Volume 37-45 km3 (8.9-10.8 cu mi) VEI 7",
+   "url": "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora",
+   "fetched": "2027-01-01"
+  },
+  "F-97882946": {
+   "context": "On proceeding to the spot, I found that nearly all the deaths had taken place within a short distance of the [Broad Street] pump.",
+   "url": "https://en.wikipedia.org/wiki/John_Snow",
+   "fetched": "2027-01-01"
+  },
+  "F-bb71d180": {
+   "context": "Travel time 17.6 hr (est.) Geomagnetic storm Initial onset 1 September 1859 (1859-09-01) Dissipated 2 September 1859 (1859-09-02) Lowest Dst -0.80 to -1.75 μT (estimate) Impacts Severe damage to telegraph stations Part of solar cycle 10 The Carrington Event was the most intense geomagnetic storm in recorded history, peaking on 1-2 September 1859 during solar cycle 10.",
+   "url": "https://en.wikipedia.org/wiki/Carrington_Event",
+   "fetched": "2027-01-01"
+  },
+  "F-1f23bc0d": {
+   "context": "January 1918[a] Date February 1918 - April 1920; 106 years ago (April 1920)[2] Suspected cases 500 million (estimated)[3] Deaths 25-50 million (generally accepted),",
+   "url": "https://en.wikipedia.org/wiki/Spanish_flu",
+   "fetched": "2027-01-01"
+  },
+  "F-9316ed2a": {
+   "context": "Tonnen[1] Baukosten: 12,2 Mrd. CHF Eröffnung / Inbetriebnahme Offizielle Eröffnung: 1. Juni 2016 Güterverkehr: 5. September 2016 Personenverkehr: 11. Dezember 2016 Streckenverlauf Legende Gotthardbahn von Arth-Goldau 35,25 Altdorf UR 38,66 98,67 Rynächt 456 m ü. M. Bergstrecke nach Biasca Nordportal",
+   "url": "https://de.wikipedia.org/wiki/Gotthard-Basistunnel",
+   "fetched": "2027-01-01"
+  },
+  "F-9da7629f": {
+   "context": "S 118°00'E / 8.25°S 118.00°E / -8.25; 118.00 Volume 37-45 km3 (8.9-10.8 cu mi) VEI 7",
+   "url": "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora",
+   "fetched": "2027-01-01"
+  },
+  "F-0a513083": {
+   "context": "and who provided disguised placebos, ineffective treatments, and diagnostic procedures, such as lumbar punctures, as treatment for \"bad blood\".[4][12]",
+   "url": "https://en.wikipedia.org/wiki/Tuskegee_Syphilis_Study",
+   "fetched": "2027-01-01"
+  },
+  "F-9bfd71af": {
+   "context": "15:00 7.5 Northeast Arkansas [1] December 16 09:00:00 6.3 Near New Madrid, Missouri [5] December 16 13:15:00 7.0 Western Tennessee [2] December 16 18:00:00 6.3 Near New Madrid, Missouri [6] December 17 18:00:00 6.1 Near Memphis, Tennessee [7]",
+   "url": "https://en.wikipedia.org/wiki/1811%E2%80%931812_New_Madrid_earthquakes",
+   "fetched": "2027-01-01"
+  },
+  "F-d3a46320": {
+   "context": "Commons Wikidata-Datenobjekt Erscheinungsbild In die Seitenleiste verschieben Verbergen aus Wikipedia, der freien Enzyklopädie 21.297222222222-89.594444444444Koordinaten: 21° 18' N, 89° 36' W Chicxulub-Krater​ Der Chicxulub-Krater",
+   "url": "https://de.wikipedia.org/wiki/Chicxulub-Krater",
+   "fetched": "2027-01-01"
+  }
+ }
+}

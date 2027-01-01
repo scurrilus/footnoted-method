@@ -319,3 +319,16 @@ objected more. So the 9 contexts were rebuilt from the live pages with the
 fixed text extraction (`crowd.mjs contexts`, `annotations/1.0-b-crowd-contexts.json`):
 the same text before the same passage, without the markup. The passage was found
 word for word on each page. The case files are unchanged.
+
+**1 January 2027, part A, correction: the rebuilt contexts.** The entry above says
+the rebuilt contexts hold "the same text before the same passage". That was not
+checked, and it was not true. The old window of 400 characters was partly filled
+with markup, so a clean window of the same length reached further back: the crowd
+would have seen more than the readers. The contexts are now cut to the span of
+the page that the old context covered (`sameSpan` in `crowd-lib.mjs`,
+`annotations/1.0-b-crowd-contexts-2.json`). For 8 of the 9 cases the new context
+starts where the old one did. Two differences remain. In the Gotthard case the
+old context was markup only, so there is no matching span, and the crowd sees 300
+characters of clean text. In the Spanish flu case, the text of a footnote the
+readers could read inside the markup is hidden on the page and missing. The file
+of the earlier entry stays as it was and is no longer used.

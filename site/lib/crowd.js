@@ -11,7 +11,7 @@ const jsonl = (path) => read(path).trim().split('\n').map((l) => JSON.parse(l))
 
 export const MANIFEST = 'benchmark/annotations/1.0-b-crowd.json'
 // Contexts rebuilt from the live pages where wiki markup had leaked in (crowd.mjs contexts).
-const REBUILT = 'benchmark/annotations/1.0-b-crowd-contexts.json'
+const REBUILT = 'benchmark/annotations/1.0-b-crowd-contexts-2.json'
 
 export function crowdData() {
   const manifest = JSON.parse(read(MANIFEST))

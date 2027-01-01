@@ -86,7 +86,9 @@ node benchmark/crowd.mjs analyze --manifest benchmark/annotations/1.0-b-crowd.js
 - The page shows only openly licensed forge cases, with their source and
   license. It holds no solution and no model verdict.
 - 9 contexts had leaked wiki markup. `crowd.mjs contexts` rebuilt them from the
-  live pages into `1.0-b-crowd-contexts.json`, and the page shows those.
+  live pages, cut to the span of the page the old context covered, into
+  `1.0-b-crowd-contexts-2.json`, and the page shows those. The earlier
+  `1.0-b-crowd-contexts.json` reached further back and is no longer used.
 - `import` reads the issues with `gh` and writes `1.0-b-crowd.jsonl`: issue,
   account, package, case, verdict, unsure, reason and seconds.
 
