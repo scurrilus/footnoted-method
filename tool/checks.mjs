@@ -163,11 +163,13 @@ export function check(result, { pages = new Map(), notes = [] } = {}) {
   for (const s of sentences) {
     const refs = s.refs ?? []
     if (refs.length === 0) continue
-    const missing = missingNumbers(s.text, refs.map((r) => r.quote ?? ''), lang)
+    // Each quote is read in the language of its source, if one is given (FM-07: "billion").
+    const missing = missingNumbers(s.text, refs.map((r) => ({ text: r.quote ?? '', lang: sourceById.get(r.source)?.lang })), lang)
     if (missing.length === 0) continue
     const explained = refs.some((r) => r.note)
     for (const m of missing) {
-      if (explained) add('FM-07', 'judgement', s.id, `"${m.raw}" is not in the quote; is the note correct?`)
+      if (m.scale) add('FM-07', 'judgement', s.id, `"${m.raw}" matches the quote only if its "billion" means a thousand million; state the language of the source (lang=)`)
+      else if (explained) add('FM-07', 'judgement', s.id, `"${m.raw}" is not in the quote; is the note correct?`)
       else if (m.close) add('FM-07', 'judgement', s.id, `"${m.raw}" is close to a number in the quote; is the rounding allowed?`)
       else add('FM-07', 'warning', s.id, `"${m.raw}" is not in the quote and no note explains it`)
     }
@@ -239,10 +241,10 @@ export function check(result, { pages = new Map(), notes = [] } = {}) {
     if (versions.size > 3) add('FM-15', 'violation', s.id, 'corrected more than twice; a sentence that still fails after the second correction is removed')
     // A number that changed during correction has to be found in the source (the 2311 case of the pilot).
     if (versions.size > 1) {
-      const texts = (s.refs ?? []).map((r) => pages.get(r.source) ?? r.quote ?? '')
+      const texts = (s.refs ?? []).map((r) => ({ text: pages.get(r.source) ?? r.quote ?? '', lang: sourceById.get(r.source)?.lang }))
       const before = new Set([...versions].filter((v) => v !== s.text).flatMap((v) => numbers(v, lang).map((n) => n.raw)))
       for (const m of missingNumbers(s.text, texts, lang)) {
-        if (!before.has(m.raw)) add('FM-15', 'warning', s.id, `"${m.raw}" changed during correction and is not found in the source`)
+        if (!before.has(m.raw) && !m.scale) add('FM-15', 'warning', s.id, `"${m.raw}" changed during correction and is not found in the source`)
       }
     }
   }

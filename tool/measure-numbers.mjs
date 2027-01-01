@@ -1,6 +1,9 @@
-// Measures the number check of FM-07 on the open cases of the benchmark.
+// Measures the number check of FM-07 on cases of the benchmark.
 //
-//   node tool/measure-numbers.mjs [--cases benchmark/cases/open.jsonl] [--misses]
+//   node tool/measure-numbers.mjs [--cases benchmark/cases/open.jsonl ...] [--origin natural] [--misses]
+//
+// --cases can be given more than once; the files are counted together.
+// --origin keeps only the cases of one origin, such as the forge's natural ones.
 //
 // The script objects to a case if a number of the statement is not in the
 // passage. "strict" counts warnings only, "broad" also counts the numbers that
@@ -12,17 +15,19 @@ import { missingNumbers } from './numbers.mjs'
 
 const { values: o } = parseArgs({
   options: {
-    cases: { type: 'string', default: new URL('../benchmark/cases/open.jsonl', import.meta.url).pathname },
+    cases: { type: 'string', multiple: true, default: [new URL('../benchmark/cases/open.jsonl', import.meta.url).pathname] },
+    origin: { type: 'string' },
     misses: { type: 'boolean', default: false },
   },
 })
 
 const rows = new Map()
 const misses = []
-for (const c of readJsonl(o.cases)) {
+for (const c of o.cases.flatMap((f) => readJsonl(f)).filter((c) => !o.origin || c.origin === o.origin)) {
+  // The passage is read in the language its words show, as the tool does without lang=.
   const missing = missingNumbers(c.statement, [c.passage], c.lang ?? 'en')
-  const strict = missing.some((m) => !m.close)
-  const broad = missing.length > 0
+  const strict = missing.some((m) => !m.close && !m.scale)
+  const broad = missing.length > 0 // also what a person would have to judge
   const row = c.supported ? 'sound (false alarms)' : c.kind
   const r = rows.get(row) ?? { n: 0, strict: 0, broad: 0 }
   r.n += 1

@@ -63,6 +63,7 @@
         "reader_access": { "description": "FM-14: how a reader reaches it.", "enum": ["open", "registration", "payment", "library", "archive", "unreachable"] },
         "conditions": { "description": "FM-14: conditions where they are not obvious.", "type": "string" },
         "obtained_via": { "description": "FM-14: the project's route, if a third-party service or own responsibility.", "type": "string" },
+        "lang": { "description": "FM-07: language of the source, as a BCP 47 tag. Its quotes are read in it. Without it, the script guesses from the words.", "type": "string" },
         "snapshot": { "description": "Path to the stored text of the page, relative to this file. Used for the word-for-word check.", "type": "string" }
       }
     },

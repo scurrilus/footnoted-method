@@ -5,6 +5,11 @@
 // Separators are read both the English and the German way, and every reading
 // that is valid is kept. "One"/"ein" is left out, because "a" and "one" are used
 // interchangeably and would only cause false alarms.
+//
+// A quote is read in its own language, not in the language of the sentence: a
+// German sentence with "385,8 Milliarden" can cite an English "€385.8 billion".
+// If the language of a quote is not known and cannot be guessed, "billion" is
+// read both ways, and a match that rests only on one of them is marked.
 
 const WORDS = {
   two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
@@ -31,6 +36,19 @@ const HEDGES = [
   'unter', 'bis zu', 'ca.', 'circa', 'gut', 'mindestens', 'höchstens', 'beinahe',
 ]
 
+const STOPWORDS = {
+  en: ['the', 'of', 'and', 'to', 'in', 'is', 'was', 'for', 'that', 'with', 'by', 'which', 'were', 'are', 'from', 'on', 'this', 'its'],
+  de: ['der', 'die', 'das', 'und', 'ist', 'war', 'von', 'mit', 'für', 'den', 'dem', 'des', 'ein', 'eine', 'nicht', 'auch', 'sich', 'wurde', 'im', 'zu'],
+}
+
+/** "en" or "de" by their most common words, or null if a text gives no sign. */
+export function guessLang(text) {
+  const words = text.toLowerCase().match(/[a-zäöüß]+/g) ?? []
+  const count = (lang) => words.filter((w) => STOPWORDS[lang].includes(w)).length
+  const [en, de] = [count('en'), count('de')]
+  return en > de ? 'en' : de > en ? 'de' : null
+}
+
 /** Every valid reading of a token of digits and separators. */
 export function readings(token) {
   const out = new Set()
@@ -55,8 +73,10 @@ export function readings(token) {
  * before it, so that a caller can see whether it is hedged ("about 120").
  */
 export function numbers(text, lang = 'en') {
-  const scales = { ...SCALES.en, ...(lang === 'de' ? SCALES.de : {}) }
+  // With lang null, German scale words count too, and "billion" has both values.
+  const scales = { ...SCALES.en, ...(lang !== 'en' ? SCALES.de : {}) }
   if (lang === 'de') scales.billion = 1e12
+  const both = lang === null ? ['billion', 'billions', 'billionen'] : []
   const found = []
   const pattern = /\d(?:[\d  ',.]*\d)?|[A-Za-zÄÖÜäöüß]+/g
   const tokens = [...text.matchAll(pattern)].map((m) => ({ raw: m[0], index: m.index }))
@@ -82,9 +102,14 @@ export function numbers(text, lang = 'en') {
       const word = next.raw.toLowerCase() + (text[next.index + next.raw.length] === '.' ? '.' : '')
       const scale = scales[word] ?? scales[next.raw.toLowerCase()]
       if (scale) {
-        values = new Set([...values].map((v) => Math.round(v * scale * 1e6) / 1e6))
+        const factors = both.includes(next.raw.toLowerCase()) ? [1e9, 1e12] : [scale]
+        const scaled = (f) => [...values].map((v) => Math.round(v * f * 1e6) / 1e6)
+        const ambiguous = factors.length > 1 ? new Set(factors.flatMap(scaled)) : undefined
+        values = new Set(factors.flatMap(scaled))
         end = next.index + next.raw.length
         i += 1
+        found.push({ raw: text.slice(index, end), index, values, ambiguous, before: text.slice(Math.max(0, index - 20), index) })
+        continue
       }
     }
     found.push({ raw: text.slice(index, end), index, values, before: text.slice(Math.max(0, index - 20), index) })
@@ -101,17 +126,27 @@ const hedged = (before) => {
  * Compares the numbers of a statement with those of its quotes. Returns the
  * numbers that are missing, each marked `close` if the statement hedges it and
  * a number in the quote is within 10 % (a rounding that a person should judge).
+ * A quote is a string or { text, lang }. Its language is the one given, else
+ * the one its words show, else unknown. A number found only through an unknown
+ * "billion" comes back with `scale: true`, for a person to judge.
  */
 export function missingNumbers(statement, quotes, lang = 'en') {
-  const inQuotes = quotes.flatMap((q) => numbers(q, lang)).flatMap((n) => [...n.values])
+  const texts = quotes.map((q) => (typeof q === 'string' ? q : (q?.text ?? '')))
+  const found = quotes.flatMap((q, i) => numbers(texts[i], (typeof q === 'object' && q?.lang) || guessLang(texts[i])))
+  const inQuotes = found.flatMap((n) => [...n.values])
+  const sure = found.flatMap((n) => [...n.values].filter((v) => !n.ambiguous))
   const out = []
   for (const n of numbers(statement, lang)) {
     // A token with no reading as one number, such as the date "5.3.2020", is compared as written.
     if (n.values.size === 0) {
-      if (!quotes.some((q) => q.includes(n.raw))) out.push({ raw: n.raw, close: false })
+      if (!texts.some((q) => q.includes(n.raw))) out.push({ raw: n.raw, close: false })
       continue
     }
-    if ([...n.values].some((v) => inQuotes.includes(v))) continue
+    if ([...n.values].some((v) => sure.includes(v))) continue
+    if ([...n.values].some((v) => inQuotes.includes(v))) {
+      out.push({ raw: n.raw, close: false, scale: true })
+      continue
+    }
     const close = hedged(n.before) && [...n.values].some((v) => inQuotes.some((q) => q !== 0 && Math.abs(v - q) / Math.abs(q) <= 0.1))
     out.push({ raw: n.raw, close })
   }
