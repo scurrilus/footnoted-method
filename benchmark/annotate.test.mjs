@@ -41,6 +41,7 @@ test('a sample is drawn the same way every time', () => {
   assert.ok(errors.every((c) => !c.supported))
   assert.deepEqual(draw(errors, 5, 3).map((c) => c.id), draw(errors, 5, 3).map((c) => c.id))
   assert.notDeepEqual(draw(errors, 5, 3).map((c) => c.id), draw(errors, 5, 4).map((c) => c.id))
+  assert.deepEqual(selectCases([{ id: 'a', origin: 'planted' }, { id: 'b', origin: 'natural' }], 'origin=planted').map((c) => c.id), ['a'])
 })
 
 test('sample, annotation by table and in the browser, adjudication and comparison work together', async () => {

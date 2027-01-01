@@ -38,11 +38,13 @@ judged by a model and not by a person:
 Planned before version 1.0, with criteria fixed in
 [benchmark/preregistration-1.0.md](benchmark/preregistration-1.0.md):
 
-- **People as the standard:** two people judge 240 cases with a
+- **People as the standard:** two people judge a sample with a
   [guideline](benchmark/guideline.md). That shows whether model judges and
-  solutions hold.
-- **Harder cases:** made from texts that models write with openly licensed
-  sources, see [benchmark/forge/](benchmark/forge/README.md).
+  solutions hold. 175 cases are drawn; nobody has judged them yet.
+- **Harder cases:** made from 130 texts that models wrote with openly licensed
+  sources: 1,328 cases with a solution, 30 % of them sealed, and 571 that the
+  judges disagreed on. See [benchmark/forge/](benchmark/forge/README.md). No
+  reader has been tested on them yet.
 - **A second check compared with writers who check their own text.**
 - **Use by others:** people outside the project apply the method.
 

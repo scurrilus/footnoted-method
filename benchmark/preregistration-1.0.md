@@ -163,4 +163,47 @@ budget. Commands, models, versions and prices go into the pull request.
 
 ## Changes
 
-None yet.
+**31 December 2026, part B, how the cases were made.** These are choices this file
+left open, and two deviations. None of them changes a criterion.
+
+- **Trial.** Before the full run, a trial with 10 texts on five topics checked
+  that the forge works. Its cases are not used. It found two faults, which were
+  fixed before the full run: quotes that end a sentence early were counted as not
+  word for word, and writers mentioned the pages inside their sentences.
+- **Panel.** gpt-5.6-terra (through the OpenAI Batch API), claude-opus-5-6 and
+  claude-haiku-5-5, all at medium effort. Two providers, as required.
+- **Writers.** claude-sonnet-5-6 and gpt-5.4-mini, medium effort. One text each
+  per question: 45 topics (25 in English, 20 in German), 65 questions, 130 texts.
+- **Sources.** U.S. government sites, Wikipedia in English and German, the
+  European Commission and Destatis. The maintainer decided to include Wikipedia.
+  Cases are frozen in one file per license.
+- **Planted variants.** Two per sound natural statement, written by
+  claude-sonnet-5-6. Screening reader: gpt-5.6-luna at low effort, through the
+  Batch API.
+- **Readers excluded from part B.** gpt-5.6-terra, claude-opus-5-6 and
+  claude-haiku-5-5 judged every collection, so none of them is tested as a reader.
+  gpt-5.6-luna screened the planted variants, so it is tested on no planted case.
+- **Deviation: restart.** The panel of the natural cases was stopped after two
+  calls and started again, after a fault was found: the panel saved its
+  judgements only at the end of a step. Two calls (0.03 US dollars) were lost. No
+  judgement was changed.
+- **Deviation: screening batches.** The screening reader got 60 cases per call
+  instead of the 20 of a benchmark run. Through the Batch API, each call waited
+  about nine minutes in the queue, so batches of 20 would have taken hours. A
+  first start with 20 per call was stopped after 9 calls; its answers were not
+  kept.
+- **Outcome of the forge.** 1,328 cases with a solution: 232 natural errors, 253
+  planted errors and 843 sound statements, in three files by license. 571 cases
+  went to the borderline files. The targets of at least 200 natural errors, 150
+  sound statements and 100 planted errors are met for the three files together,
+  not for each file. Two variants got no answer from the screening reader and
+  are left out.
+- **Deviation: the sample of part A.** `1.0-a` has 175 cases instead of 240.
+  Only 25 WiCE cases fit the stratum. The private cases and the pilot's sentences
+  are not on the machine that drew the sample; they follow as `1.0-b`. Of the 80
+  forge cases, 50 are borderline and 30 have a solution, so that the solutions
+  can be checked as well.
+- **Deviation: borderline cases.** This file did not say what happens to cases
+  the judges disagree on. They are published without a solution in a file of
+  their own, so that people can decide them. They are not part of the benchmark
+  until then.

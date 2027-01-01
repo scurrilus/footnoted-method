@@ -8,8 +8,8 @@ they disagree. The result shows three things:
 - how often the solutions that models set are wrong,
 - whether a model judge reaches the people's standard.
 
-**Status: no annotation yet.** The tools are ready. The people and the cases of
-the sample are still missing.
+**Status: sample drawn, no annotation yet.** [1.0-a.json](1.0-a.json) holds 175
+cases. The people are still missing.
 
 German instructions for annotators are in [anleitung.md](anleitung.md). The
 standard is in [guideline.md](../guideline.md).
@@ -41,19 +41,21 @@ the texts of the cases, so files ending in `.local.csv` are not committed.
 
 ## The sample for version 1.0
 
-240 cases, planned in [preregistration-1.0.md](../preregistration-1.0.md):
+Planned in [preregistration-1.0.md](../preregistration-1.0.md) with 240 cases.
+Drawn on 1 January 2027 with seed 1 as `1.0-a`, 175 cases:
 
-| Stratum | Cases | Why |
-|---|---|---|
-| natural cases of the forge, borderline ones first | 80 | the new core |
-| planted cases of the forge | 40 | check the solutions of generated cases |
-| open cases | 30 | no person has checked them yet |
-| WiCE, sound by its solution but objected to by our reader | 30 | is P2 on WiCE a false alarm rate? |
-| private cases | 30 | only annotators who may see them |
-| sentences of the pilot | 30 | the pilot's judge against people |
+| Stratum | Planned | Drawn | From |
+|---|---|---|---|
+| cases of the forge the judges disagreed on | 80, borderline first | 50 | `natural-*-borderline` |
+| natural cases of the forge with a solution | (in the 80) | 30 | `natural-*`, origin natural |
+| planted cases of the forge | 40 | 40 | `natural-*`, origin planted |
+| open cases | 30 | 30 | `open.jsonl` |
+| WiCE, sound by its solution but objected to by our reader | 30 | 25 | only 25 such cases exist |
+| private cases | 30 | 0 | not on this machine |
+| sentences of the pilot | 30 | 0 | not on this machine |
 
-The pilot's sentences are private and not in this repository. They are turned
-into a local case file before the sample is drawn.
+The maintainer adds the private cases and the pilot's sentences as a second
+sample, `1.0-b`, from local files. The sealed holdouts are never sampled.
 
 ## Files
 
