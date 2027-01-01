@@ -22,6 +22,14 @@ statuses:
   as words or converted units are allowed.
 - **judgement:** a script cannot decide. A person or a model has to read.
 
+`--fetch` opens every cited address, but only where the site's `robots.txt`
+lets programs in. It records each response with its date: the status, a
+redirect, a refusal by `robots.txt` or no response at all. The text output lists
+them under "Fetched"; `--json` gives them as `fetched`. A refusal or an error is
+a warning or a judgement, not a violation: FM-14 says that a refusal to a
+program does not prove that a person is refused. A redirect to another address
+is left for judgement (FM-09: was that the page that was read?).
+
 A passed check never means that a statement is true. FM-03, FM-04, FM-11 and
 FM-12 can only be checked by reading. What the script checks for each rule is
 in [checks.mjs](checks.mjs). It follows the "Check" section of each rule. For
