@@ -10,8 +10,12 @@ that really happened, models found more with the rules. Almost all of that
 advantage lies in borderline cases, so it is a hint and no proof.
 
 Harder collections now exist, made by the [forge](forge/README.md): 1,328 cases
-with a unanimous solution and 571 cases the judges disagreed on. No reader has
-been tested on them yet.
+with a unanimous solution and 571 cases the judges disagreed on. Three readers
+ran on their public part, with and without rules. With the rules, all three
+objected to more planted errors. On natural errors, only one of them objected to
+more. All three objected to more sound statements. See the
+[baseline](#baseline-on-the-public-cases). People have not checked the solutions
+yet, and the sealed part has not been read.
 
 ## What is measured
 
@@ -248,13 +252,17 @@ Natural errors (149 faulty, 586 sound statements):
 
 ### What comes next
 
-1. Learn from the errors and disputes, and propose sharper rules.
-2. Run readers of at least two providers on the public cases, with the present
-   rules. That is the baseline.
-3. Change the rules, run the same readers again, and compare case by case.
-4. Have people judge a sample, to see whether the judges' standard holds. See
-   [annotations/](annotations/README.md).
-5. Read the sealed part once, for the preregistered main analysis.
+Done on 1 January 2027: proposals drawn from the errors and disputes, the
+baseline with three readers, three of the proposals in the rules, and the same
+readers again. What is left:
+
+1. Have people judge the samples `1.0-a` (175 cases) and `1.0-b` (55 sound
+   statements that readers objected to only with rules). That shows whether the
+   judges' standard holds, and whether the rules or the solutions are right where
+   they differ. See [annotations/](annotations/README.md).
+2. Decide proposals 1 to 3 and the line between knowledge and a new claim from
+   what people decide.
+3. Read the sealed part once, for the preregistered main analysis.
 
 ## Results
 
@@ -416,12 +424,13 @@ fields.
 What has to happen before version 1.0, and what counts as success, is fixed in
 [preregistration-1.0.md](preregistration-1.0.md):
 
-- People judge a sample of 175 cases, drawn on 1 January 2027, see
-  [annotations/](annotations/README.md). That checks the solutions and the judges.
-  Private cases and the pilot's sentences are still to be added.
-- Readers of at least two providers, none of them a judge of the forge, are run
-  on the new files, with and without rules. The main analysis uses the sealed
-  part.
+- People judge two samples, drawn on 1 January 2027: `1.0-a` with 175 cases and
+  `1.0-b` with 55. See [annotations/](annotations/README.md). That checks the
+  solutions and the judges. Private cases and the pilot's sentences are still to
+  be added, as `1.0-c`. Nobody has annotated yet.
+- Readers of two providers, none of them a judge of the forge, have run on the
+  public part of the new files, with and without rules. The main analysis on the
+  sealed part has not run.
 - The private cases have to grow to at least 200 errors, and the new ones should
   not be selected by the provider whose models are tested.
 
