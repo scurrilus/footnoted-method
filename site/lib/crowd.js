@@ -10,9 +10,12 @@ const read = (path) => readFileSync(join(/*turbopackIgnore: true*/ ROOT, path), 
 const jsonl = (path) => read(path).trim().split('\n').map((l) => JSON.parse(l))
 
 export const MANIFEST = 'benchmark/annotations/1.0-b-crowd.json'
+// Contexts rebuilt from the live pages where wiki markup had leaked in (crowd.mjs contexts).
+const REBUILT = 'benchmark/annotations/1.0-b-crowd-contexts.json'
 
 export function crowdData() {
   const manifest = JSON.parse(read(MANIFEST))
+  const rebuilt = JSON.parse(read(REBUILT)).contexts
   const wanted = new Set(manifest.packages.flatMap((p) => [...p.cases, ...p.controls]))
   const files = new Set()
   for (const sample of [manifest.sample, manifest.controls]) for (const s of JSON.parse(read(sample)).strata) files.add(s.file)
@@ -21,7 +24,7 @@ export function crowdData() {
     // Only openly licensed forge files; the page never shows a local file.
     if (!/^benchmark\/cases\/natural-[a-z]+-1\.jsonl$/.test(file)) continue
     for (const c of jsonl(file)) {
-      if (wanted.has(c.id)) cases[c.id] = { id: c.id, title: c.title, context: cleanContext(c.context), passage: c.passage, statement: c.statement, url: c.url, license: c.license, lang: c.lang }
+      if (wanted.has(c.id)) cases[c.id] = { id: c.id, title: c.title, context: rebuilt[c.id]?.context ?? cleanContext(c.context), passage: c.passage, statement: c.statement, url: c.url, license: c.license, lang: c.lang }
     }
   }
   const missing = [...wanted].filter((id) => !cases[id])
