@@ -172,3 +172,20 @@ export function submitter(body, login) {
   }
   return login ?? ''
 }
+
+// Wiki markup that leaked into some forge contexts from HTML attributes, before
+// tool/quote.mjs read quoted attributes correctly.
+const LEAK = /"wt":|\{\{|\}\}|<ref|\\"|<\/span>/
+
+/**
+ * The context as the crowd page shows it. The case files stay as they are.
+ * Where markup leaked in, only the text after the end of the broken tag is
+ * kept; if nothing clean remains, no context is shown.
+ */
+export function cleanContext(context) {
+  const text = String(context ?? '')
+  if (!LEAK.test(text)) return text
+  const end = Math.max(text.lastIndexOf("'>"), text.lastIndexOf("'/>"))
+  const rest = end >= 0 ? text.slice(text.indexOf('>', end) + 1).trim() : ''
+  return rest.length >= 20 && !LEAK.test(rest) ? rest : ''
+}

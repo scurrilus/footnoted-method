@@ -69,3 +69,10 @@ test('the form builds the issue again from checked answers and names the browser
   assert.match(formIssue({ package: 'P01', participant: 'x', answers }, manifest).error, /participant/)
   assert.match(formIssue({ package: 'P01', participant: 'abcd1234-ef', answers: answers.slice(0, 2) }, manifest).error, /not every case/)
 })
+
+test('leaked wiki markup is cut from the context the crowd sees', async () => {
+  const { cleanContext } = await import('./crowd-lib.mjs')
+  assert.equal(cleanContext('The dam failed in 1928.'), 'The dam failed in 1928.')
+  assert.equal(cleanContext(`322.</ref>"}},"i":0}}]}'/> On proceeding to the spot, I found that nearly all the deaths had taken place nearby.`), 'On proceeding to the spot, I found that nearly all the deaths had taken place nearby.')
+  assert.equal(cleanContext('"suspected_cases":{"wt":"500 million (estimated){{sfn|Taubenberger}}"},"deaths":{"wt":"25-50'), '')
+})

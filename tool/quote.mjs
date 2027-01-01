@@ -81,15 +81,20 @@ const codePoint = (m, n) => {
   }
 }
 
+// The inside of a tag: an attribute value in quotes may contain ">", as the
+// JSON in Wikipedia's data-mw does ("<ref name=...>"). It must not end the tag.
+const ATTRS = `(?:[^>"']|"[^"]*"|'[^']*')*`
+
 /** The readable text of an HTML page. Enough for finding quotes, not a full parser. */
 export function htmlToText(html) {
   return String(html)
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/<(br|\/p|\/div|\/li|\/h\d|\/tr|\/blockquote)\b[^>]*>/gi, '\n')
+    .replace(new RegExp(`<(?:br|/p|/div|/li|/h\\d|/tr|/blockquote)\\b${ATTRS}>`, 'gi'), '\n')
     // Inline tags sit inside words ("H<sub>2</sub>O"), other tags between them.
-    .replace(new RegExp(`</?(?:${INLINE})\\b[^>]*>`, 'gi'), '')
-    .replace(/<[^>]+>/g, ' ')
+    .replace(new RegExp(`</?(?:${INLINE})\\b${ATTRS}>`, 'gi'), '')
+    // Only a "<" that starts a tag name; a stray "<" in text is left alone.
+    .replace(new RegExp(`</?[A-Za-z!]${ATTRS}>`, 'g'), ' ')
     .replace(/&#(\d+);/g, (m, n) => codePoint(m, Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (m, n) => codePoint(m, parseInt(n, 16)))
     .replace(/&(\w+);/g, (m, name) => ENTITIES[name] ?? m)

@@ -183,6 +183,14 @@ will be drawn from what they decide.
 
 ### What this run does not show
 
+- **Clean text in every case.** In 75 of 1,315 Wikipedia cases (39 public, 27 borderline, 9 sealed), the context
+  before the passage contains wiki markup, such as `{{efn|…}}` or `"wt":`; in 2
+  borderline or sealed cases, so does the passage. The markup leaked from HTML
+  attributes while the pages were turned into text. Readers and judges saw it.
+  The cause is fixed in `tool/quote.mjs` for later runs. The case files stay as
+  they are, because results and the holdout hashes depend on them. The crowd
+  page shows these contexts cleaned, or not at all.
+
 - **Whether the rules help.** The run built a harder test. It did not improve
   the method. For the first readers on these cases, see the baseline below.
 - **Whether the solutions are right.** Models set every solution. People have not
