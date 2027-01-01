@@ -69,17 +69,43 @@ downloads a fixed sample.
 Statements are in German, passages in several languages. The passages are other
 people's text, so only the results are published here.
 
-**Cases made by the forge** (1,328 cases, 1 January 2027): claude-sonnet-5-6 and
-gpt-5.4-mini wrote 130 texts on 45 topics, in English and German, from stored
-pages of U.S. government sites, Wikipedia, the European Commission and Destatis.
-Every sentence with its quote became a candidate, 1,369 in all. gpt-5.6-terra,
-claude-opus-5-6 and claude-haiku-5-5 judged each one blind, with the
-[guideline](guideline.md). Only unanimous verdicts decide a case. A generator
-then wrote two subtle variants of each sound statement. Variants that every judge
-saw as errors and that gpt-5.6-luna, reading without rules, accepted were kept as
-planted errors. 30 % of each collection is sealed: it is committed encrypted
-(`*-holdout.sealed.json`) next to the hash of its plain text. It is read once,
-for the main analysis before version 1.0, and published unencrypted after that.
+**Cases made by the forge** (1,328 cases and 571 without a solution): see
+[Harder cases](#harder-cases-made-by-the-forge) below.
+
+**A case must show who or what it is about.** If the passage says "he" or "it"
+and the excerpt does not name the person or thing, a note next to the case does.
+The note explains the reference and is not evidence. Without it, a reader objects
+to the excerpt and not to the statement.
+
+## Harder cases, made by the forge
+
+The open cases are too easy to show whether the rules help. Their errors were
+written on purpose, and errors that happen while writing are probably harder to
+spot. The real errors of the archive are private. So on 31 December 2026 and 1
+January 2027, a new set of cases was made with the [forge](forge/README.md).
+
+### How the cases were made
+
+1. **Sources that may be published.** 102 pages of U.S. government sites,
+   Wikipedia in English and German, the European Commission and Destatis were
+   stored.
+2. **Texts written by models.** claude-sonnet-5-6 and gpt-5.4-mini answered 65
+   questions on 45 topics, one text each, 130 texts in all. Every sentence had to
+   quote the page it relies on.
+3. **One candidate per sentence.** Each sentence with its quote became a
+   candidate case: 1,369 in all.
+4. **Three judges, blind.** gpt-5.6-terra, claude-opus-5-6 and claude-haiku-5-5
+   judged every candidate with the [guideline](guideline.md). They saw only what
+   a reader sees. A case got a solution only if all three agreed. The 294 cases
+   they disagreed on went into files for people.
+5. **Planted errors.** A model wrote two subtle variants of each sound
+   statement. 1,292 variants were errors by every judge. A reader without rules,
+   gpt-5.6-luna, accepted 253 of them. Only those 253 were kept, because the
+   others are too easy.
+6. **A sealed part.** 30 % of each collection is sealed. It is committed
+   encrypted, next to a hash of its plain text, before any reader is tested on
+   it. It is read once, for the main analysis before version 1.0, and then
+   published, so that anyone can check it against the hash.
 
 | File | License | Public cases | Errors, natural | Errors, planted | Sound | Sealed | Borderline |
 |---|---|---|---|---|---|---|---|
@@ -87,32 +113,50 @@ for the main analysis before version 1.0, and published unencrypted after that.
 | `natural-wiki-1` | CC BY-SA 4.0 | 635 | 111 | 112 | 412 | 284 | 396 |
 | `natural-ccby-1` | CC BY 4.0, dl-de/by-2-0 | 86 | 8 | 19 | 59 | 35 | 54 |
 
-- **Natural errors are rare and mostly additions.** Of 1,369 sentences, 232 were
-  objected to by all three judges (17 %). In 181 of them, a detail was added that
-  the quote does not give. This matches the pilot, where 12.8 % of sentences were
-  objected to.
-- **Both writers made such errors:** claude-sonnet-5-6 in 140 of its 720
-  sentences, gpt-5.4-mini in 92 of 649. This compares two models on one run of
-  texts each, not the two providers.
-- **The judges disagreed on 294 of the 1,369 sentences** (21 %). Pairs of judges
-  made the same decision in 1,181 to 1,199 cases. gpt-5.6-terra objected most
-  often (418), claude-opus-5-6 least (332).
-- **Planted errors were easy for the screening reader.** Of 1,292 variants that
-  every judge saw as errors, gpt-5.6-luna without rules accepted 253 (20 %). Only
-  those are in the files.
-- The files with `-borderline` hold the cases the judges disagreed on, without a
-  solution. People decide them, see [annotations/](annotations/README.md).
+The run cost 34.76 US dollars, and a trial before it 2.70.
 
-Limits: every solution was set by models, and people have not checked any of
-them yet. The screening reader chose the planted errors, so results on them
-favour readers that differ from it; gpt-5.6-luna is never tested on them. The
-judges are not tested as readers on any of these files. Costs were 34.76 US
-dollars for the run and 2.70 for a trial before it.
+### What the run found
 
-**A case must show who or what it is about.** If the passage says "he" or "it"
-and the excerpt does not name the person or thing, a note next to the case does.
-The note explains the reference and is not evidence. Without it, a reader objects
-to the excerpt and not to the statement.
+- **About one sentence in six says more than its quote.** All three judges
+  objected to 232 of 1,369 sentences (17 %). In the pilot, 12.8 % of sentences
+  were objected to. claude-sonnet-5-6 wrote 140 such sentences of 720,
+  gpt-5.4-mini 92 of 649.
+- **Most of these errors add something.** The judges named an added detail as
+  the main problem in 181 of the 232. Counted with word lists, and so only
+  roughly, errors contain far more often than sound sentences:
+  - a number or year that is not in the quote (13 % against 3 %),
+  - a detail taken from the text around the quote (14 % against 4 %),
+  - a rank such as "largest" or "first" (12 % against 2 %),
+  - a cause or purpose (12 % against 5 %),
+  - a remark about the evidence, such as "commonly cited" or "an estimate"
+    (10 % against 2 %),
+  - a small word about time, such as "later", "still" or "already" (12 % against
+    6 %).
+- **The standard is not sharp in one case in five.** The judges disagreed on 294
+  sentences (21 %). gpt-5.6-terra was the only one to object in 74 of them,
+  claude-opus-5-6 the only one to accept in 59. Many disputes are about small
+  additions that many readers would call knowledge: that Saint-Pierre is an
+  island, or that a layer of rock marks the end of the Cretaceous.
+- **Planted errors are mostly easy.** A reader without rules found 80 % of them.
+
+### What this run does not show
+
+- **Whether the rules help.** No reader has been tested on these cases yet. The
+  run built a harder test; it did not improve the method.
+- **Whether the solutions are right.** Models set every solution. People have not
+  checked one yet. Until they do, models judge models.
+- **How two providers compare.** Each writer wrote one text per question. The
+  difference between them is about one run of two models.
+
+### What comes next
+
+1. Learn from the errors and disputes, and propose sharper rules.
+2. Run readers of at least two providers on the public cases, with the present
+   rules. That is the baseline.
+3. Change the rules, run the same readers again, and compare case by case.
+4. Have people judge a sample, to see whether the judges' standard holds. See
+   [annotations/](annotations/README.md).
+5. Read the sealed part once, for the preregistered main analysis.
 
 ## Results
 
