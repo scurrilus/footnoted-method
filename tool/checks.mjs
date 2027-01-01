@@ -69,7 +69,7 @@ export function check(result, { pages = new Map(), notes = [] } = {}) {
   const sourceById = new Map(sources.map((s) => [s.id, s]))
   const lang = result.lang ?? 'en'
   const withClaim = sentences.filter((s) => s.kind !== 'no-claim')
-  for (const n of notes) add(n.rule, 'warning', n.where, n.message)
+  for (const n of notes) add(n.rule, n.status ?? 'warning', n.where, n.message)
 
   // Format: what every other check relies on.
   const seenIds = new Set()

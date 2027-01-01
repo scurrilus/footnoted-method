@@ -183,3 +183,40 @@ test('the language of a quote is guessed from its words, or left open', () => {
   assert.equal(guessLang('Die Schulden der Stadt sind gestiegen.'), 'de')
   assert.equal(guessLang('Just Transition Fund (JTF) €10.9 billion'), null)
 })
+
+test('--fetch respects robots.txt and records every response with its date', async () => {
+  const { createServer } = await import('node:http')
+  const { execFile } = await import('node:child_process')
+  const server = createServer((req, res) => {
+    if (req.url === '/robots.txt') return res.end('User-agent: *\nDisallow: /private\n')
+    if (req.url === '/ok') return res.end('<p>Traffic fell by 57 % on the first bridge.</p>')
+    if (req.url === '/moved') return res.writeHead(302, { location: '/ok' }).end()
+    res.statusCode = 403
+    res.end()
+  })
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  const base = `http://127.0.0.1:${server.address().port}`
+  const dir = mkdtempSync(join(tmpdir(), 'fm-fetch-'))
+  const file = join(dir, 'text.md')
+  const source = (id, path) => `- ${id} | title=T | publisher=P${id} | url=${base}${path} | accessed=2027-01-01 | reader_access=open`
+  writeFileSync(file, `---\ntitle: t\nlang: en\naccess_setting: open\nlevel: no result\n---\n\nTraffic fell by 57 %.[^1] {#s1}\n\n## Sources\n\n${[source('a', '/ok'), source('b', '/private/x'), source('c', '/gone'), source('d', '/moved')].join('\n')}\n\n[^1]: a | "Traffic fell by 57 % on the first bridge."\n`)
+  try {
+    const out = await new Promise((resolve) =>
+      execFile('node', [here('./cli.mjs'), 'check', file, '--fetch', '--json'], { encoding: 'utf8' }, (err, stdout) => resolve(stdout)),
+    )
+    const { fetched, findings } = JSON.parse(out)
+    const by = Object.fromEntries(fetched.map((r) => [r.source, r]))
+    assert.equal(by.a.status, 200)
+    assert.match(by.a.date, /^\d{4}-\d{2}-\d{2}$/)
+    assert.equal(by.b.refused, 'robots', 'a path that robots.txt refuses is not fetched')
+    assert.equal(by.c.status, 403)
+    assert.equal(by.d.final_url, `${base}/ok`)
+    const of = (rule, status) => findings.filter((f) => f.rule === rule && f.status === status).map((f) => f.where)
+    assert.deepEqual(of('FM-14', 'judgement'), ['b'])
+    assert.deepEqual(of('FM-14', 'warning'), ['c'])
+    assert.deepEqual(of('FM-09', 'judgement'), ['d'])
+    assert.ok(!findings.some((f) => f.rule === 'FM-02' && f.status === 'violation'), 'the fetched page is used for the quote check')
+  } finally {
+    server.close()
+  }
+})

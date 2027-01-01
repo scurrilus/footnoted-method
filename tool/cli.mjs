@@ -13,6 +13,7 @@ import { batches, instructions, parseAnswer, visible } from '../benchmark/lib.mj
 import { callCommand, pool, unwrap } from '../benchmark/command.mjs'
 import { JUDGEMENT_ONLY, RULES, check, checkSummary } from './checks.mjs'
 import { parse } from './markdown.mjs'
+import { fetchNotes, fetchPage } from './fetch.mjs'
 import { contextBefore, htmlToText } from './quote.mjs'
 
 const { values: o, positionals } = parseArgs({
@@ -46,9 +47,14 @@ function load(path) {
   return parse(text)
 }
 
-/** Page texts for the quote check: stored snapshots, and with --fetch the pages themselves. */
+/**
+ * Page texts for the quote check: stored snapshots, and with --fetch the pages
+ * themselves. Every fetch is recorded in `fetched`, with its date and response.
+ */
+const fetched = []
 async function pages(result, base) {
   const out = new Map()
+  const robots = new Map()
   for (const s of result.sources ?? []) {
     if (s.snapshot) {
       const path = resolve(base, s.snapshot)
@@ -60,13 +66,9 @@ async function pages(result, base) {
       console.error(`${s.id}: snapshot ${s.snapshot} not found`)
     }
     if (o.fetch && s.url) {
-      try {
-        const res = await fetch(s.url, { headers: { 'user-agent': 'footnoted-check (+https://method.footnoted.net)' }, signal: AbortSignal.timeout(20000) })
-        if (res.ok) out.set(s.id, htmlToText(await res.text()))
-        else console.error(`${s.id}: ${s.url} answered ${res.status}`)
-      } catch (e) {
-        console.error(`${s.id}: ${s.url} could not be fetched (${e.message})`)
-      }
+      const { text, ...r } = await fetchPage(s.url, { robots })
+      fetched.push({ source: s.id, ...r })
+      if (text !== undefined) out.set(s.id, text)
     }
   }
   return out
@@ -87,11 +89,13 @@ if (cmd === 'convert') {
     else process.stdout.write(json)
   }
 } else if (cmd === 'check') {
-  const findings = check(result, { pages: await pages(result, dirname(resolve(file))), notes: warnings })
+  const page = await pages(result, dirname(resolve(file)))
+  const notes = [...warnings, ...fetched.flatMap((r) => fetchNotes(r.source, r))]
+  const findings = check(result, { pages: page, notes })
   const count = (status) => findings.filter((f) => f.status === status).length
   const summary = checkSummary(result)
   if (o.json) {
-    console.log(JSON.stringify({ file, findings, summary }, null, 2))
+    console.log(JSON.stringify({ file, findings, summary, ...(o.fetch ? { fetched } : {}) }, null, 2))
   } else {
     console.log(`${file}: ${count('violation')} violations, ${count('warning')} warnings, ${count('judgement')} need judgement\n`)
     for (const status of ['violation', 'warning', 'judgement']) {
@@ -102,6 +106,10 @@ if (cmd === 'convert') {
     console.log(`\nNo machine-visible violation: ${machine.filter((r) => !flagged.has(r)).join(', ') || 'none'}`)
     console.log(`Only judgement can check: ${Object.keys(JUDGEMENT_ONLY).join(', ')}`)
     console.log(`Second check by: ${summary.checkers.join(', ') || 'nobody'}. Sentences changed: ${summary.changed}, removed: ${summary.removed}`)
+    if (fetched.length) {
+      console.log('\nFetched (FM-14):')
+      for (const r of fetched) console.log(`${r.source} ${r.date} ${r.refused ? 'refused by robots.txt' : r.error ? `no response: ${r.error}` : r.status} ${r.url}${r.final_url && r.final_url !== r.url ? ` -> ${r.final_url}` : ''}`)
+    }
     console.log('A passed machine check never means that a statement is true.')
   }
   process.exitCode = count('violation') > 0 ? 1 : 0

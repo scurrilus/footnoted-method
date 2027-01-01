@@ -21,29 +21,8 @@ export function allowed(url, allow) {
   return allow.hosts.find((h) => host === h.host || host.endsWith(`.${h.host}`)) ?? null
 }
 
-/** Whether robots.txt lets any program fetch a path. Reads only the group for "*". */
-export function robotsAllow(robots, path) {
-  let applies = false
-  let inGroup = false
-  const rules = []
-  for (const raw of String(robots).split('\n')) {
-    const line = raw.replace(/#.*/, '').trim()
-    const m = /^([a-z-]+)\s*:\s*(.*)$/i.exec(line)
-    if (!m) continue
-    const key = m[1].toLowerCase()
-    if (key === 'user-agent') {
-      if (!inGroup) applies = false
-      inGroup = true
-      if (m[2].trim() === '*') applies = true
-      continue
-    }
-    inGroup = false
-    if (applies && (key === 'disallow' || key === 'allow') && m[2]) rules.push({ allow: key === 'allow', prefix: m[2].trim() })
-  }
-  // The longest matching rule wins, as in RFC 9309.
-  const match = rules.filter((r) => path.startsWith(r.prefix.replace(/\*$/, ''))).sort((a, b) => b.prefix.length - a.prefix.length)[0]
-  return match ? match.allow : true
-}
+// Shared with the tool, so that both read robots.txt the same way.
+export { robotsAllow } from '../../tool/fetch.mjs'
 
 export const pageTitle = (html) => htmlToText(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '').replace(/\s+/g, ' ').trim()
 
