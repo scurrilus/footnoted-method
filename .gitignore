@@ -12,3 +12,4 @@ benchmark/forge/work/
 *.local.csv
 # Written by Next.js when its packages are installed, not part of this project
 site/AGENTS.md
+benchmark/pilot2/work/

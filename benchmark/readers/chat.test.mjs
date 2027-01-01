@@ -60,6 +60,15 @@ test('prints the answer, tokens and cost in the format run.mjs reads', async () 
   assert.equal(seen[0].body.messages[1].content, 'the task')
 })
 
+test('--max-tokens limits the output, and without it no limit is sent', async () => {
+  replies = [answer('x', {}), answer('x', {})]
+  seen = []
+  await read(['--model', 'm', '--max-tokens', '4000'])
+  await read(['--model', 'm'])
+  assert.equal(seen[0].body.max_completion_tokens, 4000)
+  assert.equal('max_completion_tokens' in seen[1].body, false)
+})
+
 test('the cost is null without prices', async () => {
   replies = [answer('x', { prompt_tokens: 10, completion_tokens: 2 })]
   const r = await read(['--model', 'm'])

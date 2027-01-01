@@ -11,8 +11,8 @@ export const readJsonl = (path) =>
   readFileSync(path, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line))
 
 /** The "Rule" section of each tested rule, taken from method/ so that changing a rule changes the test. */
-export function ruleText() {
-  return RULES.map((id) => {
+export function ruleText(ids = RULES) {
+  return ids.map((id) => {
     const text = readFileSync(`${ROOT}/method/${id}.md`, 'utf8')
     const title = /^# (.+)$/m.exec(text)[1]
     const rule = /^## Rule\n([\s\S]*?)(?=^## )/m.exec(text)[1].trim()

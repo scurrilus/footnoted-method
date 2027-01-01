@@ -231,3 +231,19 @@ to only with rules. It was drawn after the baseline, to see whether the rules or
 the solutions are right there. It is not random and is reported apart from
 `1.0-a`. The private cases and the pilot's sentences, planned as `1.0-b`, become
 `1.0-c`.
+
+**1 January 2027, part C, the scripts.** The scripts for arms S, F and FX, the
+judge and the analysis are in [pilot2/](pilot2/README.md). No model has run them.
+They settle points this file left open:
+
+- In S, the writer may take another quote from the same pages when it corrects a
+  sentence. In F and FX, the quote stays, because the checker sees no other page.
+- A text takes at most three check calls: a check, and a check after each of at
+  most two corrections. A sentence the checker does not answer stays and is
+  counted as unchecked.
+- The judge sees all stored pages of a topic. Each sentence is judged once by its
+  wording, whatever arm it comes from. Each version of a text is shown under a
+  hash, and the judge decides whether its covered sentences answer the question.
+- Only texts that every arm has are scored.
+- The limit on output tokens is set in the commands and written into the pull
+  request.
