@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { loadSample } from './annotate-lib.mjs'
-import { alphaNominal, buildPackages, majority, parseSubmission, usable } from './crowd-lib.mjs'
+import { alphaNominal, buildPackages, majority, parseSubmission, submitter, usable } from './crowd-lib.mjs'
 import { interval, readJsonl } from './lib.mjs'
 
 const { values: o, positionals } = parseArgs({
@@ -61,7 +61,7 @@ if (step === 'packages') {
       console.error(`#${issue.number}: ${s.error}`)
       continue
     }
-    for (const a of s.answers) rows.push({ issue: issue.number, author: issue.author?.login ?? '', created: issue.createdAt, package: s.package, ...a })
+    for (const a of s.answers) rows.push({ issue: issue.number, author: submitter(issue.body, issue.author?.login), created: issue.createdAt, package: s.package, ...a })
   }
   const out = o.manifest.replace(/\.json$/, '.jsonl')
   writeFileSync(out, rows.map((r) => JSON.stringify(r)).join('\n') + (rows.length ? '\n' : ''))

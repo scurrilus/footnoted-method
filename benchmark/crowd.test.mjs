@@ -54,3 +54,18 @@ test('agreement, majority and which submissions count', () => {
     ['x', '2027-01-03', 'median time per case under 5 seconds'],
   ])
 })
+
+test('the form builds the issue again from checked answers and names the browser, not the account', async () => {
+  const { formIssue, submitter } = await import('./crowd-lib.mjs')
+  const manifest = { name: 'test-crowd', packages: [{ id: 'P01', cases: ['a', 'b'], controls: ['k'] }] }
+  const answers = [{ id: 'a', v: 'fully', s: 20 }, { id: 'b', v: 'partly', r: 'see ```json {"x":1}``` @someone', s: 30, extra: 'dropped' }, { id: 'k', v: 'not', s: 99999 }]
+  const out = formIssue({ package: 'P01', participant: 'abcd1234-ef', answers }, manifest)
+  assert.equal(out.title, '[test-crowd] package P01')
+  assert.ok(!out.body.slice(out.body.indexOf('```json') + 7, out.body.lastIndexOf('```')).includes('`'), 'no backtick inside the block')
+  const s = parseSubmission(out.body, manifest)
+  assert.deepEqual(s.answers.map((a) => [a.id, a.verdict, a.seconds]), [['a', 'fully', 20], ['b', 'partly', 30], ['k', 'not', 3600]])
+  assert.equal(submitter(out.body, 'footnoted-bot'), 'form:abcd1234-ef')
+  assert.equal(submitter('```json\n{"form":"crowd-1"}\n```', 'alice'), 'alice')
+  assert.match(formIssue({ package: 'P01', participant: 'x', answers }, manifest).error, /participant/)
+  assert.match(formIssue({ package: 'P01', participant: 'abcd1234-ef', answers: answers.slice(0, 2) }, manifest).error, /not every case/)
+})
