@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import { check, independentGroups } from './checks.mjs'
+import { validate } from './schema.mjs'
 import { parse, splitSentences } from './markdown.mjs'
 import { guessLang, missingNumbers, numbers, readings } from './numbers.mjs'
 import { contextBefore, findQuote, htmlToText } from './quote.mjs'
@@ -155,27 +156,31 @@ test('review records a finding for every unchecked sentence and nothing else', (
 })
 
 /** Enough of JSON Schema for this schema: type, required, properties, items, enum, const, pattern, $ref. */
-function validate(schema, value, root = schema, path = '$') {
-  if (schema.$ref) return validate(root.$defs[schema.$ref.split('/').pop()], value, root, path)
-  const errors = []
-  const type = Array.isArray(value) ? 'array' : Number.isInteger(value) ? 'integer' : typeof value
-  if (schema.type && schema.type !== type && !(schema.type === 'number' && type === 'integer')) return [`${path}: ${type} instead of ${schema.type}`]
-  if (schema.const !== undefined && value !== schema.const) errors.push(`${path}: not ${schema.const}`)
-  if (schema.enum && !schema.enum.includes(value)) errors.push(`${path}: "${value}" not allowed`)
-  if (schema.pattern && !new RegExp(schema.pattern).test(value)) errors.push(`${path}: does not match ${schema.pattern}`)
-  for (const key of schema.required ?? []) if (value?.[key] === undefined) errors.push(`${path}: ${key} missing`)
-  for (const [key, sub] of Object.entries(schema.properties ?? {})) {
-    if (value?.[key] !== undefined) errors.push(...validate(sub, value[key], root, `${path}.${key}`))
-  }
-  if (schema.items && Array.isArray(value)) value.forEach((v, i) => errors.push(...validate(schema.items, v, root, `${path}[${i}]`)))
-  return errors
-}
-
 test('convert writes what the schema describes', () => {
   const schema = JSON.parse(readFileSync(here('../schema/result.schema.json'), 'utf8'))
   const { result } = parse(readFileSync(here('./examples/bridges.md'), 'utf8'))
   assert.deepEqual(validate(schema, result), [])
   assert.ok(validate(schema, { ...result, sources: [{ id: 'x' }] }).length > 0)
+})
+
+test('check compares the input with the format and names typos', () => {
+  const schema = JSON.parse(readFileSync(here('../schema/result.schema.json'), 'utf8'))
+  const { result } = parse(readFileSync(here('./examples/bridges.md'), 'utf8'))
+  const format = (r) => check(r, { schema }).filter((f) => f.rule === 'format').map((f) => [f.status, f.where])
+  assert.deepEqual(format(result), [], 'the example follows the format')
+  const broken = structuredClone(result)
+  broken.sources[0].reader_acess = 'open'
+  broken.level = 'proven'
+  broken.checks[0].round = 0
+  delete broken.sentences[0].kind
+  assert.deepEqual(format(broken).sort(), [
+    ['violation', '$.checks[0].round'],
+    ['violation', '$.sentences[0].kind'],
+    ['warning', '$.sources[0].reader_acess'],
+  ])
+  assert.ok(check(broken, { schema }).some((f) => f.rule === 'FM-05' && f.message.includes('proven')), 'FM-05 reports the unknown level, the format does not repeat it')
+  delete broken.sources[0].reader_access
+  assert.equal(format(broken).filter(([, w]) => w === '$.sources[0].reader_access').length, 0, 'FM-14 reports the missing route already')
 })
 
 test('the language of a quote is guessed from its words, or left open', () => {
