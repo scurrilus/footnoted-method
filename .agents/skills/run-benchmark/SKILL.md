@@ -67,8 +67,10 @@ node benchmark/run.mjs --model LABEL --out PATH.json --command 'COMMAND' [--limi
   it.
 - The forge's files `natural-gov-1`, `natural-wiki-1` and `natural-ccby-1` run
   with `--cases benchmark/cases/FILE.jsonl`. Their `-borderline` files have no
-  solution and cannot be scored. The sealed `*-holdout.local.jsonl` files are
-  read only for the preregistered main analysis. Never test gpt-5.6-terra,
+  solution and cannot be scored. The sealed holdouts are read only for the
+  preregistered main analysis, and only when the maintainer asks for it.
+  `node benchmark/seal.mjs unseal benchmark/cases/NAME` restores
+  `NAME-holdout.local.jsonl` from the encrypted file, with the maintainer's key. Never test gpt-5.6-terra,
   claude-opus-5-6 or claude-haiku-5-5 on them (they were the judges), and never
   gpt-5.6-luna on planted cases (it screened them).
 - For WiCE, run `node benchmark/wice.mjs` once, then add

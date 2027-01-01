@@ -203,6 +203,13 @@ left open, and two deviations. None of them changes a criterion.
   are not on the machine that drew the sample; they follow as `1.0-b`. Of the 80
   forge cases, 50 are borderline and 30 have a solution, so that the solutions
   can be checked as well.
+- **Publication of the holdouts.** Added on 1 January 2027, before any reader
+  was tested. The sealed files are committed encrypted
+  (`*-holdout.sealed.json`, AES-256-GCM, see `benchmark/seal.mjs`); only the
+  maintainer holds the key. They are read once, for the main analysis of part B.
+  After that analysis and before version 1.0 is released, they are published
+  unencrypted, so that anyone can check them against the hashes committed on
+  1 January 2027 and repeat the analysis. The next version gets a new holdout.
 - **Deviation: borderline cases.** This file did not say what happens to cases
   the judges disagree on. They are published without a solution in a file of
   their own, so that people can decide them. They are not part of the benchmark

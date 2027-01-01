@@ -39,6 +39,8 @@ node $F panel   --judge ... --in benchmark/forge/work/planted.jsonl --out benchm
 node $F triage  --in benchmark/forge/work/planted.judged.jsonl
 node $F screen  --command 'READER WITHOUT RULES' --label 'MODEL EFFORT'
 node $F freeze  --name natural-1 --family us-gov
+# commit NAME-holdout.sha256, then:
+node benchmark/seal.mjs seal benchmark/cases/natural-1
 node $F status
 ```
 
@@ -52,7 +54,7 @@ node $F status
 | `triage` | Unanimous verdicts decide. Everything else goes into `*.borderline.jsonl`, for people. So does every case whose subject a judge found unclear. |
 | `plant` | A generator writes subtle variants of sound statements, with the shifts of FM-03. |
 | `screen` | A reader without rules judges the variants that every judge saw as errors. Only the variants it accepts are kept. |
-| `freeze` | Writes `benchmark/cases/NAME.jsonl`, a sealed `NAME-holdout.local.jsonl` (30 % of the cases, not committed) and the hash of the sealed file. It never overwrites a file. |
+| `freeze` | Writes `benchmark/cases/NAME.jsonl`, a sealed `NAME-holdout.local.jsonl` (30 % of the cases, not committed), the hash of the sealed file and `NAME-borderline.jsonl`. It never overwrites a file. `seal.mjs` then encrypts the holdout, so that it can be committed as `NAME-holdout.sealed.json`. |
 
 ## Runs
 

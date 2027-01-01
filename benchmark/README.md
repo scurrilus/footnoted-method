@@ -77,7 +77,9 @@ claude-opus-5-6 and claude-haiku-5-5 judged each one blind, with the
 [guideline](guideline.md). Only unanimous verdicts decide a case. A generator
 then wrote two subtle variants of each sound statement. Variants that every judge
 saw as errors and that gpt-5.6-luna, reading without rules, accepted were kept as
-planted errors. 30 % of each collection is sealed; only its hash is committed.
+planted errors. 30 % of each collection is sealed: it is committed encrypted
+(`*-holdout.sealed.json`) next to the hash of its plain text. It is read once,
+for the main analysis before version 1.0, and published unencrypted after that.
 
 | File | License | Public cases | Errors, natural | Errors, planted | Sound | Sealed | Borderline |
 |---|---|---|---|---|---|---|---|
