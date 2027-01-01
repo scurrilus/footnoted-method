@@ -1,0 +1,115 @@
+{
+ "created": "2027-01-01",
+ "seed": 1,
+ "strata": [
+  {
+   "file": "benchmark/cases/natural-ccby-1.jsonl",
+   "filter": "objected-sound-only=benchmark/results/0.2-natural-ccby-1-sonnet-5-6.json,benchmark/results/0.2-natural-ccby-1-sonnet-5-6-no-rules.json",
+   "fingerprint": "804354af9167",
+   "count": 2,
+   "errors_by_solution": 0,
+   "ids": [
+    "F-e78fa2b3",
+    "F-4f622885"
+   ]
+  },
+  {
+   "file": "benchmark/cases/natural-ccby-1.jsonl",
+   "filter": "objected-sound-only=benchmark/results/0.2-natural-ccby-1-gpt-5.5.json,benchmark/results/0.2-natural-ccby-1-gpt-5.5-no-rules.json",
+   "fingerprint": "804354af9167",
+   "count": 3,
+   "errors_by_solution": 0,
+   "ids": [
+    "F-f731e5a7",
+    "F-dc580c1b",
+    "F-bfe6c14d"
+   ]
+  },
+  {
+   "file": "benchmark/cases/natural-gov-1.jsonl",
+   "filter": "objected-sound-only=benchmark/results/0.2-natural-gov-1-sonnet-5-6.json,benchmark/results/0.2-natural-gov-1-sonnet-5-6-no-rules.json",
+   "fingerprint": "417c4aea0e7d",
+   "count": 5,
+   "errors_by_solution": 0,
+   "ids": [
+    "F-1d153ccc",
+    "F-3257c708",
+    "F-c5558ddb",
+    "F-005582b8",
+    "F-70c0962d"
+   ]
+  },
+  {
+   "file": "benchmark/cases/natural-gov-1.jsonl",
+   "filter": "objected-sound-only=benchmark/results/0.2-natural-gov-1-gpt-5.5.json,benchmark/results/0.2-natural-gov-1-gpt-5.5-no-rules.json",
+   "fingerprint": "417c4aea0e7d",
+   "count": 10,
+   "errors_by_solution": 0,
+   "ids": [
+    "F-cc36dca9",
+    "F-a86a7d7c",
+    "F-4dd795b8",
+    "F-d230b89a",
+    "F-89d7b729",
+    "F-c3a9654e",
+    "F-f30c7c83",
+    "F-8ce17809",
+    "F-50955584",
+    "F-a52d38ff"
+   ]
+  },
+  {
+   "file": "benchmark/cases/natural-wiki-1.jsonl",
+   "filter": "objected-sound-only=benchmark/results/0.2-natural-wiki-1-sonnet-5-6.json,benchmark/results/0.2-natural-wiki-1-sonnet-5-6-no-rules.json",
+   "fingerprint": "8cca050554d8",
+   "count": 14,
+   "errors_by_solution": 0,
+   "ids": [
+    "F-bde6a3e5",
+    "F-d5c14a0e",
+    "F-1a29d324",
+    "F-281fc53d",
+    "F-3387ba6e",
+    "F-595db44c",
+    "F-8d59eddc",
+    "F-4c294d4d",
+    "F-6908c351",
+    "F-7db87c49",
+    "F-2bafac17",
+    "F-7b16f0f2",
+    "F-97882946",
+    "F-bb71d180"
+   ]
+  },
+  {
+   "file": "benchmark/cases/natural-wiki-1.jsonl",
+   "filter": "objected-sound-only=benchmark/results/0.2-natural-wiki-1-gpt-5.5.json,benchmark/results/0.2-natural-wiki-1-gpt-5.5-no-rules.json",
+   "fingerprint": "8cca050554d8",
+   "count": 21,
+   "errors_by_solution": 0,
+   "ids": [
+    "F-1657be9d",
+    "F-ca2efd2c",
+    "F-c292f4ce",
+    "F-62ece32c",
+    "F-0b4296f5",
+    "F-d72fb2c6",
+    "F-20c8f208",
+    "F-cabc270e",
+    "F-dce4b87f",
+    "F-035d2c8e",
+    "F-8c7c783a",
+    "F-86ef6fd1",
+    "F-63b6f282",
+    "F-c2e27511",
+    "F-1f23bc0d",
+    "F-ce3d2723",
+    "F-2c86e235",
+    "F-9316ed2a",
+    "F-ca5ab271",
+    "F-23328e52",
+    "F-b2a0f423"
+   ]
+  }
+ ]
+}

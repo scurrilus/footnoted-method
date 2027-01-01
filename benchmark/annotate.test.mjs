@@ -35,6 +35,24 @@ test('kappa, the people\'s verdict and the comparison with it', () => {
   assert.equal(latest([{ id: 'x', verdict: 'fully' }, { id: 'x', verdict: 'not' }, { id: 'x', verdict: 'bad' }]).get('x').verdict, 'not')
 })
 
+test('objected-sound-only keeps sound cases that only the first run objected to', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fm-only-'))
+  const run = (name, verdicts) => {
+    const path = join(dir, name)
+    writeFileSync(path, JSON.stringify({ answers: Object.entries(verdicts).map(([id, verdict]) => ({ id, verdict })) }))
+    return path
+  }
+  const a = run('a.json', { s1: 'partly', s2: 'not', s3: 'fully', e1: 'not' })
+  const b = run('b.json', { s1: 'fully', s2: 'partly', s3: 'fully', e1: 'fully' })
+  const set = [
+    { id: 's1', supported: true },
+    { id: 's2', supported: true },
+    { id: 's3', supported: true },
+    { id: 'e1', supported: false },
+  ]
+  assert.deepEqual(selectCases(set, `objected-sound-only=${a},${b}`).map((c) => c.id), ['s1'])
+})
+
 test('a sample is drawn the same way every time', () => {
   const cases = readJsonl(here('./cases/open.jsonl'))
   const errors = selectCases(cases, 'errors')

@@ -13,10 +13,18 @@ export function selectCases(cases, filter = 'all') {
   if (origin) return cases.filter((c) => c.origin === origin[1])
   if (filter === 'supported') return cases.filter((c) => c.supported === true)
   if (filter === 'errors') return cases.filter((c) => c.supported === false)
+  const verdictsOf = (path) => new Map(JSON.parse(readFileSync(abs(path), 'utf8')).answers.map((a) => [a.id, a.verdict]))
+  const only = /^objected-sound-only=([^,]+),(.+)$/.exec(filter)
+  if (only) {
+    // Sound by the solution, objected to by the first run and accepted by the second:
+    // what a change between the runs, such as the rules, turned into an objection.
+    const [a, b] = [verdictsOf(only[1]), verdictsOf(only[2])]
+    return cases.filter((c) => c.supported === true && a.has(c.id) && a.get(c.id) !== 'fully' && b.get(c.id) === 'fully')
+  }
   const m = /^objected-sound=(.+)$/.exec(filter)
   if (m) {
     // Sound by the solution, objected to by a run: where reader and solution disagree.
-    const answers = new Map(JSON.parse(readFileSync(abs(m[1]), 'utf8')).answers.map((a) => [a.id, a.verdict]))
+    const answers = verdictsOf(m[1])
     return cases.filter((c) => c.supported === true && answers.has(c.id) && answers.get(c.id) !== 'fully')
   }
   throw new Error(`unknown filter "${filter}"`)

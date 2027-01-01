@@ -214,3 +214,10 @@ left open, and two deviations. None of them changes a criterion.
   the judges disagree on. They are published without a solution in a file of
   their own, so that people can decide them. They are not part of the benchmark
   until then.
+
+**1 January 2027, part A, a second sample.** `1.0-b` holds the 55 sound
+statements of the public forge cases that claude-sonnet-5-6 or gpt-5.5 objected
+to only with rules. It was drawn after the baseline, to see whether the rules or
+the solutions are right there. It is not random and is reported apart from
+`1.0-a`. The private cases and the pilot's sentences, planned as `1.0-b`, become
+`1.0-c`.
