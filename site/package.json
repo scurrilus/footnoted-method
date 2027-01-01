@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --port 4300",
-    "build": "next build && node check-output.mjs",
+    "build": "next build",
+    "check": "node check-output.mjs",
     "preview": "node preview.mjs"
   },
   "dependencies": {

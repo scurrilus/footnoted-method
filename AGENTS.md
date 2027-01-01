@@ -21,7 +21,7 @@ This file is for every agent that works in this repository. People read
 ## Before every pull request
 
 - Run `npm run check` in the root. It needs Node.js and nothing else.
-- If you changed `site/`, also run `npm ci` and `npm run build` in `site/`.
+- If you changed `site/`, also run `npm ci`, `npm run build` and `npm run check` in `site/`.
 - A rule needs the sections Rule, Why, Example, Counterexample, Check and
   Evidence so far. Its title and check must match the index in
   `method/README.md`.

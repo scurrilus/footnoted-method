@@ -2,6 +2,9 @@
 // every page needs its own title, one h1, a canonical address and a preview image
 // whose address ends in .png, because the server takes the type from the ending.
 //
+// Run after `next build` on a local machine or in CI. On Vercel, the build puts
+// the pages elsewhere, so this check is not part of `npm run build`.
+//
 // The pages are prerendered into .next/server/app: index.html, method.html,
 // method/fm-01.html and so on. Static files are there as NAME.body or in public/.
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
