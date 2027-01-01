@@ -28,12 +28,19 @@ export function findQuote(quote, page) {
 }
 
 function locate(quote, text) {
-  const parts = normalize(quote).split(ELLIPSIS).map((p) => p.trim()).filter(Boolean)
+  // A quote may end a sentence early with its own full stop, and may start a
+  // sentence with a capital that is lower case in the middle of the page.
+  const cleaned = normalize(quote).replace(/^["']+|["']+$/g, '').replace(/[.,;:!?]+$/, '')
+  const parts = cleaned.split(ELLIPSIS).map((p) => p.trim()).filter(Boolean)
   if (parts.length === 0) return -1
   let from = 0
   let start = -1
-  for (const part of parts) {
-    const at = text.indexOf(part, from)
+  for (const [i, part] of parts.entries()) {
+    let at = text.indexOf(part, from)
+    if (at < 0 && i === 0) {
+      const flipped = part[0] === part[0].toUpperCase() ? part[0].toLowerCase() + part.slice(1) : part[0].toUpperCase() + part.slice(1)
+      at = text.indexOf(flipped, from)
+    }
     if (at < 0) return -1
     if (start < 0) start = at
     from = at + part.length

@@ -50,6 +50,10 @@ test('quotes are found word for word, allowing what a copy cannot keep', () => {
   assert.equal(htmlToText('<p>a&nbsp;b</p><script>x()</script><p>c &amp; d&rsquo;s</p>'), 'a b\nc & d’s')
   assert.equal(htmlToText('<p>H<sub>2</sub>O f&uuml;r <b>alle</b> &#99999999;</p>'), 'H2O für alle &#99999999;')
   assert.ok(findQuote('a well-known fact', 'This is a well-\nknown fact.') >= 0)
+  // A quote that ends a sentence early, or capitalises its first word, is still the page's text.
+  assert.ok(findQuote('The contractors were allowed seven years.', 'The contractors were allowed seven years, but finished early.') >= 0)
+  assert.ok(findQuote('the epidemic killed 50 million.', 'The epidemic killed 50 million.') >= 0)
+  assert.equal(findQuote('The contractors were allowed eight years.', 'The contractors were allowed seven years.'), -1)
 })
 
 test('sentences are split without breaking at abbreviations', () => {
