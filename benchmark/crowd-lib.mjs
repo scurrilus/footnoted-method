@@ -134,3 +134,41 @@ export function usable(submissions, { minSeconds = 5 } = {}) {
       return s
     })
 }
+
+/**
+ * The issue for a package sent through the form, for people without a GitHub
+ * account. It is built again from the checked answers, so that nothing the
+ * browser sends reaches the issue unchecked: reasons lose backticks, so they
+ * cannot end the JSON block. `participant` is a random id the browser keeps,
+ * the only way to tell two submissions of one person apart.
+ */
+export function formIssue(data, manifest) {
+  if (typeof data?.participant !== 'string' || !/^[a-z0-9-]{8,64}$/.test(data.participant)) return { error: 'no participant id' }
+  const answers = (Array.isArray(data.answers) ? data.answers : []).map((a) => ({
+    id: String(a?.id ?? ''),
+    v: a?.v,
+    u: a?.u === true,
+    r: String(a?.r ?? '').replace(/`/g, "'").slice(0, 300),
+    s: Math.max(0, Math.min(3600, Math.round(Number(a?.s) || 0))),
+  }))
+  const payload = { form: FORM, sample: manifest.name, package: data.package, via: 'form', participant: data.participant, answers }
+  const body = `Verdicts sent through the form on method.footnoted.net, without a GitHub account.\n\n\`\`\`json\n${JSON.stringify(payload)}\n\`\`\`\n`
+  const checked = parseSubmission(body, manifest)
+  if (checked.error) return { error: checked.error }
+  return { title: `[${manifest.name}] package ${checked.package}`, body }
+}
+
+/**
+ * Who sent a submission: the GitHub account, or for the form the browser's
+ * random id. Form issues are all opened by the project's account.
+ */
+export function submitter(body, login) {
+  const m = /```json\s*([\s\S]*?)```/.exec(body ?? '')
+  try {
+    const data = JSON.parse(m?.[1] ?? '')
+    if (data.via === 'form' && typeof data.participant === 'string') return `form:${data.participant}`
+  } catch {
+    // Not JSON: parseSubmission rejects it anyway.
+  }
+  return login ?? ''
+}

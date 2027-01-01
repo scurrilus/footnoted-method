@@ -222,3 +222,6 @@ th { color: var(--strong); border-bottom: 2px solid var(--strong); font-weight: 
 @media (max-width: 640px) { .crowd-verdicts { grid-template-columns: 1fr; } }
 .crowd-nav { display: flex; gap: 24px; }
 .crowd-note { font-size: .875rem; color: var(--muted); }
+.crowd .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.crowd-go.quiet { background: none; color: var(--link); border: 1.5px solid var(--mark); }
+.crowd-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

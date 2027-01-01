@@ -96,6 +96,9 @@ export default function Annotate({ data, repo }) {
   const key = `fm-${data.name}`
   const [state, setState] = useState(null)
   const [practice, setPractice] = useState({ i: 0, answer: null })
+  // The form: null before sending, then 'sending', { url } on success or { error }.
+  const [sent, setSent] = useState(null)
+  const [trap, setTrap] = useState('')
   useEffect(() => {
     // A stored state that no longer fits the packages starts over.
     const fresh = { step: 'intro', answers: {} }
@@ -135,8 +138,8 @@ export default function Annotate({ data, repo }) {
         <p>The full standard is in the <a href={`${repo}/blob/main/benchmark/guideline.md`}>guideline</a>. Please do not discuss the cases with others until you are done: what matters is whether people judge alike on their own.</p>
         <h2>What happens with your verdicts</h2>
         <p>
-          At the end you open an issue on GitHub with your verdicts, under your GitHub account. It is public and holds only the
-          ids of the cases and your answers. Before the cases start, the page asks GitHub which package of cases has the fewest
+          At the end, your verdicts go into a public issue on GitHub: under your own GitHub account, or without one through this
+          site. It holds only the ids of the cases and your answers. Before the cases start, the page asks GitHub which package of cases has the fewest
           answers so far; GitHub then sees your IP address. Your progress is kept in this browser&apos;s local storage and
           nowhere else. See <a href="/privacy/">privacy</a>. The results are published, also if they show that the standard
           does not hold.
@@ -198,6 +201,29 @@ export default function Annotate({ data, repo }) {
   const url = `${repo}/issues/new?title=${title}&body=${encodeURIComponent(body)}`
   const long = url.length > MAX_URL
   const shortUrl = `${repo}/issues/new?title=${title}&body=${encodeURIComponent('Please paste your verdicts here: they were copied to the clipboard on the previous page.\n\n')}`
+  // A random id kept in this browser, the only way to tell two form submissions of one person apart.
+  const participant = () => {
+    let id = localStorage.getItem('fm-participant')
+    if (!id) {
+      id = crypto.randomUUID().toLowerCase()
+      localStorage.setItem('fm-participant', id)
+    }
+    return id
+  }
+  const sendForm = async () => {
+    setSent('sending')
+    try {
+      const res = await fetch('/api/crowd/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ package: pkg.id, participant: participant(), website: trap, answers: ids.map((id) => ({ id, ...state.answers[id] })) }),
+      })
+      const out = await res.json().catch(() => ({}))
+      setSent(res.ok ? { url: out.url } : { error: out.error ?? `The server answered ${res.status}.` })
+    } catch {
+      setSent({ error: 'The server could not be reached.' })
+    }
+  }
   const sendLong = async () => {
     try {
       await navigator.clipboard.writeText(body)
@@ -217,13 +243,29 @@ export default function Annotate({ data, repo }) {
           </li>
         ))}
       </ol>
-      <p>The last step opens GitHub with your verdicts filled in. Check that you are signed in, then press “Create”. You can change your answers above until then.</p>
-      <p className="actions">
-        {!complete && <button type="button" className="crowd-go" disabled>Answer every case first</button>}
-        {complete && !long && <a className="crowd-go" href={url} rel="noopener">Send my verdicts as a GitHub issue</a>}
-        {complete && long && <button type="button" className="crowd-go" onClick={sendLong}>Copy my verdicts and open GitHub</button>}
-      </p>
-      {complete && long && (
+      {sent?.url !== undefined ? (
+        <div className="crowd-feedback good">
+          <p><b>Sent. Thank you.</b> {sent.url ? <>Your verdicts are in <a href={sent.url}>this issue</a>.</> : 'Your verdicts are on GitHub.'}</p>
+        </div>
+      ) : (
+        <>
+          <p>You can change your answers above until you send them. There are two ways to send them:</p>
+          <ul>
+            <li><b>Without a GitHub account:</b> this site opens the issue for you, under the project&apos;s account. It sends your verdicts, a random id kept in this browser and, for a limit against spam, your IP address to the site&apos;s server.</li>
+            <li><b>With a GitHub account:</b> GitHub opens with your verdicts filled in. Check that you are signed in, then press “Create”.</li>
+          </ul>
+          {/* Only programs fill in this field. */}
+          <label className="crowd-trap" aria-hidden="true">Website <input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+          <p className="actions">
+            {!complete && <button type="button" className="crowd-go" disabled>Answer every case first</button>}
+            {complete && <button type="button" className="crowd-go" disabled={sent === 'sending'} onClick={sendForm}>{sent === 'sending' ? 'Sending…' : 'Send without a GitHub account'}</button>}
+            {complete && !long && <a className="crowd-go quiet" href={url} rel="noopener">Send as a GitHub issue</a>}
+            {complete && long && <button type="button" className="crowd-go quiet" onClick={sendLong}>Copy my verdicts and open GitHub</button>}
+          </p>
+          {sent?.error && <div className="crowd-feedback bad"><p>{sent.error}</p></div>}
+        </>
+      )}
+      {complete && long && sent?.url === undefined && (
         <div className="crowd-long">
           <p>Your explanations are too long to fill into GitHub directly. The button copies your verdicts to the clipboard and opens a new issue. Paste them into its text field, then press “Create”. If the copy does not work, copy the text below by hand.</p>
           <textarea readOnly rows={6} value={body} onFocus={(e) => e.target.select()} />

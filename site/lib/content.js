@@ -4,11 +4,12 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { Marked } from 'marked'
 
-const ROOT = join(process.cwd(), '..')
+// Read at build time only, for prerendered pages; the server function never reads the repository.
+const ROOT = join(/*turbopackIgnore: true*/ process.cwd(), '..')
 export const REPO = 'https://github.com/scurrilus/footnoted-method'
 export const SITE = 'https://method.footnoted.net'
 
-const read = (path) => readFileSync(join(ROOT, path), 'utf8')
+const read = (path) => readFileSync(join(/*turbopackIgnore: true*/ ROOT, path), 'utf8')
 export const version = JSON.parse(read('package.json')).version.replace(/\.0$/, '')
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -53,7 +54,7 @@ export function html(markdown, folder) {
 
 const body = (text) => text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^\s*# .+\n/, '')
 
-export const rules = readdirSync(join(ROOT, 'method'))
+export const rules = readdirSync(join(/*turbopackIgnore: true*/ ROOT, 'method'))
   .filter((f) => /^FM-\d+\.md$/.test(f))
   .sort()
   .map((file) => {

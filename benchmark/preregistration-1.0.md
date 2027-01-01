@@ -276,3 +276,13 @@ They settle points this file left open:
   annotators does not apply to the crowd; alpha is reported instead.
 - **Limits.** Who takes part is not controlled. Issues are public, so later
   people can see earlier verdicts. The solutions are in the repository.
+
+**1 January 2027, part A, the crowd without a GitHub account.** Still before
+anyone takes part. People can also send their verdicts without a GitHub account:
+the site's server opens the issue under the project's account. Such an issue
+carries a random id that the browser keeps. For these issues, "the first
+submission of each account" means the first of each id. That is weaker: a person
+who clears the browser or uses a second one counts twice. The server accepts at
+most three submissions per address in ten minutes and none that took less than
+60 seconds for the whole package. Both kinds of issue are analysed together;
+how many came each way is reported.

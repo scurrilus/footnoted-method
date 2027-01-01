@@ -63,8 +63,12 @@ sample, `1.0-c`, from local files. The sealed holdouts are never sampled.
 `1.0-b` is also judged by a crowd, on the page
 [method.footnoted.net/annotate](https://method.footnoted.net/annotate/). Each
 person judges one package of 12 cases in about ten minutes and sends the
-verdicts back as a GitHub issue. The page opens the issue only when every case
-is answered. What counts and how it is analysed is fixed in the
+verdicts back as a GitHub issue, only once every case is answered: under their
+own GitHub account, or without one through the site's function `/api/crowd`,
+which opens the issue under the project's account. The function runs only if
+`CROWD_ISSUES=on` and `CROWD_ISSUE_TOKEN` are set in the site's environment on
+Vercel. The token needs no more than permission to open issues in this
+repository. What counts and how it is analysed is fixed in the
 [preregistration](../preregistration-1.0.md), under "Changes".
 
 ```

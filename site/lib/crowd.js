@@ -4,8 +4,9 @@ import { readFileSync } from 'node:fs'
 import { packageOrder } from '../../benchmark/crowd-lib.mjs'
 import { join } from 'node:path'
 
-const ROOT = join(process.cwd(), '..')
-const read = (path) => readFileSync(join(ROOT, path), 'utf8')
+// Read at build time only, for prerendered pages; the server function never reads the repository.
+const ROOT = join(/*turbopackIgnore: true*/ process.cwd(), '..')
+const read = (path) => readFileSync(join(/*turbopackIgnore: true*/ ROOT, path), 'utf8')
 const jsonl = (path) => read(path).trim().split('\n').map((l) => JSON.parse(l))
 
 export const MANIFEST = 'benchmark/annotations/1.0-b-crowd.json'
