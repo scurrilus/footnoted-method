@@ -214,3 +214,11 @@ left open, and two deviations. None of them changes a criterion.
   the judges disagree on. They are published without a solution in a file of
   their own, so that people can decide them. They are not part of the benchmark
   until then.
+
+**1 January 2027, part B, baseline and rule change.** The baseline ran on the
+public part only: claude-sonnet-5-6, gpt-5.5 and gpt-5.4-mini, with and without
+rules (`results/0.2-natural-*`). After it, six proposals drawn from the forge's
+errors went into the "Rule" sections of FM-03, FM-04 and FM-07. The holdouts have
+not been read. This file does not say which version of the rules the main
+analysis uses. Before the holdouts are unsealed, the commit of the rules used is
+added here.
