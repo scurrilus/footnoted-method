@@ -85,6 +85,8 @@ node benchmark/crowd.mjs analyze --manifest benchmark/annotations/1.0-b-crowd.js
   the panel, and they show how often the crowd agrees with the panel.
 - The page shows only openly licensed forge cases, with their source and
   license. It holds no solution and no model verdict.
+- 9 contexts had leaked wiki markup. `crowd.mjs contexts` rebuilt them from the
+  live pages into `1.0-b-crowd-contexts.json`, and the page shows those.
 - `import` reads the issues with `gh` and writes `1.0-b-crowd.jsonl`: issue,
   account, package, case, verdict, unsure, reason and seconds.
 

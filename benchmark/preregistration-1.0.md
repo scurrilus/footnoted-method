@@ -308,3 +308,14 @@ side by side in one table: on all cases, and on the cases that are not affected.
   It found 9 affected contexts and 1 affected passage in `natural-wiki-1`, and
   none in the other two files. No solution, no kind of error and no verdict was
   read, and no reader ran on the holdout.
+
+**1 January 2027, part A, contexts on the crowd page.** Before the crowd link is
+shared. 9 of the 123 cases on the crowd page have a context with leaked wiki
+markup (see #29). Cutting the markup away left 2 of them without any context,
+although the readers had read the words that tell who or what is meant, for
+example "Deaths 25-50 million" before "other estimates range from 17 to 100
+million". The crowd would then have seen less than the readers, and would have
+objected more. So the 9 contexts were rebuilt from the live pages with the
+fixed text extraction (`crowd.mjs contexts`, `annotations/1.0-b-crowd-contexts.json`):
+the same text before the same passage, without the markup. The passage was found
+word for word on each page. The case files are unchanged.

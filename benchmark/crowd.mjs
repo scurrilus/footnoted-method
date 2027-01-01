@@ -4,6 +4,8 @@
 //   node benchmark/crowd.mjs packages --sample S.json --controls C.json --out NAME.json [--votes 3] [--size 8] [--control-size 4] [--seed 1]
 //   node benchmark/crowd.mjs import --manifest NAME.json [--repo owner/name]   reads the issues with gh, writes NAME.jsonl
 //   node benchmark/crowd.mjs analyze --manifest NAME.json [--result R.json ...]
+//   node benchmark/crowd.mjs contexts --manifest NAME.json --out NAME-contexts.json
+//     rebuilds the contexts that leaked wiki markup from the live pages
 //
 // Controls are cases of the control sample that have a solution. The packages
 // are drawn once and never again under the same name.
@@ -11,7 +13,9 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
 import { loadSample } from './annotate-lib.mjs'
-import { alphaNominal, buildPackages, majority, parseSubmission, submitter, usable } from './crowd-lib.mjs'
+import { fetchPage } from '../tool/fetch.mjs'
+import { contextBefore, findQuote } from '../tool/quote.mjs'
+import { alphaNominal, buildPackages, cleanContext, majority, parseSubmission, submitter, usable } from './crowd-lib.mjs'
 import { interval, readJsonl } from './lib.mjs'
 
 const { values: o, positionals } = parseArgs({
@@ -97,7 +101,28 @@ if (step === 'packages') {
       console.log(`Majority agrees with ${r.model}${r.rules === false ? ', without rules' : ''} (${path.replace(/^.*\//, '')}): ${pct(both.filter((x) => v.get(x.id) === x.m).length, both.length)}`)
     }
   }
+} else if (step === 'contexts') {
+  // The crowd must see what the readers saw, without the leaked markup. The page
+  // is fetched again and the context rebuilt only where the passage is still there.
+  if (!o.manifest || !o.out) fail('contexts needs --manifest and --out')
+  if (existsSync(o.out)) fail(`${o.out} exists. It is never written again under the same name.`)
+  const manifest = JSON.parse(readFileSync(o.manifest, 'utf8'))
+  const ids = new Set(manifest.packages.flatMap((p) => [...p.cases, ...p.controls]))
+  const cases = [...loadSample(JSON.parse(readFileSync(manifest.sample, 'utf8'))), ...loadSample(JSON.parse(readFileSync(manifest.controls, 'utf8')))]
+    .filter((c, i, all) => ids.has(c.id) && all.findIndex((x) => x.id === c.id) === i && cleanContext(c.context) !== (c.context ?? ''))
+  const robots = new Map()
+  const contexts = {}
+  for (const c of cases) {
+    const page = await fetchPage(c.url, { robots })
+    if (page.text === undefined || findQuote(c.passage, page.text) < 0) {
+      console.error(`${c.id}: ${page.text === undefined ? 'the page could not be fetched' : 'the passage is no longer on the page'}; the cleaned context is used`)
+      continue
+    }
+    contexts[c.id] = { context: contextBefore(c.passage, page.text), url: c.url, fetched: page.date }
+  }
+  writeFileSync(o.out, `${JSON.stringify({ created: new Date().toISOString().slice(0, 10), manifest: o.manifest, contexts }, null, 1)}\n`)
+  console.log(`${Object.keys(contexts).length} of ${cases.length} affected contexts rebuilt, written to ${o.out}`)
 } else {
-  console.error(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(0, 10).join('\n'))
+  console.error(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(0, 12).join('\n'))
   process.exit(2)
 }
