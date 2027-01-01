@@ -144,8 +144,10 @@ The run cost 34.76 US dollars, and a trial before it 2.70.
 ### What the errors and disputes suggest
 
 These are proposals, drawn from the 232 errors and the 294 disputes, and from 55
-cases read one by one. None of them has been adopted. Each one will be tested
-against the baseline before it changes a rule.
+cases read one by one. On 1 January 2027, after the baseline below, proposals 4 to 6
+went into FM-03, FM-04 and FM-07. They have not been measured yet. Proposals 1
+to 3 would make a reader stricter. They wait until people have judged the
+disputed cases, see the baseline below.
 
 1. **Small words add claims.** "Later", "still", "already", "from here on" and
    "historically" turned into a time or a scope the quote does not give. The
@@ -177,12 +179,43 @@ will be drawn from what they decide.
 
 ### What this run does not show
 
-- **Whether the rules help.** No reader has been tested on these cases yet. The
-  run built a harder test; it did not improve the method.
+- **Whether the rules help.** The run built a harder test. It did not improve
+  the method. For the first readers on these cases, see the baseline below.
 - **Whether the solutions are right.** Models set every solution. People have not
   checked one yet. Until they do, models judge models.
 - **How two providers compare.** Each writer wrote one text per question. The
   difference between them is about one run of two models.
+
+### Baseline on the public cases
+
+1 January 2027, rules as before the six proposals. Three readers, each with and
+without rules, on the 921 public cases: claude-sonnet-5-6, gpt-5.5 and
+gpt-5.4-mini, all at medium effort. 11.24 US dollars. The result files are
+`results/0.2-natural-*`. Counts are pooled over the three files.
+
+Natural errors (149 faulty, 586 sound statements):
+
+| Reader | P1 with rules | P1 without | P2 with rules | P2 without | Faulty only with / only without, p | Sound only with / only without, p |
+|---|---|---|---|---|---|---|
+| claude-sonnet-5-6 | 146/149 (98.0 %) | 128/149 (85.9 %) | 27/586 (4.6 %) | 6/586 (1.0 %) | 18 / 0, p < 0.001 | 21 / 0, p < 0.001 |
+| gpt-5.5 | 147/149 (98.7 %) | 144/149 (96.6 %) | 57/586 (9.7 %) | 28/586 (4.8 %) | 4 / 1, p = 0.375 | 37 / 8, p < 0.001 |
+| gpt-5.4-mini | 101/149 (67.8 %) | 95/149 (63.8 %) | 19/586 (3.2 %) | 6/586 (1.0 %) | 21 / 15, p = 0.405 | 15 / 2, p = 0.002 |
+
+Planted errors (165): with rules, all three objected to more. claude-sonnet-5-6
+went from 80.6 % to 97.0 %, gpt-5.5 from 86.7 % to 98.8 %, gpt-5.4-mini from
+42.4 % to 55.2 % (each p < 0.001).
+
+- On natural errors, only claude-sonnet-5-6 objected to more with rules. For the
+  other two, the gain can be chance.
+- With rules, all three objected to more sound statements. The preregistered
+  criterion allows P2 to rise by 3 points at most. On the public cases, P2 rose
+  by 3.6 points for claude-sonnet-5-6 and 4.9 for gpt-5.5.
+- Of the 59 sound statements that claude-sonnet-5-6 or gpt-5.5 objected to only
+  with rules, several look like real breaches of the rules when read: an
+  unmarked difference of two figures, an added "because", "the first patient"
+  for "their first patient". The rules may be stricter than the solutions. Only
+  people can settle that. No person has checked the solutions yet.
+- The sealed holdouts have not been read.
 
 ### What comes next
 

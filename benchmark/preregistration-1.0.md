@@ -215,6 +215,16 @@ left open, and two deviations. None of them changes a criterion.
   their own, so that people can decide them. They are not part of the benchmark
   until then.
 
+**1 January 2027, part B, baseline and rule change.** The baseline ran on the
+public part only: claude-sonnet-5-6, gpt-5.5 and gpt-5.4-mini, with and without
+rules (`results/0.2-natural-*`). After it, three of six proposals drawn from the
+forge's errors went into the "Rule" sections of FM-03, FM-04 and FM-07: the quote
+carries the whole sentence, numbers are compared while writing, and a quote from
+a table keeps its headers. The other three would make a reader stricter; they
+wait for the annotation. The holdouts have not been read. This file does not
+say which version of the rules the main analysis uses. Before the holdouts are
+unsealed, the commit of the rules used is added here.
+
 **1 January 2027, part A, a second sample.** `1.0-b` holds the 55 sound
 statements of the public forge cases that claude-sonnet-5-6 or gpt-5.5 objected
 to only with rules. It was drawn after the baseline, to see whether the rules or
