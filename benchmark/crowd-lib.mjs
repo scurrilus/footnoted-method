@@ -189,3 +189,36 @@ export function cleanContext(context) {
   const rest = end >= 0 ? text.slice(text.indexOf('>', end) + 1).trim() : ''
   return rest.length >= 20 && !LEAK.test(rest) ? rest : ''
 }
+
+const tokens = (text) => [...String(text).matchAll(/[\p{L}\d]+/gu)].map((m) => ({ w: m[0].toLowerCase(), at: m.index }))
+
+/**
+ * The rebuilt context cut to the span of the page that the old context covered.
+ * The old window was partly filled with markup, so the clean window of the same
+ * length reaches further back. The cut is at the earliest place where three
+ * words in a row of the new context occur in the old one in the same order, with
+ * up to 15 words between them there (template names, the text of a footnote).
+ * Footnote marks such as [a] or [2] do not count as words. Without such a place,
+ * the new context stays as it is.
+ */
+export function sameSpan(oldContext, newContext) {
+  const clean = String(oldContext ?? '').split(/[{}<>"\[\]|=\\]/).filter((part) => !LEAK.test(part)).join(' ')
+  const old = tokens(clean).map((t) => t.w)
+  const text = String(newContext)
+  const fresh = tokens(text).filter((t) => !(text[t.at - 1] === '[' && text[t.at + t.w.length] === ']'))
+  // Whether fresh[j..j+2] occur in old in this order, starting at old[i], with at most 15 words between.
+  const chain = (i, j) => {
+    let a = i
+    for (let n = 1; n < 3; n += 1) {
+      let found = -1
+      for (let b = a + 1; b <= a + 16 && b < old.length; b += 1) if (old[b] === fresh[j + n].w) { found = b; break }
+      if (found < 0) return false
+      a = found
+    }
+    return true
+  }
+  for (let j = 0; j + 2 < fresh.length; j += 1) {
+    for (let i = 0; i < old.length; i += 1) if (old[i] === fresh[j].w && chain(i, j)) return text.slice(fresh[j].at)
+  }
+  return text
+}

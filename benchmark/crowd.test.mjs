@@ -76,3 +76,14 @@ test('leaked wiki markup is cut from the context the crowd sees', async () => {
   assert.equal(cleanContext(`322.</ref>"}},"i":0}}]}'/> On proceeding to the spot, I found that nearly all the deaths had taken place nearby.`), 'On proceeding to the spot, I found that nearly all the deaths had taken place nearby.')
   assert.equal(cleanContext('"suspected_cases":{"wt":"500 million (estimated){{sfn|Taubenberger}}"},"deaths":{"wt":"25-50'), '')
 })
+
+test('a rebuilt context covers the same span of the page as the old one', async () => {
+  const { sameSpan } = await import('./crowd-lib.mjs')
+  const old = 'January 1918{{efn|The virus may have been circulating in Europe since late 1915.<ref name=\\"npr\\"/>}}"},"date":{"wt":"February 1918"},"deaths":{"wt":"25-50 million (generally accepted),'
+  const fresh = 'Spanish flu Soldiers in a hospital ward. Index case Kansas January 1918[a] Date February 1918 Deaths 25-50 million (generally accepted),'
+  assert.equal(sameSpan(old, fresh), 'January 1918[a] Date February 1918 Deaths 25-50 million (generally accepted),')
+  // A stray word of markup ("i") must not cut the clean text short.
+  const snowOld = `322.</ref>"}},"i":0}}]}'/> On proceeding to the spot, I found that nearly all the deaths`
+  assert.equal(sameSpan(snowOld, 'regarded as the founding event. Snow wrote: On proceeding to the spot, I found that nearly all the deaths'), 'On proceeding to the spot, I found that nearly all the deaths')
+  assert.equal(sameSpan('no words in common here', fresh), fresh)
+})

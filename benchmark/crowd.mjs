@@ -15,7 +15,7 @@ import { parseArgs } from 'node:util'
 import { loadSample } from './annotate-lib.mjs'
 import { fetchPage } from '../tool/fetch.mjs'
 import { contextBefore, findQuote } from '../tool/quote.mjs'
-import { alphaNominal, buildPackages, cleanContext, majority, parseSubmission, submitter, usable } from './crowd-lib.mjs'
+import { alphaNominal, buildPackages, cleanContext, majority, parseSubmission, sameSpan, submitter, usable } from './crowd-lib.mjs'
 import { interval, readJsonl } from './lib.mjs'
 
 const { values: o, positionals } = parseArgs({
@@ -118,7 +118,8 @@ if (step === 'packages') {
       console.error(`${c.id}: ${page.text === undefined ? 'the page could not be fetched' : 'the passage is no longer on the page'}; the cleaned context is used`)
       continue
     }
-    contexts[c.id] = { context: contextBefore(c.passage, page.text), url: c.url, fetched: page.date }
+    // The same span of the page as the old context, not a window reaching further back.
+    contexts[c.id] = { context: sameSpan(c.context, contextBefore(c.passage, page.text)), url: c.url, fetched: page.date }
   }
   writeFileSync(o.out, `${JSON.stringify({ created: new Date().toISOString().slice(0, 10), manifest: o.manifest, contexts }, null, 1)}\n`)
   console.log(`${Object.keys(contexts).length} of ${cases.length} affected contexts rebuilt, written to ${o.out}`)
