@@ -1,11 +1,14 @@
 // Compares recorded verdicts with the solution.
 //
 //   node benchmark/score.mjs benchmark/results/A.json [benchmark/results/B.json ...] [--cases FILE] [--misses] [--verdicts]
+//     [--by FIELD ...] [--meta FILE]
 //
 // With two or more files, every further run is compared with the first.
+// --by splits the results by a field of the cases, such as origin or lang.
+// --meta adds fields from a JSONL file with the same ids, such as writer.
 import { readFileSync } from 'node:fs'
 import { parseArgs } from 'node:util'
-import { ROOT, compare, fingerprint, interval, pairs, readJsonl, score, verdicts } from './lib.mjs'
+import { ROOT, compare, fingerprint, interval, pairs, readJsonl, score, splitBy, verdicts, withMeta } from './lib.mjs'
 
 const { values: o, positionals } = parseArgs({
   allowPositionals: true,
@@ -13,9 +16,11 @@ const { values: o, positionals } = parseArgs({
     cases: { type: 'string', default: `${ROOT}/benchmark/cases/open.jsonl` },
     misses: { type: 'boolean', default: false },
     verdicts: { type: 'boolean', default: false },
+    by: { type: 'string', multiple: true, default: [] },
+    meta: { type: 'string' },
   },
 })
-const cases = readJsonl(o.cases)
+const cases = o.meta ? withMeta(readJsonl(o.cases), readJsonl(o.meta)) : readJsonl(o.cases)
 const mark = fingerprint(readFileSync(o.cases, 'utf8'))
 const runs = positionals.map((path) => ({ path, ...JSON.parse(readFileSync(path, 'utf8')) }))
 if (runs.length === 0) {
@@ -42,6 +47,17 @@ for (const r of runs) {
     const { hits, n } = groups.get(name)
     const [low, high] = interval(hits, n)
     console.log(`| ${name} | ${hits} | ${n} | ${percent(hits / n)} | ${percent(low)} to ${percent(high)} |`)
+  }
+  for (const field of o.by) {
+    console.log(`\nBy ${field}:\n\n| ${field} | | Objected | Of | Share | 95 % interval |\n|---|---|---|---|---|---|`)
+    for (const [value, part] of splitBy(cases, field)) {
+      const { groups: g } = score(part, r.answers)
+      for (const name of order.filter((n) => g.has(n))) {
+        const { hits, n } = g.get(name)
+        const [low, high] = interval(hits, n)
+        console.log(`| ${value} | ${name} | ${hits} | ${n} | ${percent(hits / n)} | ${percent(low)} to ${percent(high)} |`)
+      }
+    }
   }
   const solved = pairs(cases, r.answers)
   if (solved.n > 0) {
@@ -78,4 +94,11 @@ for (let i = 1; i < runs.length; i += 1) {
   console.log(`Same decision in ${c.same} of ${c.n} (${percent(c.same / c.n)}), Cohen's kappa ${kappa}`)
   console.log(`Faulty statements objected to only in A: ${c.faulty.onlyA}, only in B: ${c.faulty.onlyB}, exact McNemar p = ${p(c.faulty.p)}`)
   console.log(`Sound statements objected to only in A: ${c.sound.onlyA}, only in B: ${c.sound.onlyB}, exact McNemar p = ${p(c.sound.p)}`)
+  for (const field of o.by) {
+    console.log(`\nBy ${field}:\n\n| ${field} | Faulty only A | only B | p | Sound only A | only B | p |\n|---|---|---|---|---|---|---|`)
+    for (const [value, part] of splitBy(cases, field)) {
+      const d = compare(part, runs[0].answers, runs[i].answers)
+      console.log(`| ${value} | ${d.faulty.onlyA} | ${d.faulty.onlyB} | ${p(d.faulty.p)} | ${d.sound.onlyA} | ${d.sound.onlyB} | ${p(d.sound.p)} |`)
+    }
+  }
 }
