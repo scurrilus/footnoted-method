@@ -144,8 +144,10 @@ The run cost 34.76 US dollars, and a trial before it 2.70.
 ### What the errors and disputes suggest
 
 These are proposals, drawn from the 232 errors and the 294 disputes, and from 55
-cases read one by one. On 1 January 2027, after the baseline below, all six went
-into FM-03, FM-04 and FM-07. They have not been measured yet.
+cases read one by one. On 1 January 2027, after the baseline below, proposals 4 to 6
+went into FM-03, FM-04 and FM-07. They have not been measured yet. Proposals 1
+to 3 would make a reader stricter. They wait until people have judged the
+disputed cases, see the baseline below.
 
 1. **Small words add claims.** "Later", "still", "already", "from here on" and
    "historically" turned into a time or a scope the quote does not give. The
