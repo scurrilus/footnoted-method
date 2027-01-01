@@ -8,6 +8,7 @@
 // means that a statement is true.
 import { missingNumbers, numbers } from './numbers.mjs'
 import { findQuote } from './quote.mjs'
+import { validate } from './schema.mjs'
 
 export const RULES = ['FM-01', 'FM-02', 'FM-03', 'FM-04', 'FM-05', 'FM-06', 'FM-07', 'FM-08', 'FM-09', 'FM-10', 'FM-11', 'FM-12', 'FM-13', 'FM-14', 'FM-15']
 export const JUDGEMENT_ONLY = {
@@ -60,8 +61,17 @@ export function independentGroups(sources) {
   return [...groups.values()]
 }
 
-/** Checks a result. `pages` maps a source id to the text of its page, where one is available. */
-export function check(result, { pages = new Map(), notes = [] } = {}) {
+/**
+ * Fields that the checks below already report, missing or wrong, with their
+ * rule. The schema would only say the same again.
+ */
+const REPORTED = /^\$\.(level|access_setting|sources\[\d+\]\.(id|title|publisher|accessed|reader_access)|checks\[\d+\]\.verdict)$/
+
+/**
+ * Checks a result. `pages` maps a source id to the text of its page, where one
+ * is available. With `schema`, the result is also compared with the format.
+ */
+export function check(result, { pages = new Map(), notes = [], schema = null } = {}) {
   const findings = []
   const add = (rule, status, where, message) => findings.push({ rule, status, where, message })
   const sentences = result.sentences ?? []
@@ -71,7 +81,14 @@ export function check(result, { pages = new Map(), notes = [] } = {}) {
   const withClaim = sentences.filter((s) => s.kind !== 'no-claim')
   for (const n of notes) add(n.rule, n.status ?? 'warning', n.where, n.message)
 
-  // Format: what every other check relies on.
+  // Format: what every other check relies on. A field the format does not know is
+  // only a warning, because it changes nothing the checks read.
+  if (schema) {
+    for (const e of validate(schema, result)) {
+      if (e.problem !== 'unknown' && REPORTED.test(e.path)) continue
+      add('format', e.problem === 'unknown' ? 'warning' : 'violation', e.path, e.message)
+    }
+  }
   const seenIds = new Set()
   for (const s of sentences) {
     if (seenIds.has(s.id)) add('format', 'violation', s.id, 'sentence id is used twice')

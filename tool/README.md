@@ -30,6 +30,13 @@ a warning or a judgement, not a violation: FM-14 says that a refusal to a
 program does not prove that a person is refused. A redirect to another address
 is left for judgement (FM-09: was that the page that was read?).
 
+`check` first compares the input with
+[schema/result.schema.json](../schema/result.schema.json), with a small
+validator of its own, so that no package is needed. A wrong type or value is a
+`format` violation. A field the format does not know is a warning, because it is
+often a typo, such as `reader_acess`. What a rule already reports, such as a
+missing access date, is not reported twice.
+
 A passed check never means that a statement is true. FM-03, FM-04, FM-11 and
 FM-12 can only be checked by reading. What the script checks for each rule is
 in [checks.mjs](checks.mjs). It follows the "Check" section of each rule. For

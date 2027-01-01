@@ -91,7 +91,8 @@ if (cmd === 'convert') {
 } else if (cmd === 'check') {
   const page = await pages(result, dirname(resolve(file)))
   const notes = [...warnings, ...fetched.flatMap((r) => fetchNotes(r.source, r))]
-  const findings = check(result, { pages: page, notes })
+  const schema = JSON.parse(readFileSync(new URL('../schema/result.schema.json', import.meta.url), 'utf8'))
+  const findings = check(result, { pages: page, notes, schema })
   const count = (status) => findings.filter((f) => f.status === status).length
   const summary = checkSummary(result)
   if (o.json) {
